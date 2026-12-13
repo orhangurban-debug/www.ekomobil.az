@@ -14,13 +14,9 @@ import { NextResponse } from "next/server";
 import { getPgPool } from "@/lib/postgres";
 import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { archiveListingsPastBusinessGracePeriod } from "@/server/business-subscription-store";
+import { isAuthorizedCronRequest, isCronSecretMissingInProduction } from "@/lib/cron-auth";
+import { runCronJob } from "@/server/cron-run-store";
 
-function isAuthorizedCronRequest(req: Request): boolean {
-  const configuredSecret = process.env.CRON_SECRET?.trim();
-  if (!configuredSecret) return process.env.NODE_ENV !== "production";
-  const authHeader = req.headers.get("authorization")?.trim() ?? "";
-  return authHeader === `Bearer ${configuredSecret}`;
-}
 
 interface ExpirySummary {
   archived: number;
@@ -112,7 +108,7 @@ async function runExpireListings(): Promise<ExpirySummary> {
 }
 
 export async function GET(req: Request) {
-  if (process.env.NODE_ENV === "production" && !process.env.CRON_SECRET?.trim()) {
+  if (isCronSecretMissingInProduction()) {
     return NextResponse.json(
       { ok: false, error: "CRON_SECRET is not configured for production" },
       { status: 500 }
@@ -122,10 +118,19 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const summary = await runExpireListings();
-  if (summary.errors.length > 0) {
-    // Xəta 200 ilə qaytarılanda Vercel Cron uğurlu sayır və problem görünmür.
-    console.error("[cron/expire-listings]", summary.errors);
+  let summary: ExpirySummary | undefined;
+  try {
+    summary = await runCronJob("expire-listings", async () => {
+      const result = await runExpireListings();
+      if (result.errors.length > 0) {
+        // Xəta 200 ilə qaytarılanda Vercel Cron uğurlu sayır və problem görünmür —
+        // atırıq ki, jurnalda "failed" yazılsın və route 500 qaytarsın.
+        summary = result;
+        throw new Error(result.errors.join("; "));
+      }
+      return result;
+    });
+  } catch {
     return NextResponse.json(
       { ok: false, summary, ts: new Date().toISOString() },
       { status: 500 }

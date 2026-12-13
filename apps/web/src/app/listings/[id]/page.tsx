@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { canViewListingDetail } from "@/lib/listing-visibility";
 import { cache } from "react";
 import { AddToCompareButton } from "@/components/compare/add-to-compare-button";
 import { BoostListingButton } from "@/components/listings/boost-listing-button";
@@ -194,10 +195,9 @@ export default async function ListingDetailPage({
     getListingStats(id)
   ]);
   if (!listing) notFound();
-  const isStaff = Boolean(user && ["admin", "support"].includes(user.role));
   const isOwner = user ? await isListingOwner(listing, user.id) : false;
   // Aktiv olmayan elanlar yalnız sahibinə və moderatorlara görünür; qalanlarına 404.
-  if (listing.status !== "active" && !isOwner && !isStaff) notFound();
+  if (!canViewListingDetail({ status: listing.status, viewerRole: user?.role, isOwner })) notFound();
   // Salon avtomobil elanları → /dealers/[id]; mağaza/hissə elanları → /sellers/[userId].
   const isSalonVehicleListing = listing.listingKind !== "part" && Boolean(listing.dealerProfileId);
   const sellerVerificationLabel = isSalonVehicleListing ? "Salon Doğrulaması" : "Satıcı Doğrulaması";

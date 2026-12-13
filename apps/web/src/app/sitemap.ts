@@ -8,6 +8,8 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
   { path: "/listings", changeFrequency: "hourly", priority: 0.9 },
   { path: "/parts", changeFrequency: "hourly", priority: 0.85 },
   { path: "/auction", changeFrequency: "hourly", priority: 0.8 },
+  { path: "/dealers", changeFrequency: "daily", priority: 0.7 },
+  { path: "/services", changeFrequency: "daily", priority: 0.7 },
   { path: "/pricing", changeFrequency: "weekly", priority: 0.7 },
   { path: "/terms", changeFrequency: "monthly", priority: 0.5 },
   { path: "/privacy", changeFrequency: "monthly", priority: 0.5 },
@@ -28,10 +30,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority
   }));
 
+  // Hər sorğu ayrıca try/catch-dədir: biri yıxılanda (məs. dealer_profiles-də olmayan
+  // sütun) digərləri sitemap-dən sükutla itməsin və xəta loqda görünsün.
   try {
-    const pool = getPgPool();
-
-    const listings = await pool.query<{ id: string; updated_at: Date | string | null }>(
+    const listings = await getPgPool().query<{ id: string; updated_at: Date | string | null }>(
       `
         SELECT id, updated_at
         FROM listings
@@ -49,12 +51,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8
       });
     }
+  } catch (error) {
+    console.error("[sitemap] listings query failed:", error);
+  }
 
-    const dealers = await pool.query<{ id: string; updated_at: Date | string | null }>(
+  try {
+    // dealer_profiles cədvəlində updated_at sütunu yoxdur (yalnız created_at) — əvvəlki sorğu
+    // həmişə xəta verirdi və salonlar sitemap-ə düşmürdü.
+    const dealers = await getPgPool().query<{ id: string; last_modified: Date | string | null }>(
       `
-        SELECT id, updated_at
-        FROM dealer_profiles
-        ORDER BY updated_at DESC
+        SELECT dp.id, GREATEST(dp.created_at, MAX(l.updated_at)) AS last_modified
+        FROM dealer_profiles dp
+        LEFT JOIN listings l ON l.dealer_profile_id = dp.id AND l.status = 'active'
+        GROUP BY dp.id, dp.created_at
+        ORDER BY last_modified DESC NULLS LAST
         LIMIT 2000
       `
     );
@@ -62,13 +72,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const row of dealers.rows) {
       urls.push({
         url: `${APP_URL}/dealers/${row.id}`,
-        lastModified: row.updated_at ? new Date(row.updated_at) : now,
+        lastModified: row.last_modified ? new Date(row.last_modified) : now,
         changeFrequency: "weekly",
         priority: 0.6
       });
     }
-  } catch {
-    // Fall back to static URLs if database is temporarily unavailable.
+  } catch (error) {
+    console.error("[sitemap] dealers query failed:", error);
   }
 
   return urls;

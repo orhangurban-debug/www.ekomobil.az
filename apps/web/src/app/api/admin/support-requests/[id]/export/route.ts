@@ -7,7 +7,7 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;

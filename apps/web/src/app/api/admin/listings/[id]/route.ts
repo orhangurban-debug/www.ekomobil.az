@@ -10,7 +10,7 @@ import {
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(req: Request, ctx: RouteContext) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const { id } = await ctx.params;
   const listing = await getAdminListing(id);
@@ -19,7 +19,7 @@ export async function GET(req: Request, ctx: RouteContext) {
 }
 
 export async function PATCH(req: Request, ctx: RouteContext) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const { id } = await ctx.params;
   const body = (await req.json()) as {
@@ -55,7 +55,7 @@ export async function PATCH(req: Request, ctx: RouteContext) {
 }
 
 export async function DELETE(req: Request, ctx: RouteContext) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
   const { id } = await ctx.params;
   const deleted = await deleteAdminListing(id);

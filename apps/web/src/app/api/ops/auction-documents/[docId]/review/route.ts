@@ -3,7 +3,7 @@ import { requireApiRoles } from "@/lib/rbac";
 import { reviewAuctionListingDocument } from "@/server/auction-document-store";
 
 export async function PATCH(req: Request, context: { params: Promise<{ docId: string }> }) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const { docId } = await context.params;

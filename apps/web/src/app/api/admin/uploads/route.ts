@@ -18,14 +18,14 @@ import {
 const ALLOWED_FOLDERS = new Set(["ad-creatives", "home-content"]);
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
   const readiness = getUploadStorageReadiness();
   return NextResponse.json({ ok: readiness.ready, ...readiness });
 }
 
 export async function POST(req: Request) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
 
   const readiness = getUploadStorageReadiness();

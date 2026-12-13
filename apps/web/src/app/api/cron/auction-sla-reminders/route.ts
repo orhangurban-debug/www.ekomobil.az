@@ -1,15 +1,10 @@
 import { NextResponse } from "next/server";
 import { runAuctionSlaReminderSweep } from "@/server/auction-sla-reminder-store";
-
-function isAuthorizedCronRequest(req: Request): boolean {
-  const configuredSecret = process.env.CRON_SECRET?.trim();
-  if (!configuredSecret) return process.env.NODE_ENV !== "production";
-  const authHeader = req.headers.get("authorization")?.trim() ?? "";
-  return authHeader === `Bearer ${configuredSecret}`;
-}
+import { isAuthorizedCronRequest, isCronSecretMissingInProduction } from "@/lib/cron-auth";
+import { runCronJob } from "@/server/cron-run-store";
 
 export async function GET(req: Request) {
-  if (process.env.NODE_ENV === "production" && !process.env.CRON_SECRET?.trim()) {
+  if (isCronSecretMissingInProduction()) {
     return NextResponse.json(
       { ok: false, error: "CRON_SECRET is not configured for production" },
       { status: 500 }
@@ -19,9 +14,13 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, error: "Unauthorized cron request" }, { status: 401 });
   }
 
-  const summary = await runAuctionSlaReminderSweep();
-  return NextResponse.json({
-    ok: true,
-    summary
-  });
+  try {
+    const summary = await runCronJob("auction-sla-reminders", () => runAuctionSlaReminderSweep());
+    return NextResponse.json({ ok: true, summary });
+  } catch (error) {
+    return NextResponse.json(
+      { ok: false, error: error instanceof Error ? error.message : "Cron failed" },
+      { status: 500 }
+    );
+  }
 }

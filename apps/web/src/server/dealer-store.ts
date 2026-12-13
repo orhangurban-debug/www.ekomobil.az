@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { getPgPool } from "@/lib/postgres";
+import { listingPlanPriorityOrderSql } from "@/lib/listing-plan-order";
 import { LeadRecord, ListingSummary } from "@/lib/marketplace-types";
 import { ensureSeedData } from "@/server/bootstrap-seed";
 import { createListingRecord, inferPriceInsight, listingMediaOrderSql } from "@/server/listing-store";
@@ -499,7 +500,7 @@ export async function getPublicDealerProfile(
        LEFT JOIN users ou ON ou.id = l.owner_user_id
        WHERE l.dealer_profile_id = $1 AND l.status = 'active'
          AND COALESCE(l.listing_kind, 'vehicle') = 'vehicle'
-       ORDER BY CASE COALESCE(l.plan_type,'free') WHEN 'vip' THEN 1 WHEN 'standard' THEN 2 ELSE 3 END, l.created_at DESC
+       ORDER BY ${listingPlanPriorityOrderSql("l")}, l.created_at DESC
        LIMIT 50`,
       [dealerId]
     );

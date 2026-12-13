@@ -4,7 +4,7 @@ import { ingestAnalyticsEvent, listAnalyticsEvents } from "@/server/analytics-st
 import { requireApiRoles } from "@/lib/rbac";
 
 export async function POST(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support", "dealer", "viewer"]);
+  const auth = await requireApiRoles(req, ["admin", "support", "dealer", "viewer"]);
   if (!auth.ok) return auth.response;
 
   const payload = (await req.json()) as AnalyticsEvent;
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support", "viewer"]);
+  const auth = await requireApiRoles(req, ["admin", "support", "viewer"]);
   if (!auth.ok) return auth.response;
 
   return NextResponse.json({ ok: true, items: await listAnalyticsEvents() });

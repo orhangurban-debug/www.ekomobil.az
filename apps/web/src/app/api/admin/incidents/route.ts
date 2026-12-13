@@ -4,7 +4,7 @@ import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { createIncidentCase, listIncidentInbox } from "@/server/admin-incident-store";
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const url = new URL(req.url);
   const page = Number(url.searchParams.get("page") || 1);
@@ -18,7 +18,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const body = (await req.json()) as {
     subjectType?: string;

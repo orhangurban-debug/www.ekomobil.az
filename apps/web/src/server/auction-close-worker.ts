@@ -34,7 +34,7 @@ async function reverseVoidedPreauthsAtBank(auctionId: string, refs: VoidedPreaut
 
 const SWEEP_INTERVAL_MS = Number(process.env.AUCTION_CLOSE_SWEEP_MS ?? 15_000);
 
-function pickClosedStatus(input: {
+export function pickClosedStatus(input: {
   currentBidAzn: number | null;
   reservePriceAzn: number | null;
   currentBidderUserId: string | null;

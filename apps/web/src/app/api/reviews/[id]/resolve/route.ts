@@ -7,7 +7,7 @@ interface Params {
 }
 
 export async function POST(req: Request, context: Params) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const body = (await req.json()) as { resolutionNote?: string; status?: "approved" | "rejected" };

@@ -7,14 +7,14 @@ import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { getAdSlotsConfig, updateAdSlotsConfig } from "@/server/system-settings-store";
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const config = await getAdSlotsConfig();
   return NextResponse.json({ ok: true, config });
 }
 
 export async function POST(req: Request) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
   const body = (await req.json()) as Partial<AdSlotsConfig>;
   try {

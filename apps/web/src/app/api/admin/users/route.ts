@@ -5,7 +5,7 @@ import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { bulkUpdateAdminUserStatus, listAdminUsersPaged } from "@/server/admin-store";
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const url = new URL(req.url);
   const page = Number(url.searchParams.get("page") || 1);
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const body = (await req.json()) as {
     userIds?: string[];
