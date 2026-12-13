@@ -37,7 +37,18 @@ function fromBase64Url(input: string): string {
   return Buffer.from(input, "base64url").toString("utf8");
 }
 
+/**
+ * `scripts/seed-test-data.mjs` hesabları `@ekomobil.test` domenindədir və parolu repoda
+ * açıq yazılıb (seed.admin admin roludur). Production-da bu hesablar heç vaxt daxil ola
+ * və ya sessiya istifadə edə bilməz — DB-dən silinənə qədər əlavə qoruma.
+ */
+export function isBlockedTestAccountEmail(email: string | null | undefined): boolean {
+  if (process.env.NODE_ENV !== "production") return false;
+  return typeof email === "string" && email.trim().toLowerCase().endsWith("@ekomobil.test");
+}
+
 export async function authenticateUser(email: string, password: string): Promise<AuthOutcome> {
+  if (isBlockedTestAccountEmail(email)) return { ok: false, reason: "invalid" };
   const user = await authenticateUserFromStore(email, password);
   if (!user) return { ok: false, reason: "invalid" };
   if (!isActiveAccountStatus(user.accountStatus)) {
@@ -76,6 +87,7 @@ export function verifySessionToken(token: string): SessionUser | null {
   }
 
   if (parsed.exp < Math.floor(Date.now() / 1000)) return null;
+  if (isBlockedTestAccountEmail(parsed.user?.email)) return null;
   return parsed.user;
 }
 

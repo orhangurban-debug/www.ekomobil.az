@@ -11,7 +11,7 @@
  *
  * İSTİFADƏ:
  *   cd apps/web
- *   SEED_BASE_URL=http://localhost:3002 node --env-file=.env scripts/seed-test-data.mjs
+ *   SEED_ALLOW=1 SEED_BASE_URL=http://localhost:3002 node --env-file=.env scripts/seed-test-data.mjs
  *
  * Qeyd: Bu skript idempotent DEYİL — hər işə salındıqda yeni elanlar əlavə edir.
  * Yalnız local/dev mühitdə istifadə üçündür.
@@ -28,6 +28,14 @@ const SEED_PASSWORD = "SeedTest123!";
 
 if (!process.env.DATABASE_URL) {
   console.error("DATABASE_URL tapılmadı. `node --env-file=.env scripts/seed-test-data.mjs` ilə işə salın.");
+  process.exit(1);
+}
+
+// Production DB-yə təsadüfən test datası yazılmasın: yalnız localhost BASE_URL ilə
+// və açıq SEED_ALLOW=1 bayrağı ilə işləyir.
+const isLocalBase = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\b/.test(BASE_URL);
+if (process.env.NODE_ENV === "production" || !isLocalBase || process.env.SEED_ALLOW !== "1") {
+  console.error("Seed yalnız lokal mühitdə işləyir: SEED_ALLOW=1 və SEED_BASE_URL=http://localhost:... tələb olunur.");
   process.exit(1);
 }
 
