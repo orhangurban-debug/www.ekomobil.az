@@ -4,7 +4,7 @@ import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { updateIncidentCase } from "@/server/admin-incident-store";
 
 export async function PATCH(req: Request, context: { params: Promise<{ id: string }> }) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const { id } = await context.params;
   const body = (await req.json()) as {

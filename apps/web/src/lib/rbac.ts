@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getServerSessionUser, UserRole, verifySessionToken } from "@/lib/auth";
+import { getServerSessionUser, UserRole, verifySessionTokenWithRevocation } from "@/lib/auth";
 import {
   type AdminCapability,
   hasCapability,
@@ -18,7 +18,7 @@ export async function requirePageRoles(roles: UserRole[]) {
   return { ok: true as const, user };
 }
 
-export function requireApiRoles(req: Request, roles: UserRole[]) {
+export async function requireApiRoles(req: Request, roles: UserRole[]) {
   const cookieHeader = req.headers.get("cookie") || "";
   const parts = cookieHeader.split(";").map((entry) => entry.trim());
   const tokenPair = parts.find((entry) => entry.startsWith("ekomobil_session="));
@@ -31,7 +31,7 @@ export function requireApiRoles(req: Request, roles: UserRole[]) {
     };
   }
 
-  const user = verifySessionToken(token);
+  const user = await verifySessionTokenWithRevocation(token);
   if (!user) {
     return {
       ok: false as const,
@@ -51,7 +51,7 @@ export function requireApiRoles(req: Request, roles: UserRole[]) {
 
 /** Coarse role gate + fine-grained capability from user_admin_grants. */
 export async function requireAdminCapability(req: Request, capability: AdminCapability) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth;
 
   const grant = await getAdminGrantForUser(auth.user.id);

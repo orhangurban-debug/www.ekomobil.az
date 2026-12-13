@@ -3,7 +3,7 @@ import { requireApiRoles } from "@/lib/rbac";
 import { listPendingAuctionDocuments } from "@/server/auction-document-store";
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const url = new URL(req.url);

@@ -6,7 +6,7 @@ import { listServiceListingsForAdmin, updateServiceListingStatus, type ServiceLi
 const VALID_STATUSES: ServiceListingStatus[] = ["pending", "approved", "rejected"];
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(req.url);
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const body = (await req.json()) as { id?: string; status?: string };

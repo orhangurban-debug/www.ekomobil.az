@@ -142,6 +142,29 @@ export function AdminUserEditPanel({
     }
   }
 
+  async function revokeSessions() {
+    const ok = await confirm({
+      title: "Bütün sessiyaları bitir",
+      message:
+        "İstifadəçi bütün cihazlardan dərhal çıxarılacaq və yenidən daxil olmalı olacaq. Davam edilsin?",
+      confirmLabel: "Sessiyaları bitir",
+      danger: true
+    });
+    if (!ok) return;
+    setBusy(true);
+    try {
+      const response = await fetch(`/api/admin/users/${user.id}/sessions`, { method: "DELETE" });
+      const payload = (await response.json()) as { ok: boolean; error?: string };
+      if (!response.ok || !payload.ok) {
+        toast.error(payload.error ?? "Sessiyalar ləğv edilmədi.");
+        return;
+      }
+      toast.success("Bütün sessiyalar bitirildi.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function removeUser() {
     const ok = await confirm({
       title: "İstifadəçini sil",
@@ -306,6 +329,14 @@ export function AdminUserEditPanel({
           className="btn-primary px-5 py-2 text-sm disabled:opacity-60"
         >
           {busy ? "Saxlanılır..." : "Dəyişiklikləri saxla"}
+        </button>
+        <button
+          type="button"
+          onClick={() => void revokeSessions()}
+          disabled={busy}
+          className="btn-secondary px-5 py-2 text-sm disabled:opacity-60"
+        >
+          Bütün sessiyaları bitir
         </button>
       </div>
 

@@ -69,7 +69,7 @@ export async function POST(req: Request) {
 // ── Admin: list / update ───────────────────────────────────────────────────
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const url = new URL(req.url);
@@ -87,7 +87,7 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
 
   let body: Record<string, unknown>;

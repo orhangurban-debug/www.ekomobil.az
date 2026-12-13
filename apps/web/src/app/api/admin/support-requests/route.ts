@@ -11,7 +11,7 @@ const ALLOWED_STATUS = new Set(["new", "in_progress", "waiting_user", "resolved"
 const ALLOWED_PRIORITY = new Set(["low", "normal", "high", "urgent"]);
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const url = new URL(req.url);
   const page = Number(url.searchParams.get("page") || 1);
@@ -42,7 +42,7 @@ export async function GET(req: Request) {
 }
 
 export async function PATCH(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const body = (await req.json()) as {
     id?: string;
@@ -228,7 +228,7 @@ export async function PATCH(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
 
   const body = (await req.json()) as { ids?: string[]; reason?: string };

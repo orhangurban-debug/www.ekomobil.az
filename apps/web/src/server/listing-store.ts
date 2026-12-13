@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { getPgPool } from "@/lib/postgres";
+import { listingPlanPriorityOrderSql } from "@/lib/listing-plan-order";
 import {
   ListingDetail,
   ListingKind,
@@ -538,7 +539,7 @@ export async function listListings(query: ListingQuery): Promise<ListingQueryRes
       where.push(`COALESCE(l.has_repair_history, false) = true`);
     }
 
-    const planOrder = "CASE COALESCE(l.plan_type, 'free') WHEN 'vip' THEN 1 WHEN 'standard' THEN 2 ELSE 3 END ASC";
+    const planOrder = `${listingPlanPriorityOrderSql("l")} ASC`;
     const boostOrder = getBoostOrderSql("l");
     const sortMap: Record<string, string> = {
       price_asc: "l.price_azn ASC",

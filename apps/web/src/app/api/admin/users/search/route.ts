@@ -3,7 +3,7 @@ import { requireApiRoles } from "@/lib/rbac";
 import { listAdminUsersLookup } from "@/server/admin-store";
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = new URL(req.url);

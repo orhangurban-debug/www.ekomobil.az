@@ -6,7 +6,7 @@ import { getListingDetail } from "@/server/listing-store";
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function GET(req: Request, ctx: RouteContext) {
-  const auth = requireApiRoles(req, ["admin"]);
+  const auth = await requireApiRoles(req, ["admin"]);
   if (!auth.ok) return auth.response;
 
   const { id } = await ctx.params;

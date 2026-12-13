@@ -11,16 +11,11 @@
 
 import { NextResponse } from "next/server";
 import { closeExpiredAuctionsBatch } from "@/server/auction-close-worker";
-
-function isAuthorizedCronRequest(req: Request): boolean {
-  const configuredSecret = process.env.CRON_SECRET?.trim();
-  if (!configuredSecret) return process.env.NODE_ENV !== "production";
-  const authHeader = req.headers.get("authorization")?.trim() ?? "";
-  return authHeader === `Bearer ${configuredSecret}`;
-}
+import { isAuthorizedCronRequest, isCronSecretMissingInProduction } from "@/lib/cron-auth";
+import { runCronJob } from "@/server/cron-run-store";
 
 export async function GET(req: Request) {
-  if (process.env.NODE_ENV === "production" && !process.env.CRON_SECRET?.trim()) {
+  if (isCronSecretMissingInProduction()) {
     return NextResponse.json(
       { ok: false, error: "CRON_SECRET is not configured for production" },
       { status: 500 }
@@ -31,10 +26,11 @@ export async function GET(req: Request) {
   }
 
   try {
-    const closed = await closeExpiredAuctionsBatch();
+    const { closed } = await runCronJob("close-auctions", async () => ({
+      closed: await closeExpiredAuctionsBatch()
+    }));
     return NextResponse.json({ ok: true, closed, ts: new Date().toISOString() });
   } catch (error) {
-    console.error("[cron/close-auctions]", error);
     return NextResponse.json(
       { ok: false, error: error instanceof Error ? error.message : "Cron failed" },
       { status: 500 }

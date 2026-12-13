@@ -16,6 +16,16 @@ const globalForPayments = globalThis as unknown as {
   ekomobilPayments?: ListingPlanPaymentRecord[];
 };
 
+/**
+ * In-memory ödəniş qeydləri yalnız lokal inkişaf/test üçündür. Production-da (Vercel Fluid,
+ * çoxlu instansiya) DB xətası zamanı yaddaşda saxlanan ödəniş başqa instansiyaya gələn bank
+ * callback-ində tapılmır — pul alınır, plan isə tətbiq olunmur. Ona görə production-da DB
+ * xətası açıq xəta kimi qaytarılır.
+ */
+function canUsePaymentMemoryFallback(): boolean {
+  return process.env.NODE_ENV !== "production";
+}
+
 function getCreatedPayments(): ListingPlanPaymentRecord[] {
   if (!globalForPayments.ekomobilPayments) {
     globalForPayments.ekomobilPayments = [];
@@ -169,7 +179,11 @@ export async function createListingPlanPayment(input: {
       ]
     );
     return { ok: true, payment: mapRow(result.rows[0]) };
-  } catch {
+  } catch (error) {
+    if (!canUsePaymentMemoryFallback()) {
+      console.error("[payment-store] listing_plan_payments insert failed:", error);
+      return { ok: false, error: "Ödəniş yaradıla bilmədi. Bir az sonra yenidən cəhd edin." };
+    }
     const payment: ListingPlanPaymentRecord = {
       id,
       listingId: input.listingId,
@@ -199,7 +213,8 @@ export async function getListingPlanPayment(paymentId: string): Promise<ListingP
       [paymentId]
     );
     return result.rows[0] ? mapRow(result.rows[0]) : null;
-  } catch {
+  } catch (error) {
+    if (!canUsePaymentMemoryFallback()) throw error;
     return getCreatedPayments().find((item) => item.id === paymentId) ?? null;
   }
 }
@@ -220,7 +235,11 @@ export async function getLatestPendingPaymentForListing(
       [listingId, ownerUserId]
     );
     return result.rows[0] ? mapRow(result.rows[0]) : null;
-  } catch {
+  } catch (error) {
+    if (!canUsePaymentMemoryFallback()) {
+      console.error("[payment-store] pending payment lookup failed:", error);
+      return null;
+    }
     return (
       getCreatedPayments().find(
         (item) =>
@@ -246,7 +265,8 @@ export async function getListingPlanPaymentByRemoteOrderId(remoteOrderId: string
       [remoteOrderId]
     );
     return result.rows[0] ? mapRow(result.rows[0]) : null;
-  } catch {
+  } catch (error) {
+    if (!canUsePaymentMemoryFallback()) throw error;
     return (
       getCreatedPayments().find(
         (item) =>
@@ -276,7 +296,11 @@ async function setListingPlanPaymentStatus(
       [paymentId, status, providerReference ?? null]
     );
     return result.rows[0] ? mapRow(result.rows[0]) : null;
-  } catch {
+  } catch (error) {
+    if (!canUsePaymentMemoryFallback()) {
+      console.error("[payment-store] status update failed:", error);
+      return null;
+    }
     const payment = getCreatedPayments().find((item) => item.id === paymentId) ?? null;
     if (!payment) return null;
     payment.status = status;

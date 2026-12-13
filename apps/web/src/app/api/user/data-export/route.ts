@@ -1,23 +1,23 @@
 import { NextResponse } from "next/server";
-import { getSessionCookieName, verifySessionToken } from "@/lib/auth";
+import { getSessionCookieName, verifySessionTokenWithRevocation } from "@/lib/auth";
 import { listInvoicesForUser } from "@/server/invoice-store";
 import { listListingsForUser } from "@/server/listing-store";
 import { getUserProfile, listSavedSearches, listUserFavorites } from "@/server/user-store";
 
-function getSessionUserFromCookie(req: Request): { id: string; email: string; role: string } | null {
+async function getSessionUserFromCookie(req: Request): Promise<{ id: string; email: string; role: string } | null> {
   const cookieHeader = req.headers.get("cookie") || "";
   const parts = cookieHeader.split(";").map((entry) => entry.trim());
   const sessionCookieName = getSessionCookieName();
   const tokenPair = parts.find((entry) => entry.startsWith(`${sessionCookieName}=`));
   const token = tokenPair ? decodeURIComponent(tokenPair.split("=")[1] || "") : "";
   if (!token) return null;
-  const user = verifySessionToken(token);
+  const user = await verifySessionTokenWithRevocation(token);
   if (!user) return null;
   return user;
 }
 
 export async function GET(req: Request) {
-  const sessionUser = getSessionUserFromCookie(req);
+  const sessionUser = await getSessionUserFromCookie(req);
   if (!sessionUser) {
     return NextResponse.json({ ok: false, error: "Sessiya tapılmadı." }, { status: 401 });
   }

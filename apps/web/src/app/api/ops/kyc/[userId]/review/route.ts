@@ -4,7 +4,7 @@ import { deepKycReviewSchema, parseOrThrow, ValidationError } from "@/lib/valida
 import { reviewDeepKyc } from "@/server/user-kyc-store";
 
 export async function POST(req: Request, context: { params: Promise<{ userId: string }> }) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const { userId } = await context.params;

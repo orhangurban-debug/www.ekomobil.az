@@ -5,7 +5,7 @@ import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { getBrandSettings, updateBrandSettings } from "@/server/system-settings-store";
 
 export async function GET(req: Request) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireApiRoles(req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
   const settings = await getBrandSettings();
   return NextResponse.json({ ok: true, settings });

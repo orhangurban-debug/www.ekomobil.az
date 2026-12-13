@@ -6,7 +6,7 @@ import { deleteAdminUserPermanently, getAdminUserMembershipProfile, updateAdminU
 const ALLOWED_STATUS = new Set(["active", "suspended", "review"]);
 
 export async function GET(_req: Request, context: { params: Promise<{ id: string }> }) {
-  const auth = requireApiRoles(_req, ["admin", "support"]);
+  const auth = await requireApiRoles(_req, ["admin", "support"]);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;

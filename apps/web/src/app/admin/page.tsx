@@ -1,5 +1,34 @@
 import Link from "next/link";
 import { getAdminOverview, getCrmSnapshot, getFinanceSnapshot } from "@/server/admin-store";
+import { getServerSessionUser } from "@/lib/auth";
+import { getSystemHealthReport, type SystemHealthReport } from "@/server/system-health-store";
+
+const HEALTH_TONES: Record<SystemHealthReport["overall"], { box: string; text: string; label: string }> = {
+  ok: { box: "border-emerald-200 bg-emerald-50/50", text: "text-emerald-700", label: "Hər şey qaydasındadır" },
+  warn: { box: "border-amber-200 bg-amber-50/60", text: "text-amber-800", label: "Diqqət tələb edən məqamlar var" },
+  fail: { box: "border-rose-200 bg-rose-50/60", text: "text-rose-700", label: "Problem aşkarlanıb" }
+};
+
+function SystemHealthSummary({ report }: { report: SystemHealthReport }) {
+  const tone = HEALTH_TONES[report.overall];
+  const failingCrons = report.crons.jobs.filter((job) => job.state !== "ok").length;
+  return (
+    <Link href="/admin/system-health" className={`block rounded-2xl border p-5 transition hover:shadow-sm ${tone.box}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Sistem sağlamlığı</p>
+          <p className={`mt-1 text-lg font-bold ${tone.text}`}>{tone.label}</p>
+        </div>
+        <div className="flex flex-wrap gap-4 text-sm text-slate-600">
+          <span>Baza: <b className="text-slate-900">{report.database.latencyMs !== undefined ? `${report.database.latencyMs} ms` : "əlçatmaz"}</b></span>
+          <span>Cron: <b className="text-slate-900">{failingCrons === 0 ? "vaxtında" : `${failingCrons} problem`}</b></span>
+          <span>Ödəniş: <b className="text-slate-900">{report.payments.mode === "live" ? "live" : report.payments.mode === "mock" ? "mock" : "söndürülüb"}</b></span>
+          <span>Sitemap: <b className="text-slate-900">{report.sitemap.totalUrls} URL</b></span>
+        </div>
+      </div>
+    </Link>
+  );
+}
 
 function StatCard({
   label,
@@ -38,14 +67,17 @@ function StatCard({
 }
 
 export default async function AdminDashboardPage() {
-  const [overview, finance, crm] = await Promise.all([
+  const viewer = await getServerSessionUser();
+  const [overview, finance, crm, health] = await Promise.all([
     getAdminOverview(),
     getFinanceSnapshot(),
-    getCrmSnapshot()
+    getCrmSnapshot(),
+    viewer?.role === "admin" ? getSystemHealthReport().catch(() => null) : Promise.resolve(null)
   ]);
 
   return (
     <div className="space-y-6">
+      {health && <SystemHealthSummary report={health} />}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Aylıq gəlir" tone="brand" value={`${overview.monthlyRevenueAzn.toLocaleString("az-AZ")} ₼`} href="/admin/finance" />
         <StatCard label="Bütün istifadəçilər" value={overview.usersTotal.toLocaleString("az-AZ")} href="/admin/users" />

@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { authenticateUserFromStore, isActiveAccountStatus } from "@/server/user-store";
+import { isSessionStillValid } from "@/server/session-revocation-store";
 
 export type UserRole = "admin" | "support" | "dealer" | "viewer";
 
@@ -60,14 +61,21 @@ export async function authenticateUser(email: string, password: string): Promise
 export function createSessionToken(user: SessionUser): string {
   const payload = {
     user,
-    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS
+    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+    // Sessiyanın verildiyi an (ms) — admin "bütün sessiyaları bitir" etdikdə müqayisə üçün.
+    iatMs: Date.now()
   };
   const encodedPayload = toBase64Url(JSON.stringify(payload));
   const signature = sign(encodedPayload);
   return `${encodedPayload}.${signature}`;
 }
 
-export function verifySessionToken(token: string): SessionUser | null {
+interface VerifiedSessionToken {
+  user: SessionUser;
+  issuedAtMs: number;
+}
+
+function decodeSessionToken(token: string): VerifiedSessionToken | null {
   const [encodedPayload, receivedSig] = token.split(".");
   if (!encodedPayload || !receivedSig) return null;
 
@@ -76,11 +84,12 @@ export function verifySessionToken(token: string): SessionUser | null {
   const validSig = timingSafeEqual(Buffer.from(receivedSig), Buffer.from(expectedSig));
   if (!validSig) return null;
 
-  let parsed: { user: SessionUser; exp: number };
+  let parsed: { user: SessionUser; exp: number; iatMs?: number };
   try {
     parsed = JSON.parse(fromBase64Url(encodedPayload)) as {
       user: SessionUser;
       exp: number;
+      iatMs?: number;
     };
   } catch {
     return null;
@@ -88,14 +97,37 @@ export function verifySessionToken(token: string): SessionUser | null {
 
   if (parsed.exp < Math.floor(Date.now() / 1000)) return null;
   if (isBlockedTestAccountEmail(parsed.user?.email)) return null;
-  return parsed.user;
+  // Köhnə tokenlərdə iatMs yoxdur — exp-dən hesablanır.
+  const issuedAtMs =
+    typeof parsed.iatMs === "number" ? parsed.iatMs : (parsed.exp - SESSION_TTL_SECONDS) * 1000;
+  return { user: parsed.user, issuedAtMs };
+}
+
+/**
+ * Yalnız imza və müddəti yoxlayır (sinxron, DB-siz). Sorğu icazələri üçün
+ * `verifySessionTokenWithRevocation` istifadə edin — o, dayandırılmış hesabları, dəyişmiş
+ * rolu və ləğv edilmiş sessiyaları da rədd edir.
+ */
+export function verifySessionToken(token: string): SessionUser | null {
+  return decodeSessionToken(token)?.user ?? null;
+}
+
+export async function verifySessionTokenWithRevocation(token: string): Promise<SessionUser | null> {
+  const decoded = decodeSessionToken(token);
+  if (!decoded) return null;
+  const valid = await isSessionStillValid({
+    userId: decoded.user.id,
+    tokenRole: decoded.user.role,
+    issuedAtMs: decoded.issuedAtMs
+  });
+  return valid ? decoded.user : null;
 }
 
 export async function getServerSessionUser(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
-  return verifySessionToken(token);
+  return verifySessionTokenWithRevocation(token);
 }
 
 export function getSessionCookieName(): string {

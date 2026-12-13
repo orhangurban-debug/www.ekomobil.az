@@ -20,7 +20,8 @@ function buildSections(counts: AdminPendingCounts): NavSection[] {
     {
       title: "İcmal",
       items: [
-        { href: "/admin", label: "İcmal paneli" }
+        { href: "/admin", label: "İcmal paneli" },
+        { href: "/admin/system-health", label: "Sistem sağlamlığı" }
       ]
     },
     {
