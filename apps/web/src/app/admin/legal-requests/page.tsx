@@ -5,7 +5,7 @@ import { AdminLegalRequestsPanel } from "@/components/admin/admin-legal-requests
 import { listLegalDataRequests } from "@/server/legal-request-store";
 
 export const metadata = {
-  title: "Hüquqi sorğular | EkoMobil Admin",
+  title: "Hüquqi sorğular · Admin",
   description: "Hüquq-mühafizə orqanlarından daxil olan rəsmi sorğuların qeydiyyatı"
 };
 

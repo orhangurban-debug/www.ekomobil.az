@@ -19,6 +19,14 @@ import { isLaunchPromoActive, getLaunchPromoBadgeText } from "@/lib/launch-promo
 import { getServerSessionUser } from "@/lib/auth";
 import { getSystemSettings } from "@/server/system-settings-store";
 import { BusinessPlanCheckoutButton } from "@/components/business/business-plan-checkout-button";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Qiymətlər və paketlər",
+  description:
+    "EkoMobil elan paketləri, VIP/irəli çəkmə xidmətləri, auksion haqları və biznes planlarının şəffaf qiymətləri.",
+  alternates: { canonical: "/pricing" }
+};
 
 const AUCTION_SELLER_STEPS_AZ = [
   "Etibar tələblərini tamamla: satıcı doğrulaması, media; avtomobil lotları üçün VIN axını.",

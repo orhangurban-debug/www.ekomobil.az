@@ -14,6 +14,11 @@ import {
 } from "@/components/home/home-ad-slots";
 import { getActiveListingCount, listListings } from "@/server/listing-store";
 import { getAdSlotsConfig, getHomeContentConfig } from "@/server/system-settings-store";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" }
+};
 
 // Ana səhifə admin paneldən idarə olunur — hər dəfə DB-dən oxuyur ki,
 // admin dəyişikliyi anında görünsün. `revalidatePath` ilə birlikdə bu

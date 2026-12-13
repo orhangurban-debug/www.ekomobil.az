@@ -7,9 +7,10 @@ import { SERVICE_PROVIDER_TYPE_LABELS, type ServiceProviderType } from "@/lib/se
 import { listApprovedServiceListings } from "@/server/service-listing-store";
 
 export const metadata: Metadata = {
-  title: "Servislər və ustalar | EkoMobil",
+  title: "Servislər və ustalar",
   description:
-    "Ekspertiza, rəsmi servis, dəmirçi, elektrik və digər avtomobil xidmətləri. EkoMobil-də xidmət təminatçıları və ustalar."
+    "Ekspertiza, rəsmi servis, dəmirçi, elektrik və digər avtomobil xidmətləri. EkoMobil-də xidmət təminatçıları və ustalar.",
+  alternates: { canonical: "/services" }
 };
 
 export default async function ServicesPage({

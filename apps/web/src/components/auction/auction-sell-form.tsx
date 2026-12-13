@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatMileageKm } from "@/lib/format-mileage";
 import {
   AUCTION_FEES,
   calcSellerCommission,
@@ -305,7 +306,7 @@ export function AuctionSellForm({
             </div>
             <div className="rounded-lg border border-slate-900/10 bg-white px-2.5 py-2">
               <span className="text-slate-500">Yürüş</span>
-              <div className="font-medium text-slate-700">{selected.mileageKm.toLocaleString("az-AZ")} km</div>
+              <div className="font-medium text-slate-700">{formatMileageKm(selected.mileageKm)}</div>
             </div>
             <div className="rounded-lg border border-slate-900/10 bg-white px-2.5 py-2">
               <span className="text-slate-500">Yanacaq / Ötürücü</span>

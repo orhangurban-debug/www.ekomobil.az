@@ -5,7 +5,7 @@ import { getServerSessionUser } from "@/lib/auth";
 import { hasRequiredPlatformConsents } from "@/server/user-consent-store";
 
 export const metadata = {
-  title: "Razılaşmalar | EkoMobil",
+  title: "Razılaşmalar",
   description: "Platforma razılaşmalarını qəbul edin"
 };
 

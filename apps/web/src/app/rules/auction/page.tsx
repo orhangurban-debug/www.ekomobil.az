@@ -4,7 +4,7 @@ import { getEffectiveNoShowPenaltyAzn, getSellerBreachPenaltyAzn } from "@/lib/a
 import { getSystemSettings } from "@/server/system-settings-store";
 
 export const metadata = {
-  title: "Auksion çərçivəsi | EkoMobil",
+  title: "Auksion çərçivəsi",
   description: "EkoMobil auksionunda satıcı və alıcı öhdəlikləri, mərhələli quruluş və platforma rolu"
 };
 

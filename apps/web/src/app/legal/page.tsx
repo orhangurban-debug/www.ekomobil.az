@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ContactActionButton } from "@/components/support/contact-action-button";
 
 export const metadata = {
-  title: "Hüquqi məlumat | EkoMobil",
+  title: "Hüquqi məlumat",
   description: "Fırıldaqçılıqla mübarizə, hüquq-mühafizə əməkdaşlığı və platforma məsuliyyətinin həddi"
 };
 

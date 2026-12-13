@@ -26,6 +26,8 @@ import { getPublicSellerProfile } from "@/server/user-store";
 import { getVinCheckLinks, isVinFormatValid } from "@/lib/vin-check";
 import { buildVehicleListingSubtitle, formatEngineVolumeLiters } from "@/lib/listing-title";
 import type { PlanType } from "@/lib/listing-plans";
+import type { ListingDetail } from "@/lib/marketplace-types";
+import { formatMileageKm, formatThousands } from "@/lib/format-mileage";
 
 const priceInsightMap = {
   below_market: { label: "Bazar qiymətindən aşağı", cls: "badge-verified" },
@@ -76,24 +78,104 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         ]
           .filter(Boolean)
           .join(", ") + ". EkoMobil mağaza elanı."
-      : `${listing.year} il, ${listing.city}, ${listing.mileageKm.toLocaleString("az-AZ")} km. EkoMobil-də elan detalı və satıcı əlaqə məlumatları.`;
+      : `${listing.year} il, ${listing.city}, ${formatMileageKm(listing.mileageKm)}. EkoMobil-də elan detalı və satıcı əlaqə məlumatları.`;
   const canonicalPath = `/listings/${listing.id}`;
+  const ogImage = listing.mediaUrls[0] ?? listing.imageUrl;
+  const ogImages = ogImage ? [{ url: ogImage, alt: listing.title }] : [{ url: "/brand/ekomobil-og.png", width: 1200, height: 630, alt: "EkoMobil" }];
   return {
     title,
     description,
     alternates: { canonical: canonicalPath },
+    // Aktiv olmayan elan (satılıb, arxiv, moderasiyada...) axtarışda görünməməlidir.
+    robots: listing.status === "active" ? undefined : { index: false, follow: false },
     openGraph: {
       title,
       description,
       type: "website",
-      url: canonicalPath
+      url: canonicalPath,
+      images: ogImages
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
-      description
+      description,
+      images: ogImages.map((image) => image.url)
     }
   };
+}
+
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://ekomobil.az";
+
+function toAbsoluteUrl(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url;
+  return `${APP_URL}${url.startsWith("/") ? "" : "/"}${url}`;
+}
+
+/** schema.org Vehicle/Car + Offer — Google zəngin nəticələri üçün. Hissə elanlarında Product. */
+function buildListingJsonLd(listing: ListingDetail): Record<string, unknown> {
+  const url = `${APP_URL}/listings/${listing.id}`;
+  const images = listing.mediaUrls.slice(0, 10).map(toAbsoluteUrl);
+  const offers = {
+    "@type": "Offer",
+    url,
+    price: listing.priceAzn,
+    priceCurrency: "AZN",
+    availability: "https://schema.org/InStock",
+    itemCondition:
+      listing.listingKind === "part"
+        ? listing.partCondition === "new"
+          ? "https://schema.org/NewCondition"
+          : listing.partCondition === "refurbished"
+            ? "https://schema.org/RefurbishedCondition"
+            : "https://schema.org/UsedCondition"
+        : listing.mileageKm > 0
+          ? "https://schema.org/UsedCondition"
+          : "https://schema.org/NewCondition",
+    areaServed: listing.city
+  };
+  if (listing.listingKind === "part") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: listing.title,
+      description: listing.description,
+      url,
+      image: images.length > 0 ? images : undefined,
+      brand: listing.partBrand ? { "@type": "Brand", name: listing.partBrand } : undefined,
+      sku: listing.partSku || undefined,
+      mpn: listing.partOemCode || undefined,
+      offers
+    };
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "Car",
+    name: listing.title,
+    description: listing.description,
+    url,
+    image: images.length > 0 ? images : undefined,
+    brand: { "@type": "Brand", name: listing.make },
+    manufacturer: listing.make,
+    model: listing.model,
+    vehicleModelDate: String(listing.year),
+    productionDate: String(listing.year),
+    mileageFromOdometer: { "@type": "QuantitativeValue", value: listing.mileageKm, unitCode: "KMT" },
+    fuelType: listing.fuelType || undefined,
+    vehicleTransmission: listing.transmission || undefined,
+    bodyType: listing.bodyType || undefined,
+    driveWheelConfiguration: listing.driveType || undefined,
+    color: listing.color || undefined,
+    vehicleEngine: listing.engineVolumeCc
+      ? { "@type": "EngineSpecification", engineDisplacement: { "@type": "QuantitativeValue", value: listing.engineVolumeCc, unitCode: "CMQ" } }
+      : undefined,
+    numberOfPreviousOwners: listing.ownersCount ?? undefined,
+    offers
+  };
+}
+
+/** JSON-LD-ni <script> içində təhlükəsiz yerləşdir (</script> inyeksiyasının qarşısını alır). */
+function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export default async function ListingDetailPage({
@@ -112,6 +194,10 @@ export default async function ListingDetailPage({
     getListingStats(id)
   ]);
   if (!listing) notFound();
+  const isStaff = Boolean(user && ["admin", "support"].includes(user.role));
+  const isOwner = user ? await isListingOwner(listing, user.id) : false;
+  // Aktiv olmayan elanlar yalnız sahibinə və moderatorlara görünür; qalanlarına 404.
+  if (listing.status !== "active" && !isOwner && !isStaff) notFound();
   // Salon avtomobil elanları → /dealers/[id]; mağaza/hissə elanları → /sellers/[userId].
   const isSalonVehicleListing = listing.listingKind !== "part" && Boolean(listing.dealerProfileId);
   const sellerVerificationLabel = isSalonVehicleListing ? "Salon Doğrulaması" : "Satıcı Doğrulaması";
@@ -120,7 +206,6 @@ export default async function ListingDetailPage({
     getRelatedListings(listing.relatedIds),
     sellerUserId ? getPublicSellerProfile(sellerUserId).catch(() => null) : Promise.resolve(null)
   ]);
-  const isOwner = user ? await isListingOwner(listing, user.id) : false;
   const pendingPayment =
     isOwner && listing.status === "draft" && user
       ? await getLatestPendingPaymentForListing(listing.id, user.id)
@@ -158,7 +243,7 @@ export default async function ListingDetailPage({
       ]
     : [
         {
-          value: listing.mileageKm.toLocaleString("az-AZ"),
+          value: formatThousands(listing.mileageKm),
           unit: "KM",
           label: "Yürüş"
         },
@@ -174,6 +259,12 @@ export default async function ListingDetailPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 pb-32 sm:px-6 lg:px-8 lg:pb-10">
+      {listing.status === "active" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildListingJsonLd(listing)) }}
+        />
+      )}
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-sm text-slate-500">
         <Link href="/" className="transition hover:text-slate-900">Ana səhifə</Link>
@@ -235,7 +326,7 @@ export default async function ListingDetailPage({
                   <div key={record.id} className="px-6 py-4">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium text-slate-900">{record.summary}</span>
-                      <span className="badge-neutral">{record.mileageKm.toLocaleString()} km</span>
+                      <span className="badge-neutral">{formatMileageKm(record.mileageKm)}</span>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">
                       {new Date(record.serviceDate).toLocaleDateString("az-AZ")} • {record.sourceType}
@@ -286,7 +377,7 @@ export default async function ListingDetailPage({
                     ]
                   : [
                       ["Buraxılış ili", listing.year],
-                      ["Yürüş", `${listing.mileageKm.toLocaleString()} km`],
+                      ["Yürüş", formatMileageKm(listing.mileageKm)],
                       ["Yanacaq növü", listing.fuelType],
                       ["Mühərrik növü", listing.engineType || "—"],
                       ["Ötürücü qutsu", listing.transmission],

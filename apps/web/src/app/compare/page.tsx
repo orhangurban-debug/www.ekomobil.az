@@ -11,6 +11,14 @@ import {
 import { generateCarInsightsAi, generateCarGlobalUpdatesAi } from "@/lib/ai/gemini";
 import { getPowertrainInfo, hasElectricComponent, requiresCharging, type PowertrainCategory } from "@/lib/powertrain-types";
 import type { ListingSummary } from "@/lib/marketplace-types";
+import { formatMileageKm } from "@/lib/format-mileage";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Avtomobil müqayisəsi",
+  description: "Seçdiyiniz avtomobil elanlarını qiymət, yürüş, mühərrik və etibar göstəricilərinə görə yan-yana müqayisə edin.",
+  alternates: { canonical: "/compare" }
+};
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 
@@ -455,7 +463,7 @@ export default async function ComparePage({
             <tbody>
               <SpecRow label="Qiymət" values={items.map((i) => `${i.priceAzn.toLocaleString()} ₼`)} highlight={priceHl} />
               <SpecRow label="İl" values={items.map((i) => String(i.year))} highlight={yearHl} />
-              <SpecRow label="Yürüş" values={items.map((i) => `${i.mileageKm.toLocaleString()} km`)} highlight={mileageHl} />
+              <SpecRow label="Yürüş" values={items.map((i) => formatMileageKm(i.mileageKm))} highlight={mileageHl} />
               <SpecRow label="Etibar" values={items.map((i) => `${i.trustScore}/100`)} highlight={trustHl} />
               <SpecRow label="Yanacaq" values={items.map((i) => i.fuelType)} />
               <SpecRow label="Ötürücü" values={items.map((i) => i.transmission)} />

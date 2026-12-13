@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ListingPhoto } from "@/components/listings/listing-photo";
 import { AddToCompareButton } from "@/components/compare/add-to-compare-button";
 import { FavoriteButton } from "@/components/user/favorite-button";
+import { formatMileageKm } from "@/lib/format-mileage";
 
 export interface ListingCardData {
   id: string;
@@ -271,7 +272,7 @@ export function ListingCard({ listing, variant = "premium" }: { listing: Listing
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
               </svg>
-              {(listing.mileageKm / 1000).toFixed(0)}k km
+              {formatMileageKm(listing.mileageKm)}
             </span>
             <span>{listing.fuelType}</span>
             <span>{listing.transmission}</span>

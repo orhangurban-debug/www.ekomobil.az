@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ContactActionButton } from "@/components/support/contact-action-button";
 
 export const metadata = {
-  title: "İstifadəçi Razılaşması | EkoMobil",
+  title: "İstifadəçi Razılaşması",
   description: "EkoMobil platformasının istifadəçi razılaşması və istifadə şərtləri"
 };
 

@@ -6,7 +6,7 @@ import { getUserProfile } from "@/server/user-store";
 import { InspectionPartnerApplicationForm } from "@/components/partners/inspection-partner-application-form";
 
 export const metadata: Metadata = {
-  title: "Servis profili əlavə et | EkoMobil",
+  title: "Servis profili əlavə et",
   description:
     "Rəsmi servis, ekspertiza şirkəti, mexanik, elektrik, EV mütəxəssisi və bütün avtomobil xidmət təminatçılarının EkoMobil platformasına qeydiyyatı."
 };
