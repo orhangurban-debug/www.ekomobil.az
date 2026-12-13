@@ -56,7 +56,7 @@ export default async function ServicesPage({
                         {item.name.charAt(0)}
                       </div>
                       <div className="rounded-lg bg-emerald-500/10 px-2 py-1 text-center">
-                        <div className="text-sm font-bold text-emerald-700">{item.rating.toFixed(1)} ★</div>
+                        <div className="text-sm font-bold text-emerald-700">{item.reviewCount > 0 ? `${item.rating.toFixed(1)} ★` : "Yeni"}</div>
                       </div>
                     </div>
                     <h3 className="mt-3 truncate font-semibold text-slate-900">{item.name}</h3>
