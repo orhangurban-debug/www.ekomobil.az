@@ -61,7 +61,7 @@ export default async function ServiceProfilePage({ params }: PageProps) {
         locations={locations}
         trustBadges={[]}
         listingCount={item.reviewCount}
-        listingCountLabel={`${item.rating.toFixed(1)} ★ · rəy`}
+        listingCountLabel={item.reviewCount > 0 ? `${item.rating.toFixed(1)} ★ · ${item.reviewCount} rəy` : "Hələ rəy yoxdur"}
         metaChips={
           <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600">
             {SERVICE_PROVIDER_TYPE_LABELS[item.providerType]}
