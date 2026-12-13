@@ -1,4 +1,5 @@
-import { Pool, type QueryResult, type QueryResultRow } from "pg";
+import { attachDatabasePool } from "@vercel/functions";
+import { Pool, type PoolClient, type QueryResult, type QueryResultRow } from "pg";
 
 const globalForPg = globalThis as unknown as { ekomobilPgPool?: Pool };
 
@@ -29,7 +30,10 @@ function isTransientConnectionError(err: unknown): boolean {
     code === "08006" || // connection_failure
     code === "08003" || // connection_does_not_exist
     code === "08000" || // connection_exception
+    code === "ETIMEDOUT" ||
     /Connection terminated unexpectedly/i.test(message) ||
+    /Connection terminated due to connection timeout/i.test(message) ||
+    /timeout exceeded when trying to connect/i.test(message) ||
     /terminating connection/i.test(message) ||
     /server closed the connection/i.test(message)
   );
@@ -51,6 +55,20 @@ function attachResilience(pool: Pool): void {
       return run();
     });
   }) as typeof pool.query;
+
+  // `pool.connect()` (tranzaksiyalar üçün) da eyni keçici xətalara məruz qalır — məsələn,
+  // Neon compute yuxudan oyananda ilk bağlantı timeout ola bilər. Bir dəfə təkrarla.
+  const originalConnect = pool.connect.bind(pool) as () => Promise<PoolClient>;
+  pool.connect = ((callback?: unknown) => {
+    if (typeof callback === "function") {
+      return (originalConnect as unknown as (cb: unknown) => void)(callback);
+    }
+    return originalConnect().catch((err: unknown) => {
+      if (!isTransientConnectionError(err)) throw err;
+      console.warn("PG connect failed due to a transient connection error, retrying once:", err);
+      return originalConnect();
+    });
+  }) as typeof pool.connect;
 }
 
 function createPool(): Pool {
@@ -61,13 +79,21 @@ function createPool(): Pool {
 
   const pool = new Pool({
     connectionString,
-    max: readPositiveInt("PG_POOL_MAX", 10),
-    idleTimeoutMillis: readPositiveInt("PG_IDLE_TIMEOUT_MS", 30000),
-    connectionTimeoutMillis: readPositiveInt("PG_CONNECTION_TIMEOUT_MS", 5000),
+    // Serverless (Fluid compute) instansiyaları çox olduğu üçün hər birində kiçik pool:
+    // Neon pooler-in bağlantı limitini tükətmir.
+    max: readPositiveInt("PG_POOL_MAX", 5),
+    // Boş bağlantıları tez bağla ki, Neon/pooler onları bizdən xəbərsiz kəsməsin
+    // ("Connection terminated unexpectedly").
+    idleTimeoutMillis: readPositiveInt("PG_IDLE_TIMEOUT_MS", 10000),
+    // Neon compute soyuq başlanğıcda bir neçə saniyə çəkə bilər.
+    connectionTimeoutMillis: readPositiveInt("PG_CONNECTION_TIMEOUT_MS", 15000),
     keepAlive: true,
     keepAliveInitialDelayMillis: 10000
   });
   attachResilience(pool);
+  // Vercel Fluid compute: funksiya dayandırılmazdan əvvəl boş client-ləri buraxır.
+  // Vercel xaricində (lokal, test) heç nə etmir.
+  attachDatabasePool(pool);
   return pool;
 }
 

@@ -27,8 +27,9 @@ export async function GET(req: Request) {
   try {
     const archived = await autoArchiveStaleSupportRequests();
     if (archived > 0) {
+      // actor_user_id users cədvəlinə FK-dır — sistem əməliyyatında NULL qalır,
+      // "system" mətni FK xətası verib cron-u 500 ilə yıxırdı.
       await createAdminAuditLog({
-        actorUserId: "system",
         actorRole: "system",
         actionType: "support_requests_auto_archived",
         entityType: "support_request",
