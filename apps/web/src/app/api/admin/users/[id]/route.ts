@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdminCapability, requireApiRoles } from "@/lib/rbac";
+import { assertCanManageTargetUser, requireAdminCapability, requireApiRoles } from "@/lib/rbac";
 import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { deleteAdminUserPermanently, getAdminUserMembershipProfile, updateAdminUserProfile } from "@/server/admin-store";
 
@@ -18,10 +18,12 @@ export async function GET(_req: Request, context: { params: Promise<{ id: string
 }
 
 export async function PATCH(req: Request, context: { params: Promise<{ id: string }> }) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireAdminCapability(req, "users.write");
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
+  const target = await assertCanManageTargetUser(auth.permissions, id);
+  if (!target.ok) return target.response;
   const body = (await req.json()) as {
     fullName?: string | null;
     city?: string | null;
@@ -46,11 +48,6 @@ export async function PATCH(req: Request, context: { params: Promise<{ id: strin
   if (id === auth.user.id && body.userAccountStatus === "suspended") {
     return NextResponse.json({ ok: false, error: "Öz hesabınızı dayandıra bilməzsiniz." }, { status: 400 });
   }
-  if (body.penaltyBalanceAzn !== undefined) {
-    const writeAuth = await requireAdminCapability(req, "users.write");
-    if (!writeAuth.ok) return writeAuth.response;
-  }
-
   try {
     await updateAdminUserProfile({
       userId: id,

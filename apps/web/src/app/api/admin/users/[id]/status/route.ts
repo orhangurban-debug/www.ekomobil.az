@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
-import { requireApiRoles } from "@/lib/rbac";
+import { assertCanManageTargetUser, requireAdminCapability } from "@/lib/rbac";
 import { createAdminAuditLog } from "@/server/admin-audit-store";
 import { updateAdminUserStatus } from "@/server/admin-store";
 
 const ALLOWED_STATUS = new Set(["active", "suspended", "review"]);
 
 export async function POST(req: Request, context: { params: Promise<{ id: string }> }) {
-  const auth = requireApiRoles(req, ["admin", "support"]);
+  const auth = await requireAdminCapability(req, "users.write");
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
+  if (id === auth.user.id) {
+    return NextResponse.json({ ok: false, error: "Öz hesabınızın statusunu dəyişə bilməzsiniz." }, { status: 400 });
+  }
+  const target = await assertCanManageTargetUser(auth.permissions, id);
+  if (!target.ok) return target.response;
+
   const body = (await req.json()) as { status?: string };
   const status = (body.status || "").trim();
   if (!ALLOWED_STATUS.has(status)) {

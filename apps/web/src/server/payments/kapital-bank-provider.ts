@@ -9,7 +9,8 @@ import {
   getKapitalBankGatewayLabel,
   isBirPayApiBaseUrl,
   isKapitalBankSandboxEndpoint,
-  isKapitalBankLiveReady
+  isKapitalBankLiveReady,
+  isNonLivePaymentAllowed
 } from "@/lib/kapital-bank";
 import type { PaymentCheckoutStrategy, PaymentProviderPayload } from "@/lib/payments";
 import { createBirPayPayment, getBirPayPayment } from "@/server/payments/birpay-client";
@@ -111,6 +112,9 @@ function getBasicAuthHeader(config = getKapitalBankConfig()): string {
 export async function prepareKapitalBankCheckoutSession(input: BuildKapitalBankSessionInput): Promise<KapitalBankCheckoutSession> {
   const session = buildKapitalBankCheckoutSession(input);
   const config = getKapitalBankConfig();
+  if (!isNonLivePaymentAllowed() && (session.providerMode !== "live" || !session.payload.liveReady)) {
+    throw new Error("Onlayn ödəniş hazırda aktiv deyil. Zəhmət olmasa bir az sonra yenidən cəhd edin.");
+  }
   const allowSandboxInLive = process.env.KAPITAL_BANK_ALLOW_SANDBOX_IN_LIVE === "true";
   if (
     session.providerMode === "live" &&
