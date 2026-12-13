@@ -10,7 +10,7 @@ import { ServiceInquiriesInbox } from "@/components/partners/service-inquiries-i
 import { OwnerServiceActions } from "@/components/partners/owner-service-actions";
 
 export const metadata: Metadata = {
-  title: "Servis profillərim | EkoMobil",
+  title: "Servis profillərim",
 };
 
 function statusLabel(status: string): { text: string; cls: string } {

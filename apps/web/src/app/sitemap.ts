@@ -16,7 +16,8 @@ const STATIC_ROUTES: Array<{ path: string; changeFrequency: MetadataRoute.Sitema
   { path: "/refund-policy", changeFrequency: "monthly", priority: 0.5 }
 ];
 
-export const revalidate = 3600;
+// Elan statusları tez dəyişir (satılır, arxivlənir) — sitemap ən çox 10 dəqiqə köhnə qala bilər.
+export const revalidate = 600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

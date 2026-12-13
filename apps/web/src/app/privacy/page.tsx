@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ContactActionButton } from "@/components/support/contact-action-button";
 
 export const metadata = {
-  title: "Məxfilik Siyasəti | EkoMobil",
+  title: "Məxfilik Siyasəti",
   description: "EkoMobil platformasının məxfilik siyasəti — hansı məlumatlar toplanır, necə istifadə olunur"
 };
 

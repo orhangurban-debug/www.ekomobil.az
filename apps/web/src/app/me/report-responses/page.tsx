@@ -5,7 +5,7 @@ import { getServerSessionUser } from "@/lib/auth";
 import { listPendingDefenseReportsForUser } from "@/server/user-report-store";
 
 export const metadata = {
-  title: "Şikayət cavabları | EkoMobil",
+  title: "Şikayət cavabları",
   description: "Sizə qarşı daxil edilmiş şikayətlərə müdafiə sübutu təqdim edin"
 };
 

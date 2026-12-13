@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const item = await getApprovedServiceListingBySlug(slug);
   if (!item) {
-    return { title: "Servis profili tapılmadı | EkoMobil" };
+    return { title: "Servis profili tapılmadı" };
   }
   const kindLabel =
     item.providerType === "inspection_company" ? "Ekspertiza" : "Servis";
   return {
-    title: `${item.name} | ${kindLabel} profili · EkoMobil`,
+    title: `${item.name} · ${kindLabel} profili`,
     description: `${item.name} (${item.city}) — ${item.about}`
   };
 }

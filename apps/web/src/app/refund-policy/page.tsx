@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ContactActionButton } from "@/components/support/contact-action-button";
 
 export const metadata = {
-  title: "Geri qaytarma və cərimə siyasəti | EkoMobil",
+  title: "Geri qaytarma və cərimə siyasəti",
   description: "EkoMobil platformasında geri qaytarma, texniki nasazlıq kompensasiyası və cərimə mübahisə qaydaları"
 };
 

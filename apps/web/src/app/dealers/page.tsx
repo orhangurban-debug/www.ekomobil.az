@@ -47,8 +47,9 @@ function DealerAvatar({ name, logoUrl }: { name: string; logoUrl?: string }) {
 }
 
 export const metadata = {
-  title: "Salonlar | EkoMobil",
-  description: "Azərbaycanda avtomobil salonları və salon profillərini kəşf edin."
+  title: "Salonlar",
+  description: "Azərbaycanda avtomobil salonları və salon profillərini kəşf edin.",
+  alternates: { canonical: "/dealers" }
 };
 
 export default async function DealersPage({

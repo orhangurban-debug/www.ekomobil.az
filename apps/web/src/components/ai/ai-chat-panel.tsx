@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { ListingCardData } from "@/components/listings/listing-card";
+import { formatMileageKm } from "@/lib/format-mileage";
 
 interface Message {
   role: "user" | "assistant";
@@ -280,7 +281,7 @@ export function AiChatPanel() {
                           {l.priceAzn.toLocaleString()} ₼
                         </div>
                         <div className="text-xs text-slate-500">
-                          {l.listingKind === "part" ? l.city : `${l.year} • ${l.mileageKm.toLocaleString()} km`}
+                          {l.listingKind === "part" ? l.city : `${l.year} • ${formatMileageKm(l.mileageKm)}`}
                         </div>
                       </Link>
                     ))}

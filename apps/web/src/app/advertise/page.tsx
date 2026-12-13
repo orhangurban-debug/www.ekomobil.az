@@ -10,7 +10,7 @@ import SlotCard from "@/components/ads/slot-card";
 import GeneralInquiryButton from "@/components/ads/general-inquiry-button";
 
 export const metadata: Metadata = {
-  title: "Reklam ver — EkoMobil.az",
+  title: "Reklam ver",
   description:
     "EkoMobil.az-da banner reklam yerləşdirin. Hər ay minlərlə aktiv alıcı və satıcıya çatın. Slot qiymətləri, ölçüləri və müraciət forması."
 };

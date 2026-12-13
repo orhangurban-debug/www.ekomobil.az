@@ -49,13 +49,10 @@ export const metadata: Metadata = {
     "auksion",
     "ekomobil"
   ],
-  alternates: {
-    canonical: "/"
-  },
+  // canonical burada YOX: hər səhifə öz canonical-ını verir (əks halda bütün səhifələr ana səhifəyə işarə edir).
   openGraph: {
     type: "website",
     locale: "az_AZ",
-    url: APP_URL,
     siteName: "EkoMobil",
     title: "EkoMobil — Etibarlı Avtomobil Bazarı",
     description: "Azərbaycanda VIN yoxlamalı, servis tarixçəli, şəffaf avtomobil alqı-satqı platforması.",

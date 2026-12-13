@@ -44,6 +44,7 @@ import { VEHICLE_MEDIA_PROTOCOL_MIN_IMAGES } from "@/lib/vehicle-media-constants
 import type { VehicleAiSuggestion } from "@/lib/ai/listing-vision-types";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import type { DealerPublishContext } from "@/lib/dealer-publish-types";
+import { formatMileageKm } from "@/lib/format-mileage";
 
 const STEPS = ["Şəkillər", "Məlumatlar", "Plan", "Yayımla"] as const;
 type Step = (typeof STEPS)[number];
@@ -1708,7 +1709,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                   {[
                     ["Başlıq", title],
                     ["Avtomobil", `${make} ${model} · ${year}`],
-                    ["Yürüş", `${declaredMileageKm.toLocaleString()} km`],
+                    ["Yürüş", formatMileageKm(declaredMileageKm)],
                     ["Qiymət", `${priceAzn.toLocaleString()} ₼`],
                     ["Şəhər", city],
                     ["Yanacaq", `${fuelType} · ${transmission}`],
