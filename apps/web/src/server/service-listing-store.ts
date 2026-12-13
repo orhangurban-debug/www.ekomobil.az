@@ -37,7 +37,7 @@ interface ServiceListingRow {
   created_at: Date;
 }
 
-let serviceListingsTableEnsured = false;
+let serviceListingsTableReady: Promise<void> | null = null;
 
 /**
  * DİQQƏT: bu funksiya əvvəllər HƏR çağırışda `CREATE TABLE/INDEX IF NOT EXISTS` DDL-ini
@@ -48,8 +48,15 @@ let serviceListingsTableEnsured = false;
  * biri səssizcə uğursuz olub 404 kimi görünürdü. Digər `ensureXTable()` funksiyaları kimi
  * (bax: `bootstrap-seed.ts`), DDL-i prosesin ömrü boyunca YALNIZ BİR DƏFƏ icra edirik.
  */
-async function ensureServiceListingsTable(): Promise<void> {
-  if (serviceListingsTableEnsured) return;
+function ensureServiceListingsTable(): Promise<void> {
+  // Paralel ilk sorğular DDL-i eyni anda işə salmasın deyə hamısı eyni Promise-i gözləyir.
+  if (!serviceListingsTableReady) {
+    serviceListingsTableReady = runEnsureServiceListingsTable();
+  }
+  return serviceListingsTableReady;
+}
+
+async function runEnsureServiceListingsTable(): Promise<void> {
   try {
     const pool = getPgPool();
     await pool.query(`
@@ -88,9 +95,10 @@ async function ensureServiceListingsTable(): Promise<void> {
       ALTER TABLE service_listings ADD COLUMN IF NOT EXISTS branches JSONB NOT NULL DEFAULT '[]'::jsonb;
       CREATE INDEX IF NOT EXISTS idx_service_listings_owner ON service_listings (owner_user_id);
     `).catch(() => {});
-    serviceListingsTableEnsured = true;
   } catch {
     // Non-blocking safety net — migration 048_service_listings.sql is the source of truth.
+    // Növbəti çağırışda yenidən cəhd edilsin.
+    serviceListingsTableReady = null;
   }
 }
 

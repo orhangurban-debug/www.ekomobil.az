@@ -123,5 +123,13 @@ export async function GET(req: Request) {
   }
 
   const summary = await runExpireListings();
+  if (summary.errors.length > 0) {
+    // Xəta 200 ilə qaytarılanda Vercel Cron uğurlu sayır və problem görünmür.
+    console.error("[cron/expire-listings]", summary.errors);
+    return NextResponse.json(
+      { ok: false, summary, ts: new Date().toISOString() },
+      { status: 500 }
+    );
+  }
   return NextResponse.json({ ok: true, summary, ts: new Date().toISOString() });
 }

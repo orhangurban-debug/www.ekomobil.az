@@ -69,7 +69,25 @@ function mapRow(row: InvoiceRow): InvoiceRecord {
   };
 }
 
-export async function ensureInvoicesTable(): Promise<void> {
+let invoicesTableReady: Promise<void> | null = null;
+
+/**
+ * Sxemin mənbəyi `scripts/migrations/044_invoices_tax_fields.sql`-dir. Bu funksiya yalnız
+ * təhlükəsizlik toru kimi qalır və DDL prosesin ömrü boyunca BİR DƏFƏ işləyir (əvvəl hər
+ * invoys sorğusunda CREATE/ALTER TABLE icra olunurdu — lazımsız kilidlər və gecikmə).
+ * Paralel ilk çağırışlar eyni Promise-i gözləyir; xəta olarsa növbəti çağırış yenidən cəhd edir.
+ */
+export function ensureInvoicesTable(): Promise<void> {
+  if (!invoicesTableReady) {
+    invoicesTableReady = runEnsureInvoicesTable().catch((error) => {
+      invoicesTableReady = null;
+      throw error;
+    });
+  }
+  return invoicesTableReady.catch(() => undefined);
+}
+
+async function runEnsureInvoicesTable(): Promise<void> {
   try {
     const pool = getPgPool();
     await pool.query(`
@@ -102,8 +120,11 @@ export async function ensureInvoicesTable(): Promise<void> {
       ALTER TABLE invoices ADD COLUMN IF NOT EXISTS net_amount_azn NUMERIC(10,2) NOT NULL DEFAULT 0;
       ALTER TABLE invoices ADD COLUMN IF NOT EXISTS vat_amount_azn NUMERIC(10,2) NOT NULL DEFAULT 0;
     `);
-  } catch {
-    // table may already exist in slightly different form; continue
+  } catch (error) {
+    // Cədvəl artıq bir qədər fərqli formada mövcud ola bilər; sorğular davam edir,
+    // amma növbəti çağırışda yenidən yoxlanılsın.
+    console.warn("[invoices] ensureInvoicesTable failed:", error);
+    throw error;
   }
 }
 
