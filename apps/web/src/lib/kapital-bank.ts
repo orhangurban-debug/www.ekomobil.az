@@ -69,6 +69,15 @@ export function isKapitalBankLiveReady(config = getKapitalBankConfig()): boolean
 }
 
 /**
+ * Production runtime-da yalnız real (live) bank ödənişləri qəbul edilir. Mock/disabled
+ * rejimdə yaradılan və ya callback-dəki `?status=` dəyəri ilə yekunlaşan ödəniş pulsuz
+ * VIP/boost/biznes paketi vermək deməkdir, ona görə production-da tam bağlıdır.
+ */
+export function isNonLivePaymentAllowed(): boolean {
+  return process.env.NODE_ENV !== "production";
+}
+
+/**
  * Mock payment endpoints (which finalize payments without real money) must NEVER be
  * reachable in production, regardless of KAPITAL_BANK_MODE. A production deploy that is
  * accidentally left in `mock` mode would otherwise expose endpoints that mark payments

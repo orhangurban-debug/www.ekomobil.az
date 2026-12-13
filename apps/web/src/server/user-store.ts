@@ -438,10 +438,18 @@ export async function upsertUserFromGoogle(input: GoogleOAuthIdentity): Promise<
         [userId, input.fullName ?? null, input.avatarUrl ?? null]
       );
     } else {
-      await client.query(
-        `UPDATE users SET email_verified = true WHERE id = $1`,
-        [user.id]
-      );
+      if (user.email_verified) {
+        await client.query(`UPDATE users SET email_verified = true WHERE id = $1`, [user.id]);
+      } else {
+        // Pre-account-takeover qoruması: kimsə qurbanın e-poçtu ilə parol hesabı açıb onu
+        // təsdiqləməyibsə, Google (e-poçtu təsdiqlənmiş) həmin hesaba bağlananda köhnə parol
+        // ləğv olunur. Əks halda hücumçu öz parolu ilə bağlanmış hesaba girməyə davam edərdi.
+        // Həqiqi sahib parol lazım olsa "parolu unutdum" ilə yenisini təyin edə bilər.
+        await client.query(
+          `UPDATE users SET email_verified = true, password_hash = $2 WHERE id = $1`,
+          [user.id, hashPassword(randomUUID())]
+        );
+      }
       await client.query(
         `
           INSERT INTO user_profiles (user_id, full_name, avatar_url)

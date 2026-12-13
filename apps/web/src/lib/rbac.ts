@@ -5,7 +5,7 @@ import {
   hasCapability,
   resolveEffectivePermissions
 } from "@/lib/admin-permissions";
-import { getAdminGrantForUser } from "@/server/admin-store";
+import { getAdminGrantForUser, getUserRoleById } from "@/server/admin-store";
 
 export async function requirePageRoles(roles: UserRole[]) {
   const user = await getServerSessionUser();
@@ -91,4 +91,34 @@ export async function requirePageAdminCapability(capability: AdminCapability) {
   }
 
   return { ok: true as const, user: auth.user, permissions, grant };
+}
+
+/**
+ * Hədəf istifadəçi üzərində yazma əməliyyatı (status, profil) üçün əlavə qoruma:
+ * - hədəf mövcud olmalıdır;
+ * - staff hesabları (admin/support) yalnız `users.assign_staff` səlahiyyəti olan
+ *   (super admin səviyyəli) istifadəçi tərəfindən dəyişdirilə bilər.
+ */
+export async function assertCanManageTargetUser(
+  permissions: AdminCapability[],
+  targetUserId: string
+): Promise<{ ok: true } | { ok: false; response: NextResponse }> {
+  const targetRole = await getUserRoleById(targetUserId);
+  if (!targetRole) {
+    return {
+      ok: false,
+      response: NextResponse.json({ ok: false, error: "İstifadəçi tapılmadı." }, { status: 404 })
+    };
+  }
+  const isStaffTarget = targetRole === "admin" || targetRole === "support";
+  if (isStaffTarget && !hasCapability(permissions, "users.assign_staff")) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { ok: false, error: "Staff hesablarını yalnız super admin dəyişə bilər." },
+        { status: 403 }
+      )
+    };
+  }
+  return { ok: true };
 }

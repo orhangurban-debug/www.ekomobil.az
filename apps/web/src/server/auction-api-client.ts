@@ -17,7 +17,9 @@ export async function fetchAuctionApi(path: string, init?: RequestInit): Promise
     ...init,
     headers: {
       ...(init?.headers ?? {}),
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      // auction-api bid/internal endpoint-ləri bu secret olmadan 401 qaytarır.
+      "x-auction-internal-secret": process.env.AUCTION_API_INTERNAL_SECRET ?? ""
     },
     cache: "no-store"
   });
@@ -31,9 +33,6 @@ export async function notifyAuctionApiEvent(input: {
 }): Promise<void> {
   const response = await fetchAuctionApi("/api/internal/events", {
     method: "POST",
-    headers: {
-      "x-auction-internal-secret": process.env.AUCTION_API_INTERNAL_SECRET ?? ""
-    },
     body: JSON.stringify(input)
   });
   if (response && !response.ok) {

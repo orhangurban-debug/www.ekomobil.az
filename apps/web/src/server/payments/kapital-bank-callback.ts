@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { PaymentProviderPayload } from "@/lib/payments";
+import { isNonLivePaymentAllowed } from "@/lib/kapital-bank";
 import { getKapitalBankOrderStatus } from "@/server/payments/kapital-bank-provider";
 
 export function toKapitalBankInternalStatus(status: string | null): "succeeded" | "failed" | "cancelled" {
@@ -130,7 +131,16 @@ export function verifyKapitalBankWebhookSignature(input: {
   signature: string | null | undefined;
   providerPayload?: PaymentProviderPayload;
 }): { ok: boolean; reason?: string } {
-  if (!isBirPayPayload(input.providerPayload) || input.providerPayload?.mode !== "live") {
+  if (input.providerPayload?.mode !== "live") {
+    // Production-da live olmayan ödəniş callback-i heç vaxt qəbul edilmir.
+    if (!isNonLivePaymentAllowed()) {
+      return { ok: false, reason: "Live olmayan ödəniş production-da qəbul edilmir" };
+    }
+    return { ok: true };
+  }
+  if (!isBirPayPayload(input.providerPayload)) {
+    // Legacy live gateway imza göndərmir; status yalnız bank sorğusu ilə təsdiqlənir
+    // (resolveKapitalBankPaymentStatus fallback-ə icazə vermir).
     return { ok: true };
   }
   const secret = process.env.KAPITAL_BANK_SECRET;
@@ -161,6 +171,13 @@ export async function resolveKapitalBankPaymentStatus(input: {
   const remoteOrderPassword = input.providerPayload?.remoteOrderPassword;
   const providerMode = input.providerPayload?.mode;
 
+  // Production-da yalnız live ödənişlər bank tərəfindəki sifariş statusu ilə yekunlaşır.
+  // Callback-dəki status (?status=ok və s.) heç vaxt etibarlı mənbə deyil.
+  const fallbackAllowed = providerMode !== "live" && isNonLivePaymentAllowed();
+  if (!isNonLivePaymentAllowed() && providerMode !== "live") {
+    throw new Error("Live olmayan ödəniş production-da yekunlaşdırıla bilməz");
+  }
+
   // In live mode we must resolve from the bank-side order state.
   // Accepting callback-provided fallback statuses in live mode is unsafe.
   if (providerMode === "live" && !remoteOrderId) {
@@ -190,7 +207,7 @@ export async function resolveKapitalBankPaymentStatus(input: {
         verification: "remote_order_status",
       };
     } catch {
-      if (providerMode === "live") {
+      if (providerMode === "live" || !fallbackAllowed) {
         throw new Error("Live rejimdə ödəniş statusu bankdan təsdiqlənmədi");
       }
       if (input.fallbackStatus) {
@@ -204,6 +221,9 @@ export async function resolveKapitalBankPaymentStatus(input: {
     }
   }
 
+  if (!fallbackAllowed) {
+    throw new Error("Ödəniş statusu bankdan təsdiqlənmədi");
+  }
   return {
     status: toKapitalBankInternalStatus(input.fallbackStatus ?? null),
     verification: "fallback",

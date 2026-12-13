@@ -437,6 +437,12 @@ export async function listAdminUsers(limit = 100): Promise<AdminUserRow[]> {
   }
 }
 
+export async function getUserRoleById(userId: string): Promise<UserRole | null> {
+  const pool = getPgPool();
+  const result = await pool.query<{ role: UserRole }>(`SELECT role FROM users WHERE id = $1 LIMIT 1`, [userId]);
+  return result.rows[0]?.role ?? null;
+}
+
 export async function updateAdminUserRole(userId: string, role: UserRole): Promise<void> {
   const pool = getPgPool();
   await pool.query(`UPDATE users SET role = $2 WHERE id = $1`, [userId, role]);

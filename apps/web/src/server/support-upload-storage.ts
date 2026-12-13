@@ -54,11 +54,57 @@ function encodeProxyUrl(folder: string, blobUrl: string): string {
  * Returns { folder, blobUrl } or null if the segment is not base64url-encoded
  * (older entries or local-mode paths).
  */
+const BLOB_HOST_SUFFIX = ".blob.vercel-storage.com";
+
+function isSafePathSegment(segment: string): boolean {
+  return (
+    segment.length > 0 &&
+    segment !== "." &&
+    segment !== ".." &&
+    !segment.includes("/") &&
+    !segment.includes("\\") &&
+    !segment.includes("\0")
+  );
+}
+
+/**
+ * Proxy path-dəki base64 blob URL-i yalnız bizim Vercel Blob host-una və eyni qovluğa
+ * (`folder`) aid olduqda qəbul edilir. Əks halda public qovluq adı ilə (məs. listing-images)
+ * məxfi qovluqdakı (KYC, hərrac sənədləri) faylı girişsiz oxumaq mümkün olardı.
+ */
+export function isAllowedBlobUrlForFolder(blobUrl: string, folder: string): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(blobUrl);
+  } catch {
+    return false;
+  }
+  if (parsed.protocol !== "https:") return false;
+  if (parsed.username || parsed.password || parsed.port) return false;
+  const host = parsed.hostname.toLowerCase();
+  if (!host.endsWith(BLOB_HOST_SUFFIX)) return false;
+  if (parsed.search || parsed.hash) return false;
+
+  let segments: string[];
+  try {
+    segments = parsed.pathname.split("/").filter(Boolean).map((seg) => decodeURIComponent(seg));
+  } catch {
+    return false;
+  }
+  if (segments.length < 2) return false;
+  if (!segments.every(isSafePathSegment)) return false;
+  return segments[0] === folder;
+}
+
 export function decodeProxyPath(
   parts: string[]
-): { folder: string; blobUrl: string | null; localRelative: string } {
+): { folder: string; blobUrl: string | null; localRelative: string; invalid?: boolean } {
   const folder = parts[0] ?? "";
   const localRelative = parts.join("/");
+
+  if (!parts.length || !parts.every(isSafePathSegment)) {
+    return { folder, blobUrl: null, localRelative, invalid: true };
+  }
 
   if (parts.length >= 2) {
     const last = parts[parts.length - 1];
@@ -70,6 +116,9 @@ export function decodeProxyPath(
       try {
         const decoded = Buffer.from(last, "base64url").toString("utf8");
         if (decoded.startsWith("https://")) {
+          if (!isAllowedBlobUrlForFolder(decoded, folder)) {
+            return { folder, blobUrl: null, localRelative, invalid: true };
+          }
           return { folder, blobUrl: decoded, localRelative };
         }
       } catch {
@@ -209,7 +258,11 @@ function inferContentType(filePath: string): string {
 export async function readSupportUploadStream(
   parts: string[]
 ): Promise<{ stream: ReadableStream<Uint8Array>; contentType: string } | null> {
-  const { folder, blobUrl, localRelative } = decodeProxyPath(parts);
+  const { folder, blobUrl, localRelative, invalid } = decodeProxyPath(parts);
+  if (invalid) {
+    console.warn(`[upload-proxy] rejected proxy path for folder=${folder}`);
+    return null;
+  }
   const mode = resolveStorageMode();
 
   if (mode === "vercel_blob") {

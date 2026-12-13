@@ -9,6 +9,7 @@ import type { PenaltyAmountsJson } from "@/lib/auction-system-settings";
 import { getSystemSettings } from "@/server/system-settings-store";
 import {
   type AuctionDepositRecord,
+  type AuctionDepositStatus,
   type AuctionFinancialEventRecord,
   type AuctionParticipantRecord
 } from "@/lib/auction";
@@ -715,6 +716,9 @@ export async function getAuctionDepositByRemoteOrderId(remoteOrderId: string): P
   }
 }
 
+/** Bank callback-i ilə yekunlaşdırıla bilən depozit statusları. */
+const FINALIZABLE_DEPOSIT_STATUSES: AuctionDepositStatus[] = ["pending", "redirect_ready", "failed"];
+
 export async function finalizeAuctionDeposit(input: {
   depositId: string;
   status: "succeeded" | "failed" | "cancelled";
@@ -722,7 +726,10 @@ export async function finalizeAuctionDeposit(input: {
 }): Promise<{ ok: boolean; error?: string; deposit?: AuctionDepositRecord }> {
   const deposit = await getAuctionDeposit(input.depositId);
   if (!deposit) return { ok: false, error: "Deposit tapılmadı" };
-  if (deposit.status === "held") {
+  // Yalnız hələ yekunlaşmamış depozitlər callback ilə dəyişə bilər. Təkrar gələn bank
+  // callback-i artıq qaytarılmış (returned) və ya tutulmuş (forfeited) depoziti yenidən
+  // "held" etməməlidir.
+  if (!FINALIZABLE_DEPOSIT_STATUSES.includes(deposit.status)) {
     return { ok: true, deposit };
   }
 
@@ -742,19 +749,25 @@ export async function finalizeAuctionDeposit(input: {
            payment_reference = COALESCE($3, payment_reference),
            updated_at = NOW()
        WHERE id = $1
-         AND status <> 'held'
+         AND status = ANY($4::text[])
        RETURNING *`,
-      [input.depositId, nextStatus, input.paymentReference ?? null]
+      [input.depositId, nextStatus, input.paymentReference ?? null, FINALIZABLE_DEPOSIT_STATUSES]
     );
     if (result.rows[0]) {
       updated = mapDepositRow(result.rows[0]);
     } else {
+      // Paralel callback artıq statusu dəyişib — heç bir yan təsir (audit, faktura) etmə.
       const existing = await pool.query<AuctionDepositRow>(`SELECT * FROM auction_deposits WHERE id = $1 LIMIT 1`, [input.depositId]);
-      updated = existing.rows[0] ? mapDepositRow(existing.rows[0]) : null;
+      return existing.rows[0]
+        ? { ok: true, deposit: mapDepositRow(existing.rows[0]) }
+        : { ok: false, error: "Deposit tapılmadı" };
     }
   } catch (error) {
     assertAuctionMemoryFallbackAllowed(error);
     const item = getAuctionDepositsMemory().find((entry) => entry.id === input.depositId);
+    if (item && !FINALIZABLE_DEPOSIT_STATUSES.includes(item.status)) {
+      return { ok: true, deposit: item };
+    }
     if (item) {
       item.status = nextStatus;
       item.paymentReference = input.paymentReference ?? item.paymentReference;

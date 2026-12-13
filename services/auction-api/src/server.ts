@@ -9,6 +9,7 @@ import { connectRedis } from "./redis";
 import { initRealtime } from "./realtime";
 import { startAuctionCloseWorker } from "./auction-close-worker";
 import { registerBidRoutes } from "./routes/bids";
+import { INTERNAL_SECRET_HEADER, isInternalRequestAuthorized } from "./internal-auth";
 import { registerStreamRoutes } from "./routes/stream";
 
 const app = Fastify({ logger: true });
@@ -56,7 +57,7 @@ async function main() {
       occurredAt?: string;
     };
   }>("/api/internal/events", async (request, reply) => {
-    if (config.internalSecret && request.headers["x-auction-internal-secret"] !== config.internalSecret) {
+    if (!isInternalRequestAuthorized(request.headers[INTERNAL_SECRET_HEADER])) {
       return reply.code(401).send({ ok: false, error: "Unauthorized" });
     }
     if (!request.body.auctionId || !request.body.type || !request.body.payload) {

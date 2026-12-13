@@ -1,13 +1,19 @@
 import type { FastifyInstance } from "fastify";
 import { getAuctionState, placeBid } from "../bid-engine";
 import { publishRealtimeEvent } from "../realtime";
+import { INTERNAL_SECRET_HEADER, isInternalRequestAuthorized } from "../internal-auth";
 
 export async function registerBidRoutes(app: FastifyInstance): Promise<void> {
   app.post<{
     Params: { id: string };
     Body: { bidderUserId?: string; amountAzn?: number; autoBidMaxAzn?: number; ip?: string; deviceFingerprint?: string };
   }>("/api/auctions/:id/bids", async (request, reply) => {
-    if (!request.body.bidderUserId || !request.body.amountAzn || request.body.amountAzn <= 0) {
+    // bidderUserId body-dən gəlir, ona görə bu endpoint yalnız sessiyanı yoxlamış
+    // web tətbiqindən (daxili secret ilə) çağırıla bilər.
+    if (!isInternalRequestAuthorized(request.headers[INTERNAL_SECRET_HEADER])) {
+      return reply.code(401).send({ ok: false, error: "Unauthorized" });
+    }
+    if (!request.body?.bidderUserId || !request.body.amountAzn || request.body.amountAzn <= 0) {
       return reply.code(400).send({ ok: false, error: "Keçərli bidder və bid məbləği tələb olunur" });
     }
 
