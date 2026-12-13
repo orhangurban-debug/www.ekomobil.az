@@ -66,6 +66,13 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Tək kanonik host: www.ekomobil.az → ekomobil.az (308, yol və query saxlanılır).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ekomobil.az" }],
+        destination: "https://ekomobil.az/:path*",
+        permanent: true,
+      },
       // /sellers (no ID) has no index page — redirect to listings browse
       { source: "/sellers", destination: "/listings", permanent: false },
       // /dealers index is now a proper public page, but keep old /dealer dashboard accessible via profile menu
