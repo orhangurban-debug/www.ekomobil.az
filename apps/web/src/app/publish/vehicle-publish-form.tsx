@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { publishPrefillQuery, type PublishPrefill } from "@/lib/publish-prefill";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ComboboxInput } from "@/components/ui/combobox-input";
@@ -272,9 +273,16 @@ function StepIndicator({ current }: { current: Step }) {
   );
 }
 
-export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishContext: DealerPublishContext }) {
+export function VehiclePublishForm({
+  dealerPublishContext,
+  prefill = {}
+}: {
+  dealerPublishContext: DealerPublishContext;
+  prefill?: PublishPrefill;
+}) {
   const router = useRouter();
-  const { loading: authLoading, ready: authReady } = useRequireAuth("/publish");
+  const prefillQuery = publishPrefillQuery(prefill);
+  const { loading: authLoading, ready: authReady } = useRequireAuth(prefillQuery ? `/publish?${prefillQuery}` : "/publish");
   const salonAccessEnabled = dealerPublishContext.salonAccessEnabled;
   const dealerPlan = dealerPublishContext.plan;
   const salonProfile = dealerPublishContext.profile;
@@ -282,7 +290,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
   const [title, setTitle] = useState("");
   const [titleTouched, setTitleTouched] = useState(false);
   const [description, setDescription] = useState("");
-  const [priceAzn, setPriceAzn] = useState(0);
+  const [priceAzn, setPriceAzn] = useState(prefill.priceAzn ?? 0);
   const [city, setCity] = useState(salonProfile?.city ?? "Bakı");
   const [vin, setVin] = useState("");
   const [vinInfoType, setVinInfoType] = useState<"link" | "document">("link");
@@ -292,10 +300,10 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
   const [serviceHistoryUrl, setServiceHistoryUrl] = useState("");
   const [serviceHistoryDocumentRef, setServiceHistoryDocumentRef] = useState("");
   const [photoGuideCategory, setPhotoGuideCategory] = useState<VehiclePhotoGuideCategory>("car");
-  const [make, setMake] = useState("");
-  const [model, setModel] = useState("");
-  const [year, setYear] = useState(2020);
-  const [declaredMileageKm, setDeclaredMileageKm] = useState(0);
+  const [make, setMake] = useState(prefill.make ?? "");
+  const [model, setModel] = useState(prefill.model ?? "");
+  const [year, setYear] = useState(prefill.year ?? 2020);
+  const [declaredMileageKm, setDeclaredMileageKm] = useState(prefill.mileageKm ?? 0);
   const [fuelType, setFuelType] = useState("Benzin");
   const [engineType, setEngineType] = useState("Atmosfer");
   const [transmission, setTransmission] = useState("Avtomat");

@@ -29,7 +29,8 @@ function toCardData(item: {
   vinVerified: boolean; sellerVerified: boolean; mediaComplete: boolean;
   imageUrl?: string;
   vinProvided?: boolean; creditAvailable?: boolean; barterAvailable?: boolean;
-  priceInsight?: string; mileageFlagSeverity?: string; planType?: "free" | "standard" | "vip"
+  priceInsight?: string; mileageFlagSeverity?: string; planType?: "free" | "standard" | "vip";
+  marketSignal?: ListingCardData["marketSignal"]
 }): ListingCardData {
   return {
     id: item.id, title: item.title, priceAzn: item.priceAzn, city: item.city,
@@ -41,7 +42,8 @@ function toCardData(item: {
     mediaComplete: item.mediaComplete,
     creditAvailable: item.creditAvailable,
     barterAvailable: item.barterAvailable,
-    priceInsight: (item.priceInsight as ListingCardData["priceInsight"]) ?? "market_rate",
+    priceInsight: item.priceInsight as ListingCardData["priceInsight"],
+    marketSignal: item.marketSignal,
     mileageFlagSeverity: item.mileageFlagSeverity as ListingCardData["mileageFlagSeverity"],
     planType: item.planType
   };
@@ -269,8 +271,8 @@ export default async function HomePage() {
             <h2 className="font-display text-3xl font-bold leading-[1.08] sm:text-[2.5rem]">{homeContent.sellCtaTitle}</h2>
             <p className="max-w-lg text-[17px] leading-relaxed text-[#B9C0CA]">{homeContent.sellCtaText}</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/publish" className="btn-primary min-h-[52px] px-6">Elan yerləşdir</Link>
-              <Link href="/pricing" className="btn-ghost-dark min-h-[52px] px-6">Planları gör</Link>
+              <Link href="/sell" className="btn-primary min-h-[52px] px-6">Maşınım neçəyə gedər?</Link>
+              <Link href="/publish" className="btn-ghost-dark min-h-[52px] px-6">Elan yerləşdir</Link>
             </div>
           </div>
           <ol className="flex min-w-0 flex-[1_1_320px] flex-col gap-3">

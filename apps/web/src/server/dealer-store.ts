@@ -3,7 +3,8 @@ import { getPgPool } from "@/lib/postgres";
 import { listingPlanPriorityOrderSql } from "@/lib/listing-plan-order";
 import { LeadRecord, ListingSummary } from "@/lib/marketplace-types";
 import { ensureSeedData } from "@/server/bootstrap-seed";
-import { createListingRecord, inferPriceInsight, listingMediaOrderSql } from "@/server/listing-store";
+import { createListingRecord, listingMediaOrderSql } from "@/server/listing-store";
+import { attachMarketSignals } from "@/server/market-price-store";
 import { buildVehicleListingTitle } from "@/lib/listing-title";
 import { listingSellerContextSelectSql, resolveListingTrustSignals } from "@/lib/listing-seller-verification";
 import type { BusinessProfileEntitlements } from "@/server/business-plan-store";
@@ -200,8 +201,7 @@ export async function getDealerDashboard(userId: string): Promise<{
         trustScore: row.trust_score ?? 50,
         vinVerified: row.vin_verified ?? false,
         sellerVerified: row.seller_verified ?? false,
-        mediaComplete: row.media_complete ?? false,
-        priceInsight: row.listing_kind === "part" ? undefined : inferPriceInsight(row.price_azn)
+        mediaComplete: row.media_complete ?? false
       })),
       leads
     };
@@ -545,8 +545,7 @@ export async function getPublicDealerProfile(
       trustScore: trust.trustScore,
       vinVerified: r.vin_verified ?? false,
       sellerVerified: trust.sellerVerified,
-      mediaComplete: r.media_complete ?? false,
-      priceInsight: r.listing_kind === "part" ? undefined : inferPriceInsight(r.price_azn)
+      mediaComplete: r.media_complete ?? false
     };
     });
 
@@ -569,7 +568,7 @@ export async function getPublicDealerProfile(
       workingHours: dealer.working_hours ?? undefined,
       showWhatsapp: dealer.show_whatsapp ?? false,
       showWebsite: dealer.show_website ?? false,
-      inventory
+      inventory: await attachMarketSignals(inventory)
     };
   } catch (error) {
     console.error("getPublicDealerProfile failed:", error);

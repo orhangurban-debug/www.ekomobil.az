@@ -3,7 +3,7 @@
  * Rənglər açıqlıqca da fərqlənir (mavi tünd, narıncı açıq) — rəng korluğunda da oxunur.
  */
 
-export type PriceInsight = "below_market" | "market_rate" | "above_market";
+import { MARKET_TIER_LABEL, type MarketTier } from "@/lib/market-price";
 
 export function TrustGauge({
   score,
@@ -55,33 +55,35 @@ export function TrustGauge({
   );
 }
 
-const INSIGHT_META: Record<PriceInsight, { label: string; position: number; className: string }> = {
-  below_market: { label: "Bazardan ucuz", position: 18, className: "text-[#0B5E87]" },
-  market_rate: { label: "Bazar qiymətində", position: 50, className: "text-[#4A525E]" },
-  above_market: { label: "Bazardan baha", position: 82, className: "text-[#C2410C]" }
+const TIER_META: Record<MarketTier, { position: number; className: string }> = {
+  great: { position: 10, className: "text-[#0B5E87]" },
+  good: { position: 30, className: "text-[#0B5E87]" },
+  fair: { position: 50, className: "text-[#4A525E]" },
+  high: { position: 70, className: "text-[#C2410C]" },
+  overpriced: { position: 90, className: "text-[#C2410C]" }
 };
 
-export function marketInsightLabel(insight: PriceInsight): string {
-  return INSIGHT_META[insight].label;
-}
-
+/** 5 pilləli bazar zolağı: Əla / Yaxşı / Bazar / Baha / Çox baha. */
 export function MarketMeter({
-  insight,
+  tier,
   size = "sm",
   caption
 }: {
-  insight: PriceInsight;
+  tier: MarketTier;
   size?: "sm" | "lg";
   caption?: string;
 }) {
-  const meta = INSIGHT_META[insight];
+  const meta = TIER_META[tier];
   const barH = size === "lg" ? "h-2.5" : "h-1.5";
   const markH = size === "lg" ? "h-5 -top-[5px] w-1.5" : "h-3.5 -top-1 w-1";
   return (
     <div className="flex flex-col gap-1.5">
       <div
         className={`relative ${barH} rounded-full`}
-        style={{ background: "linear-gradient(90deg,#0B5E87 0 33%,#CFC9BE 33% 66%,#C2410C 66%)" }}
+        style={{
+          background:
+            "linear-gradient(90deg,#08415E 0 20%,#0B5E87 20% 40%,#CFC9BE 40% 60%,#E8915F 60% 80%,#C2410C 80%)"
+        }}
         aria-hidden="true"
       >
         <span
@@ -90,7 +92,7 @@ export function MarketMeter({
         />
       </div>
       <div className={`text-[13px] font-semibold ${meta.className}`}>
-        {meta.label}
+        {MARKET_TIER_LABEL[tier]}
         {caption ? <span className="font-normal text-[#4A525E]"> · {caption}</span> : null}
       </div>
     </div>
