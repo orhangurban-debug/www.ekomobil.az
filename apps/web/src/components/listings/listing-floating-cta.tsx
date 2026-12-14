@@ -26,7 +26,7 @@ export function ListingFloatingCta({
   return (
     <div className="floating-cta">
       <p className="line-clamp-2 text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
-      <p className="mt-1 text-2xl font-bold text-[#0057FF]">
+      <p className="mt-1 text-2xl font-bold text-[#0B5E87]">
         {priceAzn.toLocaleString("az-AZ")} ₼
       </p>
       <p className="mt-0.5 text-xs text-slate-400">{subtitle ?? `${city} • ${year}`}</p>

@@ -136,12 +136,12 @@ export default function RegisterPage() {
             onClick={() => setIntent(item.id)}
             className={`flex flex-col items-center gap-1.5 rounded-2xl border-2 p-4 text-center transition ${
               intent === item.id
-                ? "border-[#0057FF] bg-[#0057FF]/5"
+                ? "border-[#0B5E87] bg-[#0B5E87]/5"
                 : "glass-panel border-slate-900/10 hover:border-slate-900/15"
             }`}
           >
             <span className="text-2xl">{item.icon}</span>
-            <span className={`text-sm font-semibold ${intent === item.id ? "text-[#0057FF]" : "text-slate-900"}`}>
+            <span className={`text-sm font-semibold ${intent === item.id ? "text-[#0B5E87]" : "text-slate-900"}`}>
               {item.label}
             </span>
             <span className="text-[11px] leading-tight text-slate-400">{item.sub}</span>
@@ -162,11 +162,11 @@ export default function RegisterPage() {
               onClick={() => setBusinessVertical(item.id)}
               className={`rounded-xl border-2 p-3 text-left transition ${
                 businessVertical === item.id
-                  ? "border-[#0057FF] bg-[#0057FF]/5"
+                  ? "border-[#0B5E87] bg-[#0B5E87]/5"
                   : "glass-panel border-slate-900/10 hover:border-slate-900/15"
               }`}
             >
-              <p className={`text-sm font-semibold ${businessVertical === item.id ? "text-[#0057FF]" : "text-slate-900"}`}>
+              <p className={`text-sm font-semibold ${businessVertical === item.id ? "text-[#0B5E87]" : "text-slate-900"}`}>
                 {item.label}
               </p>
               <p className="mt-1 text-[11px] text-slate-500">{item.sub}</p>
@@ -177,13 +177,13 @@ export default function RegisterPage() {
 
       {/* Intent-specific info */}
       {intent !== "personal" && (
-        <div className="mb-6 rounded-xl border border-[#0057FF]/30 bg-[#0057FF]/5 px-4 py-4 text-sm">
-          <p className="font-semibold text-[#0057FF]">{info.title}</p>
+        <div className="mb-6 rounded-xl border border-[#0B5E87]/30 bg-[#0B5E87]/5 px-4 py-4 text-sm">
+          <p className="font-semibold text-[#0B5E87]">{info.title}</p>
           <p className="mt-1 text-slate-600 leading-relaxed">{info.body}</p>
           {info.cta && info.href && (
             <a
               href={info.href}
-              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0057FF] hover:underline"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0B5E87] hover:underline"
             >
               {info.cta} →
             </a>
@@ -280,7 +280,7 @@ export default function RegisterPage() {
               className="mt-0.5 h-4 w-4 rounded border-slate-900/15"
             />
             <span>
-              <Link href="/terms" className="font-medium text-[#0057FF] hover:underline" target="_blank">
+              <Link href="/terms" className="font-medium text-[#0B5E87] hover:underline" target="_blank">
                 İstifadəçi Razılaşmasını
               </Link>{" "}
               oxudum və qəbul edirəm.
@@ -294,7 +294,7 @@ export default function RegisterPage() {
               className="mt-0.5 h-4 w-4 rounded border-slate-900/15"
             />
             <span>
-              <Link href="/privacy" className="font-medium text-[#0057FF] hover:underline" target="_blank">
+              <Link href="/privacy" className="font-medium text-[#0B5E87] hover:underline" target="_blank">
                 Məxfilik Siyasətini
               </Link>{" "}
               oxudum və qəbul edirəm.
@@ -303,7 +303,7 @@ export default function RegisterPage() {
           <p className="text-xs text-slate-500">
             Qeydiyyat məlumatlarınız fırıldaqçılıq hallarının araşdırılması və qanuni tələblər çərçivəsində
             saxlanıla bilər.{" "}
-            <Link href="/legal" className="text-[#0057FF] hover:underline">
+            <Link href="/legal" className="text-[#0B5E87] hover:underline">
               Ətraflı
             </Link>
           </p>
@@ -316,7 +316,7 @@ export default function RegisterPage() {
 
       <p className="mt-6 text-center text-sm text-slate-500">
         Artıq hesabınız var?{" "}
-        <Link href="/login" className="font-medium text-[#0057FF] hover:underline">
+        <Link href="/login" className="font-medium text-[#0B5E87] hover:underline">
           Daxil olun
         </Link>
       </p>

@@ -388,7 +388,7 @@ export function UserManagementTable({
                   {canEditRoles && (user.role === "admin" || user.role === "support") && !isSelf && (
                     <button
                       type="button"
-                      className="block text-[11px] font-semibold text-[#0057FF] hover:underline"
+                      className="block text-[11px] font-semibold text-[#0B5E87] hover:underline"
                       onClick={() => setGrantTarget(user)}
                     >
                       Səlahiyyətləri düzəlt

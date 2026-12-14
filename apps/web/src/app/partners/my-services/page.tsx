@@ -42,7 +42,7 @@ export default async function MyServicesPage() {
         </div>
         <Link
           href="/partners/inspection"
-          className="rounded-xl bg-[#0057FF] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#004ADF]"
+          className="rounded-xl bg-[#0B5E87] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#004ADF]"
         >
           + Yeni profil
         </Link>
@@ -74,7 +74,7 @@ export default async function MyServicesPage() {
           </div>
           <Link
             href="/partners/inspection"
-            className="rounded-xl bg-[#0057FF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004ADF]"
+            className="rounded-xl bg-[#0B5E87] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#004ADF]"
           >
             Servis profili yarat
           </Link>

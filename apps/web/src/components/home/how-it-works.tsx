@@ -38,8 +38,8 @@ export function HowItWorks() {
             const Icon = item.icon;
             return (
               <div key={item.step} className="relative rounded-2xl border border-slate-900/8 bg-white/80 p-5 backdrop-blur-xl">
-                <span className="text-4xl font-black text-[#0057FF]/10">{item.step}</span>
-                <div className="mt-2 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0057FF]/10 text-[#0057FF]">
+                <span className="text-4xl font-black text-[#0B5E87]/10">{item.step}</span>
+                <div className="mt-2 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B5E87]/10 text-[#0B5E87]">
                   <Icon className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
                 </div>
                 <h3 className="mt-3 font-semibold text-slate-900">{item.title}</h3>

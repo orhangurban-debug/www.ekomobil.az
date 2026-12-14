@@ -6,7 +6,7 @@ export function PublishAuthGate({ loading }: { loading?: boolean }) {
 
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center px-4 text-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0057FF] border-t-transparent" />
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#0B5E87] border-t-transparent" />
       <p className="mt-4 text-sm text-slate-500">Hesab yoxlanılır…</p>
     </div>
   );

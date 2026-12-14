@@ -43,7 +43,7 @@ export default async function AuctionConfirmPage({
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="rounded-2xl border glass-panel border-slate-900/10 p-8 shadow-sm">
         <div className="mb-6">
-          <p className="text-sm font-medium text-[#0057FF]">Post-auction settlement</p>
+          <p className="text-sm font-medium text-[#0B5E87]">Post-auction settlement</p>
           <h1 className="mt-2 text-3xl font-bold text-slate-900">Satış nəticəsini təsdiqlə</h1>
           <p className="mt-3 text-sm leading-6 text-slate-500">
             Bu ekran avtomobilin tam ödənişini qəbul etmir. Burada yalnız alıcı və satıcı off-platform

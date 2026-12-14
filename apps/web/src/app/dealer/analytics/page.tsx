@@ -66,7 +66,7 @@ export default async function DealerAnalyticsPage() {
             <tbody className="divide-y divide-slate-900/10">
               {summary.topListings.map((item) => (
                 <tr key={item.listingId}>
-                  <td className="px-4 py-2"><Link className="font-medium text-slate-900 hover:text-[#0057FF]" href={`/listings/${item.listingId}`}>{item.title}</Link></td>
+                  <td className="px-4 py-2"><Link className="font-medium text-slate-900 hover:text-[#0B5E87]" href={`/listings/${item.listingId}`}>{item.title}</Link></td>
                   <td className="px-4 py-2">{item.city}</td>
                   <td className="px-4 py-2">{item.status}</td>
                   <td className="px-4 py-2 text-right">{item.viewCount.toLocaleString("az-AZ")}</td>

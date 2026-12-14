@@ -218,7 +218,7 @@ export async function sendPhoneOtpEmail(input: {
     <tr><td align="center">
       <table width="480" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);">
         <tr>
-          <td style="background:#0057FF;padding:24px 32px;">
+          <td style="background:#0B5E87;padding:24px 32px;">
             <h1 style="margin:0;font-size:18px;color:#fff;">Telefon təsdiqi</h1>
           </td>
         </tr>

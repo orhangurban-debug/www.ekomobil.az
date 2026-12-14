@@ -82,7 +82,7 @@ export function AuctionBidderRulesAckLine({
             {BIDDER_KEY_POINTS.map((point) => (
               <li key={point} className="flex items-start gap-2 leading-snug">
                 <svg
-                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0057FF]"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0B5E87]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -95,10 +95,10 @@ export function AuctionBidderRulesAckLine({
             ))}
           </ul>
           <div className="mt-2 flex gap-3 text-[11px]">
-            <Link href="/rules/auction" className="font-medium text-[#0057FF] hover:underline">
+            <Link href="/rules/auction" className="font-medium text-[#0B5E87] hover:underline">
               Auksion qaydaları →
             </Link>
-            <Link href="/terms" className="font-medium text-[#0057FF] hover:underline">
+            <Link href="/terms" className="font-medium text-[#0B5E87] hover:underline">
               İstifadəçi şərtləri →
             </Link>
           </div>
@@ -111,7 +111,7 @@ export function AuctionBidderRulesAckLine({
           type="checkbox"
           checked={acknowledged}
           onChange={(e) => onChange(e.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#0057FF] focus:ring-[#0057FF]"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-[#0B5E87] focus:ring-[#0B5E87]"
         />
         <span className="flex-1 leading-relaxed">
           <strong className="text-slate-900">Qaydaları oxudum və qəbul edirəm</strong>
@@ -123,7 +123,7 @@ export function AuctionBidderRulesAckLine({
               e.preventDefault();
               setExpanded((v) => !v);
             }}
-            className="font-medium text-[#0057FF] hover:underline"
+            className="font-medium text-[#0B5E87] hover:underline"
           >
             {expanded ? "Gizlət" : "Əsas öhdəliklər →"}
           </button>

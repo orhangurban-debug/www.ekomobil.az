@@ -40,7 +40,7 @@ function CountdownDisplay({ endAt, compact }: { endAt?: string; compact?: boolea
   const urgent = total > 0 && total < 30 * 60 * 1000;
   if (compact) {
     return (
-      <span className={`font-mono text-sm font-bold tabular-nums ${urgent ? "text-rose-500" : "text-[#0057FF]"}`}>
+      <span className={`font-mono text-sm font-bold tabular-nums ${urgent ? "text-rose-500" : "text-[#0B5E87]"}`}>
         {String(h).padStart(2, "0")}:{String(m).padStart(2, "0")}:{String(s).padStart(2, "0")}
       </span>
     );
@@ -82,7 +82,7 @@ function LotCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`w-full rounded-2xl border card p-5 text-left transition hover:shadow-lg ${active ? "border-[#0057FF] ring-2 ring-[#0057FF]/10" : "border-slate-900/10"}`}
+      className={`w-full rounded-2xl border card p-5 text-left transition hover:shadow-lg ${active ? "border-[#0B5E87] ring-2 ring-[#0B5E87]/10" : "border-slate-900/10"}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -97,7 +97,7 @@ function LotCard({
         </div>
         <div className="shrink-0 text-right">
           <div className="text-xs text-slate-400">{isLive ? "Cari təklif" : "Başlanğıc"}</div>
-          <div className="text-lg font-bold text-[#0057FF]">{price.toLocaleString("az-AZ")} ₼</div>
+          <div className="text-lg font-bold text-[#0B5E87]">{price.toLocaleString("az-AZ")} ₼</div>
           <div className="text-xs text-slate-400">{bidsCount ?? 0} təklif</div>
         </div>
       </div>
@@ -107,7 +107,7 @@ function LotCard({
           <Link
             href={`/auction/${lot.id}`}
             onClick={(event) => event.stopPropagation()}
-            className="text-xs font-semibold text-[#0057FF] hover:underline"
+            className="text-xs font-semibold text-[#0B5E87] hover:underline"
           >
             Ətraflı bax
           </Link>
@@ -330,7 +330,7 @@ export function AuctionClient({
     <div className="min-h-screen bg-white/60">
       <div className="relative overflow-hidden bg-[#0c1a2e] px-4 py-12 text-center sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-[#0057FF]/15 blur-[100px]" />
+          <div className="absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-[#0B5E87]/15 blur-[100px]" />
         </div>
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-rose-400">
@@ -387,10 +387,10 @@ export function AuctionClient({
                   <CountdownDisplay endAt={activeLot.endsAt} />
                 </div>
 
-                <div className="mt-5 flex items-center justify-between rounded-2xl bg-[#0057FF]/5 px-5 py-4 ring-1 ring-[#0057FF]/20">
+                <div className="mt-5 flex items-center justify-between rounded-2xl bg-[#0B5E87]/5 px-5 py-4 ring-1 ring-[#0B5E87]/20">
                   <div>
                     <div className="text-xs text-slate-500">Cari ən yüksək təklif</div>
-                    <div className="text-3xl font-bold text-[#0057FF]">
+                    <div className="text-3xl font-bold text-[#0B5E87]">
                       {(activeLot.currentBidAzn ?? activeLot.startingBidAzn).toLocaleString("az-AZ")} ₼
                     </div>
                   </div>
@@ -494,7 +494,7 @@ export function AuctionClient({
                         placeholder={`Min: ${minBid.toLocaleString("az-AZ")} ₼`}
                       />
                     </div>
-                    <div className="rounded-xl bg-[#0057FF]/5 p-3 text-xs text-[#0057FF] ring-1 ring-[#0057FF]/15">
+                    <div className="rounded-xl bg-[#0B5E87]/5 p-3 text-xs text-[#0B5E87] ring-1 ring-[#0B5E87]/15">
                       İlk təklif minimum məbləğlə göndərilir, maksimal limit isə sistemdə saxlanılır.
                     </div>
                     <button

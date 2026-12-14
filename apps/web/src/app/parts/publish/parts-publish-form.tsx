@@ -244,7 +244,7 @@ export function PartsPublishForm({ storePublishContext }: { storePublishContext:
       ) : (
         <>
       <nav className="mb-6 text-sm text-slate-500">
-        <Link href="/parts" className="hover:text-[#0057FF]">
+        <Link href="/parts" className="hover:text-[#0B5E87]">
           Mağaza elanları
         </Link>
         <span className="mx-2">/</span>
@@ -280,11 +280,11 @@ export function PartsPublishForm({ storePublishContext }: { storePublishContext:
       {!storeAccessEnabled && (
         <p className="mt-3 text-xs text-slate-500">
           Çox məhsulunuz var?{" "}
-          <Link href="/parts/publish/bulk" className="font-medium text-[#0057FF] hover:underline">
+          <Link href="/parts/publish/bulk" className="font-medium text-[#0B5E87] hover:underline">
             Toplu yükləmə
           </Link>
           {" · "}Mağaza üçün{" "}
-          <Link href="/parts/apply" className="font-medium text-[#0057FF] hover:underline">
+          <Link href="/parts/apply" className="font-medium text-[#0B5E87] hover:underline">
             mağaza planı
           </Link>
         </p>
@@ -518,7 +518,7 @@ export function PartsPublishForm({ storePublishContext }: { storePublishContext:
               {storeSlotsFull && (
                 <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Aktiv elan limitiniz dolub. Yeni elan üçün mövcud elanı deaktiv edin və ya{" "}
-                  <Link href="/pricing#parts-store" className="font-medium text-[#0057FF] hover:underline">
+                  <Link href="/pricing#parts-store" className="font-medium text-[#0B5E87] hover:underline">
                     planı yüksəldin
                   </Link>
                   .
@@ -536,7 +536,7 @@ export function PartsPublishForm({ storePublishContext }: { storePublishContext:
                     onClick={() => setPlanType(plan.id)}
                     className={`rounded-lg border p-3 text-left ${
                       planType === plan.id
-                        ? "border-[#0057FF] bg-[#0057FF]/5"
+                        ? "border-[#0B5E87] bg-[#0B5E87]/5"
                         : "border-slate-900/10 hover:border-slate-900/15"
                     }`}
                   >
@@ -566,7 +566,7 @@ export function PartsPublishForm({ storePublishContext }: { storePublishContext:
               <input className="input-field bg-white/60" value="Fərdi" readOnly />
               <p className="mt-1 text-xs text-slate-500">
                 Mağaza rejimi üçün{" "}
-                <Link href="/pricing#parts-store" className="text-[#0057FF] hover:underline">
+                <Link href="/pricing#parts-store" className="text-[#0B5E87] hover:underline">
                   plan aktivləşdirin
                 </Link>
                 .
@@ -596,7 +596,7 @@ export function PartsPublishForm({ storePublishContext }: { storePublishContext:
             )}
             <p className="mt-3 text-xs text-violet-800">
               Əlaqə məlumatını dəyişmək üçün{" "}
-              <Link href="/parts/store" className="font-medium text-[#0057FF] hover:underline">
+              <Link href="/parts/store" className="font-medium text-[#0B5E87] hover:underline">
                 mağaza paneli
               </Link>
               ndən profil parametrlərini yeniləyin.

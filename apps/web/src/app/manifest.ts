@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Azərbaycanda VIN yoxlamalı, şəffaf avtomobil alqı-satqı platforması.",
     start_url: "/",
     display: "standalone",
-    background_color: "#EEF1F8",
-    theme_color: "#0057FF",
+    background_color: "#F4F2EE",
+    theme_color: "#0B0F14",
     lang: "az"
   };
 }

@@ -49,7 +49,7 @@ export function PhoneSetupForm({ initialPhone }: { initialPhone?: string }) {
               setEditing(true);
               setError(null);
             }}
-            className="text-xs font-semibold text-[#0057FF] hover:underline"
+            className="text-xs font-semibold text-[#0B5E87] hover:underline"
           >
             Dəyiş
           </button>
@@ -71,13 +71,13 @@ export function PhoneSetupForm({ initialPhone }: { initialPhone?: string }) {
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="+994501234567"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:outline-none focus:ring-1 focus:ring-[#0057FF]/30"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/30"
         />
         <button
           type="button"
           onClick={() => void savePhone()}
           disabled={saving}
-          className="shrink-0 rounded-xl bg-[#0057FF] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#004ADF] disabled:opacity-60"
+          className="shrink-0 rounded-xl bg-[#0B5E87] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#004ADF] disabled:opacity-60"
         >
           {saving ? "Saxlanılır..." : "Saxla"}
         </button>

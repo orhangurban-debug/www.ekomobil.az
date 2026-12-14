@@ -157,7 +157,7 @@ export function PartsApplyForm({
 
       <div className="mb-6 rounded-xl border border-slate-900/10 bg-white/60 px-4 py-3 text-sm text-slate-700">
         <strong>Qeyd:</strong> Avtomobil salonu açmaq istəyirsinizsə{" "}
-        <Link href="/dealer/apply" className="font-medium text-[#0057FF] hover:underline">
+        <Link href="/dealer/apply" className="font-medium text-[#0B5E87] hover:underline">
           salon yarat
         </Link>{" "}
         səhifəsindən istifadə edin.

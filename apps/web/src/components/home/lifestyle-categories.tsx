@@ -35,7 +35,7 @@ export function LifestyleCategories({ categories: categoriesProp }: { categories
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="section-title">Kateqoriyalar</h2>
-          <Link href="/listings" className="hidden text-sm font-medium text-[#0057FF] hover:underline sm:block">
+          <Link href="/listings" className="hidden text-sm font-medium text-[#0B5E87] hover:underline sm:block">
             Hamısı →
           </Link>
         </div>

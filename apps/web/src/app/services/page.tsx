@@ -50,7 +50,7 @@ export default async function ServicesPage({
                   <Link
                     key={item.slug}
                     href={`/services/${item.slug}`}
-                    className="feature-card text-left transition hover:border-[#0057FF]/40 hover:shadow-md"
+                    className="feature-card text-left transition hover:border-[#0B5E87]/40 hover:shadow-md"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/63 text-lg font-bold text-slate-500">
@@ -84,7 +84,7 @@ export default async function ServicesPage({
                 </div>
                 <Link
                   href="/partners/inspection"
-                  className="shrink-0 rounded-xl border border-[#0057FF]/30 bg-[#0057FF]/5 px-5 py-2.5 text-sm font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/10"
+                  className="shrink-0 rounded-xl border border-[#0B5E87]/30 bg-[#0B5E87]/5 px-5 py-2.5 text-sm font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/10"
                 >
                   Servis qeydiyyatı →
                 </Link>

@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Geologica, JetBrains_Mono, Unbounded } from "next/font/google";
 import { type CSSProperties, ReactNode } from "react";
 import { AiChatPanel } from "@/components/ai/ai-chat-panel";
 import { CompareBar } from "@/components/compare/compare-bar";
@@ -13,11 +13,27 @@ import { getServerSessionUser } from "@/lib/auth";
 import { getBrandSettings } from "@/server/system-settings-store";
 import { hasActiveBusinessSubscription } from "@/server/business-plan-store";
 
-const plusJakarta = Plus_Jakarta_Sans({
+/* Telemetriya şriftləri — hər üçü Azərbaycan hərflərini (ə, Ə, ğ, ş, ı, ç) tam dəstəkləyir (yoxlanılıb). */
+const geologica = Geologica({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-sans",
+  variable: "--font-geologica",
   display: "swap"
 });
+const unbounded = Unbounded({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "700", "800"],
+  variable: "--font-unbounded",
+  display: "swap"
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "700"],
+  variable: "--font-jetbrains",
+  display: "swap"
+});
+
+/** Köhnə defolt rəng (#0057FF) DB-də qalıbsa, yeni Telemetriya rənginə keçirilir. */
+const LEGACY_PRIMARY = new Set(["#0057FF", "#0046CC", "#0B5E87", "#08415E"]);
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://ekomobil.az";
 const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION;
@@ -84,7 +100,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0057FF"
+  themeColor: "#0B0F14"
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -110,22 +126,21 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     logo: absoluteLogoUrl,
     sameAs: []
   };
+  const primary = LEGACY_PRIMARY.has(brand.primaryColor.toUpperCase()) ? "#0B5E87" : brand.primaryColor;
+  const primaryHover = LEGACY_PRIMARY.has(brand.primaryHoverColor.toUpperCase()) ? "#08415E" : brand.primaryHoverColor;
   const dynamicThemeVars = {
-    "--color-ocean-teal-500": brand.primaryColor,
-    "--color-ocean-teal-600": brand.primaryHoverColor,
-    "--color-brand-500": brand.primaryColor,
-    "--color-brand-600": brand.primaryColor,
-    "--color-brand-700": brand.primaryHoverColor,
-    "--color-deep-base": brand.deepBaseColor,
-    "--color-soft-brown": brand.softBrownColor,
-    /* Public shell always light/glass — DB canvasColor is for admin brand-kit preview only */
-    "--color-page-canvas": "#EEF1F8",
-    "--color-accent": "#0057FF",
-    "--color-accent-hover": "#0046CC"
+    "--color-ocean-teal-500": primary,
+    "--color-ocean-teal-600": primaryHover,
+    "--color-brand-500": primary,
+    "--color-brand-600": primary,
+    "--color-brand-700": primaryHover,
+    "--color-page-canvas": "#F4F2EE",
+    "--color-accent": primary,
+    "--color-accent-hover": primaryHover
   } as CSSProperties;
 
   return (
-    <html lang="az" className={plusJakarta.variable}>
+    <html lang="az" className={`${geologica.variable} ${unbounded.variable} ${jetbrainsMono.variable}`}>
       <head>
         {/* Admin-tərəfindən Brand Kit-də tənzimlənə bilən dinamik favicon (əsas mənbə). */}
         <link rel="icon" href={faviconPath} />
@@ -134,13 +149,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
       </head>
       <body
-        className="min-h-screen flex flex-col text-slate-900"
+        className="min-h-screen flex flex-col text-[#0B0F14]"
         style={{
           ...dynamicThemeVars,
-          backgroundColor: "var(--color-page-canvas)",
-          backgroundImage:
-            "radial-gradient(ellipse 70% 50% at 15% -10%, rgba(0,87,255,0.10), transparent 60%), radial-gradient(ellipse 60% 40% at 100% 0%, rgba(0,87,255,0.06), transparent 60%)",
-          backgroundAttachment: "fixed"
+          backgroundColor: "var(--color-page-canvas)"
         }}
       >
         <script

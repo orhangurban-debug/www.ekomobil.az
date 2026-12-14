@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         {/* Quick nav */}
         <nav className="mb-12 rounded-2xl border border-slate-900/10 bg-white/60 px-5 py-5">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Mündəricat</p>
-          <ol className="space-y-1 text-sm text-[#0057FF]">
+          <ol className="space-y-1 text-sm text-[#0B5E87]">
             {[
               { href: "#collection", label: "1. Hansı məlumatları toplayırıq?" },
               { href: "#use", label: "2. Məlumatları necə istifadə edirik?" },
@@ -285,7 +285,7 @@ export default function PrivacyPage() {
             </ul>
             <p className="text-sm">
               Hüquqlarınızı həyata keçirmək üçün{" "}
-              <Link href="/me/privacy" className="text-[#0057FF] hover:underline">məxfilik hüquqları səhifəsindən</Link>{" "}
+              <Link href="/me/privacy" className="text-[#0B5E87] hover:underline">məxfilik hüquqları səhifəsindən</Link>{" "}
               birbaşa sorğu yaradın. 30 iş günü ərzində cavablandırılır.
             </p>
           </Section>
@@ -334,10 +334,10 @@ export default function PrivacyPage() {
 
         {/* Footer links */}
         <div className="mt-16 flex flex-wrap gap-4 border-t border-slate-900/10 pt-8 text-sm">
-          <Link href="/terms" className="text-[#0057FF] hover:underline">İstifadəçi Razılaşması</Link>
-          <Link href="/rules" className="text-[#0057FF] hover:underline">Platforma Qaydaları</Link>
-          <Link href="/refund-policy" className="text-[#0057FF] hover:underline">Geri qaytarma siyasəti</Link>
-          <Link href="/pricing" className="text-[#0057FF] hover:underline">Qiymətlər</Link>
+          <Link href="/terms" className="text-[#0B5E87] hover:underline">İstifadəçi Razılaşması</Link>
+          <Link href="/rules" className="text-[#0B5E87] hover:underline">Platforma Qaydaları</Link>
+          <Link href="/refund-policy" className="text-[#0B5E87] hover:underline">Geri qaytarma siyasəti</Link>
+          <Link href="/pricing" className="text-[#0B5E87] hover:underline">Qiymətlər</Link>
         </div>
       </div>
     </div>

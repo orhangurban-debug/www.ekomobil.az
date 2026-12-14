@@ -83,7 +83,7 @@ const DEMO_ADS: DemoContent[] = [
     sub: "Bakı • 24 saat ərzində nəticə",
     cta: "Rezerv et",
     href: "#",
-    accent: "#0057FF"
+    accent: "#0B5E87"
   },
   {
     logoText: "TechniCar",
@@ -148,7 +148,7 @@ function PlaceholderBanner({
       </div>
 
       <div className={`flex items-center gap-3 px-4 text-center ${isCompact ? "flex-row" : "flex-col py-4"}`}>
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0057FF]/10 text-[#0057FF]">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B5E87]/10 text-[#0B5E87]">
           <Megaphone className="h-4 w-4" aria-hidden="true" />
         </div>
         <div className={isCompact ? "text-left" : ""}>
@@ -165,7 +165,7 @@ function PlaceholderBanner({
         {size !== "mobile" && (
           <Link
             href={contactHref}
-            className="shrink-0 rounded-lg border border-[#0057FF]/25 bg-[#0057FF]/8 px-3 py-1.5 text-xs font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/15"
+            className="shrink-0 rounded-lg border border-[#0B5E87]/25 bg-[#0B5E87]/8 px-3 py-1.5 text-xs font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/15"
           >
             Reklam yerləşdirin
           </Link>
@@ -444,7 +444,7 @@ export function NativeAdCard({
           <AdLabel />
         </div>
         <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0057FF]/10 text-[#0057FF]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0B5E87]/10 text-[#0B5E87]">
             <Megaphone className="h-7 w-7" aria-hidden="true" />
           </div>
           <div>
@@ -456,7 +456,7 @@ export function NativeAdCard({
           </div>
           <Link
             href={contactHref}
-            className="rounded-xl border border-[#0057FF]/25 bg-[#0057FF]/8 px-5 py-2 text-sm font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/15"
+            className="rounded-xl border border-[#0B5E87]/25 bg-[#0B5E87]/8 px-5 py-2 text-sm font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/15"
           >
             Reklam yerləşdirin
           </Link>

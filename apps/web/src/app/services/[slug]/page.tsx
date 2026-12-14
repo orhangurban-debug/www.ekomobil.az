@@ -116,7 +116,7 @@ export default async function ServiceProfilePage({ params }: PageProps) {
               <ul className="mt-3 space-y-2">
                 {item.services.map((service) => (
                   <li key={service} className="flex items-center gap-2 text-sm text-slate-600">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0057FF]" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B5E87]" />
                     {service}
                   </li>
                 ))}
@@ -146,7 +146,7 @@ export default async function ServiceProfilePage({ params }: PageProps) {
           göstərənin məsuliyyətindədir. Platforma hüquqi zəmanət vermir.
         </p>
 
-        <Link href="/services" className="inline-flex text-sm font-medium text-[#0057FF] hover:underline">
+        <Link href="/services" className="inline-flex text-sm font-medium text-[#0B5E87] hover:underline">
           ← Bütün servislərə qayıt
         </Link>
       </PublicProfileShell>

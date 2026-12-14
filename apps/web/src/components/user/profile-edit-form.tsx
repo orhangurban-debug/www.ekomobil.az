@@ -126,7 +126,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
           />
         ) : (
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0057FF] to-[#0040CC] text-sm font-bold text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B5E87] to-[#0040CC] text-sm font-bold text-white">
             {initials}
           </div>
         )}
@@ -141,7 +141,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
 
         <button
           onClick={() => setOpen(true)}
-          className="shrink-0 rounded-lg border border-[#0057FF]/20 bg-[#0057FF]/5 px-3 py-1.5 text-xs font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/10"
+          className="shrink-0 rounded-lg border border-[#0B5E87]/20 bg-[#0B5E87]/5 px-3 py-1.5 text-xs font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/10"
         >
           Redaktə et
         </button>
@@ -174,7 +174,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
             onChange={e => setFullName(e.target.value)}
             maxLength={80}
             placeholder="Adınızı daxil edin"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:outline-none focus:ring-1 focus:ring-[#0057FF]/30"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/30"
           />
         </div>
         <div>
@@ -185,7 +185,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
             onChange={e => setCity(e.target.value)}
             maxLength={60}
             placeholder="Bakı, Gəncə, ..."
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:outline-none focus:ring-1 focus:ring-[#0057FF]/30"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/30"
           />
         </div>
       </div>
@@ -198,7 +198,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
           maxLength={300}
           rows={2}
           placeholder="Özünüz haqqında qısa məlumat..."
-          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:outline-none focus:ring-1 focus:ring-[#0057FF]/30 resize-none"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/30 resize-none"
         />
       </div>
 
@@ -213,7 +213,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
               <button type="button" onClick={() => setAvatarUrl("")} className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-white text-[10px]" title="Sil">×</button>
             </div>
           ) : (
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0057FF] to-[#0040CC] text-sm font-bold text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B5E87] to-[#0040CC] text-sm font-bold text-white">
               {(fullName || "EK").split(" ").map((w: string) => w[0] ?? "").slice(0, 2).join("").toUpperCase() || "EK"}
             </div>
           )}
@@ -222,7 +222,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
             type="button"
             onClick={() => avatarInputRef.current?.click()}
             disabled={avatarUploading}
-            className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:border-[#0057FF]/60 hover:bg-blue-50 hover:text-[#0057FF] disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:border-[#0B5E87]/60 hover:bg-blue-50 hover:text-[#0B5E87] disabled:opacity-50"
           >
             {avatarUploading ? "Yüklənir..." : "Cihazdan seç"}
           </button>
@@ -241,7 +241,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
               onChange={e => setStoreName(e.target.value)}
               maxLength={80}
               placeholder="Mağazanın adı"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:outline-none focus:ring-1 focus:ring-[#0057FF]/30"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/30"
             />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -254,7 +254,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
                 )}
                 <input ref={logoInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleLogoFile} />
                 <button type="button" onClick={() => logoInputRef.current?.click()} disabled={logoUploading}
-                  className="flex-1 rounded-lg border border-dashed border-slate-300 bg-white py-2 text-xs text-slate-600 transition hover:border-[#0057FF]/60 hover:text-[#0057FF] disabled:opacity-50">
+                  className="flex-1 rounded-lg border border-dashed border-slate-300 bg-white py-2 text-xs text-slate-600 transition hover:border-[#0B5E87]/60 hover:text-[#0B5E87] disabled:opacity-50">
                   {logoUploading ? "Yüklənir..." : "Şəkil seç"}
                 </button>
               </div>
@@ -268,7 +268,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
                 )}
                 <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleCoverFile} />
                 <button type="button" onClick={() => coverInputRef.current?.click()} disabled={coverUploading}
-                  className="flex-1 rounded-lg border border-dashed border-slate-300 bg-white py-2 text-xs text-slate-600 transition hover:border-[#0057FF]/60 hover:text-[#0057FF] disabled:opacity-50">
+                  className="flex-1 rounded-lg border border-dashed border-slate-300 bg-white py-2 text-xs text-slate-600 transition hover:border-[#0B5E87]/60 hover:text-[#0B5E87] disabled:opacity-50">
                   {coverUploading ? "Yüklənir..." : "Şəkil seç"}
                 </button>
               </div>
@@ -282,7 +282,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
               maxLength={500}
               rows={2}
               placeholder="Mağazanız haqqında qısa məlumat..."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:outline-none focus:ring-1 focus:ring-[#0057FF]/30 resize-none"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/30 resize-none"
             />
           </div>
         </div>
@@ -297,7 +297,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
           href={publicProfileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-[#0057FF] hover:underline"
+          className="text-xs text-[#0B5E87] hover:underline"
         >
           İctimai profili görmək üçün →
         </a>
@@ -311,7 +311,7 @@ export function ProfileEditForm({ initialData, isStore, publicProfileUrl }: Prof
           <button
             onClick={handleSave}
             disabled={saving || saved}
-            className="rounded-xl bg-[#0057FF] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#004ADF] disabled:opacity-60"
+            className="rounded-xl bg-[#0B5E87] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#004ADF] disabled:opacity-60"
           >
             {saved ? "✓ Saxlanıldı" : saving ? "Saxlanılır..." : "Saxla"}
           </button>

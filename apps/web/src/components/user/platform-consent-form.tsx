@@ -60,7 +60,7 @@ export function PlatformConsentForm({
           className="mt-0.5 h-4 w-4 rounded border-slate-300"
         />
         <span>
-          <Link href="/terms" className="font-medium text-[#0057FF] hover:underline" target="_blank">
+          <Link href="/terms" className="font-medium text-[#0B5E87] hover:underline" target="_blank">
             İstifadəçi Razılaşmasını
           </Link>{" "}
           oxudum və qəbul edirəm.
@@ -75,7 +75,7 @@ export function PlatformConsentForm({
           className="mt-0.5 h-4 w-4 rounded border-slate-300"
         />
         <span>
-          <Link href="/privacy" className="font-medium text-[#0057FF] hover:underline" target="_blank">
+          <Link href="/privacy" className="font-medium text-[#0B5E87] hover:underline" target="_blank">
             Məxfilik Siyasətini
           </Link>{" "}
           oxudum və qəbul edirəm.

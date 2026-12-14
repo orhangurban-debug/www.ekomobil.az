@@ -128,7 +128,7 @@ export function ListingGallery({ urls, title, fit = "cover" }: Props) {
               type="button"
               onClick={() => setActive(i)}
               className={`relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border-2 transition ${
-                i === active ? "border-[#0057FF]" : "border-slate-900/10 hover:border-slate-900/25"
+                i === active ? "border-[#0B5E87]" : "border-slate-900/10 hover:border-slate-900/25"
               }`}
             >
               <ListingPhoto

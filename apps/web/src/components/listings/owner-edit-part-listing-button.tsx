@@ -104,7 +104,7 @@ export function OwnerEditPartListingButton(props: {
       <button
         type="button"
         className={props.variant === "inline"
-          ? "text-xs font-medium text-slate-600 hover:text-[#0057FF] hover:underline"
+          ? "text-xs font-medium text-slate-600 hover:text-[#0B5E87] hover:underline"
           : "btn-secondary w-full justify-center py-3"}
         onClick={() => setOpen(true)}
       >

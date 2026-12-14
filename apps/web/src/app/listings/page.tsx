@@ -217,7 +217,7 @@ export default async function ListingsPage({
             >
               ← Əvvəlki
             </Link>
-            <span className="rounded-lg bg-[#0057FF]/15 px-4 py-2 text-sm font-semibold text-[#93c5fd]">{result.page}</span>
+            <span className="rounded-lg bg-[#0B5E87]/15 px-4 py-2 text-sm font-semibold text-[#93c5fd]">{result.page}</span>
             <Link
               href={
                 result.total > result.page * result.pageSize

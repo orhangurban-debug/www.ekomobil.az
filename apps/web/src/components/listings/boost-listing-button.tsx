@@ -122,7 +122,7 @@ export function BoostListingButton({
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="text-sm font-medium text-[#0057FF] hover:text-[#0057FF]"
+          className="text-sm font-medium text-[#0B5E87] hover:text-[#0B5E87]"
         >
           Elanı irəli çək
         </button>
@@ -193,13 +193,13 @@ export function BoostListingButton({
                       type="button"
                       onClick={() => handleUpgrade(planId)}
                       disabled={loading}
-                      className="flex items-center justify-between rounded-lg border border-slate-900/10 p-3 text-left hover:border-[#0057FF]/40 hover:bg-[#0057FF]/10 disabled:opacity-50"
+                      className="flex items-center justify-between rounded-lg border border-slate-900/10 p-3 text-left hover:border-[#0B5E87]/40 hover:bg-[#0B5E87]/10 disabled:opacity-50"
                     >
                       <span className="font-medium text-slate-900">
                         {plan.nameAz}
                         {isCurrent ? " (müddəti uzat)" : ""}
                       </span>
-                      <span className="font-bold text-[#0057FF]">{planPriceLabel(planId)}</span>
+                      <span className="font-bold text-[#0B5E87]">{planPriceLabel(planId)}</span>
                     </button>
                   );
                 })}
@@ -219,10 +219,10 @@ export function BoostListingButton({
                   type="button"
                   onClick={() => handleBoost(pkg.id)}
                   disabled={loading}
-                  className="flex items-center justify-between rounded-lg border border-slate-900/10 p-3 text-left hover:border-[#0057FF]/40 hover:bg-[#0057FF]/10 disabled:opacity-50"
+                  className="flex items-center justify-between rounded-lg border border-slate-900/10 p-3 text-left hover:border-[#0B5E87]/40 hover:bg-[#0B5E87]/10 disabled:opacity-50"
                 >
                   <span className="font-medium text-slate-900">{pkg.nameAz}</span>
-                  <span className="font-bold text-[#0057FF]">
+                  <span className="font-bold text-[#0B5E87]">
                     {pkg.priceAzn} ₼
                     {pkg.durationDays ? ` / ${pkg.durationDays} gün` : ""}
                   </span>

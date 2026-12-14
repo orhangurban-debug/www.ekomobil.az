@@ -64,7 +64,7 @@ export function HeroCarousel({
       ))}
 
       {/* Dekorativ glow */}
-      <div className="pointer-events-none absolute -left-24 top-32 h-72 w-72 rounded-full bg-[#0057FF]/25 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-24 top-32 h-72 w-72 rounded-full bg-[#0B5E87]/25 blur-[120px]" />
       <div className="pointer-events-none absolute -right-16 bottom-24 h-64 w-64 rounded-full bg-cyan-400/15 blur-[120px]" />
 
       {/* Məzmun */}
@@ -104,7 +104,7 @@ export function HeroCarousel({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={slide.ctaPrimaryHref || "/listings"}
-                className="rounded-xl bg-gradient-to-r from-[#0057FF] to-[#3b82f6] px-7 py-3.5 text-base font-semibold text-white shadow-[0_10px_40px_rgba(0,87,255,0.45)] transition hover:shadow-[0_14px_50px_rgba(0,87,255,0.6)]"
+                className="rounded-xl bg-gradient-to-r from-[#0B5E87] to-[#3b82f6] px-7 py-3.5 text-base font-semibold text-white shadow-[0_10px_40px_rgba(11, 94, 135,0.45)] transition hover:shadow-[0_14px_50px_rgba(11, 94, 135,0.6)]"
               >
                 {slide.ctaPrimaryLabel || "Kəşf et"}
               </Link>
@@ -158,7 +158,7 @@ export function HeroCarousel({
                   <p className="mt-1 line-clamp-2 text-sm text-slate-300">{slide.subtitle}</p>
                 </div>
               </div>
-              <div className="absolute -right-6 -top-6 h-24 w-24 rounded-2xl bg-[#0057FF]/30 blur-2xl" />
+              <div className="absolute -right-6 -top-6 h-24 w-24 rounded-2xl bg-[#0B5E87]/30 blur-2xl" />
               <div className="absolute -bottom-4 -left-4 h-20 w-20 rounded-full bg-cyan-400/25 blur-2xl" />
             </div>
           </div>
@@ -181,7 +181,7 @@ export function HeroCarousel({
           </div>
           <button
             type="submit"
-            className="shrink-0 rounded-xl bg-gradient-to-r from-[#0057FF] to-[#3b82f6] px-8 py-3 text-sm font-semibold text-white transition hover:opacity-95"
+            className="shrink-0 rounded-xl bg-gradient-to-r from-[#0B5E87] to-[#3b82f6] px-8 py-3 text-sm font-semibold text-white transition hover:opacity-95"
           >
             Axtar
           </button>

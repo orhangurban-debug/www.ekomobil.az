@@ -210,7 +210,7 @@ export function AiChatPanel() {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#0057FF] text-white shadow-lg transition hover:bg-[#0046CC]"
+        className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#0B5E87] text-white shadow-lg transition hover:bg-[#08415E]"
         aria-label="AI köməkçi"
       >
         <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -220,7 +220,7 @@ export function AiChatPanel() {
 
       {open && (
         <div className="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] left-4 right-4 z-40 flex h-[28rem] w-auto flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white/95 shadow-xl backdrop-blur-xl sm:left-auto sm:right-6 sm:h-[32rem] sm:w-[26rem]">
-          <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#0057FF] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-slate-900/10 bg-[#0B5E87] px-4 py-3">
             <span className="font-semibold text-slate-900">EkoMobil köməkçi</span>
             {remaining !== null && (
               <span className="text-xs text-slate-900">{remaining} sual qaldı</span>
@@ -262,7 +262,7 @@ export function AiChatPanel() {
                 <div
                   className={`inline-block max-w-[90%] rounded-2xl px-4 py-2 text-sm ${
                     m.role === "user"
-                      ? "bg-[#0057FF] text-white"
+                      ? "bg-[#0B5E87] text-white"
                       : "bg-white/63 text-slate-900"
                   }`}
                 >
@@ -274,10 +274,10 @@ export function AiChatPanel() {
                       <Link
                         key={l.id}
                         href={`/listings/${l.id}`}
-                        className="block rounded-xl border border-slate-900/10 bg-white/60 p-3 text-left transition hover:border-[#0057FF]/40 hover:shadow"
+                        className="block rounded-xl border border-slate-900/10 bg-white/60 p-3 text-left transition hover:border-[#0B5E87]/40 hover:shadow"
                       >
                         <div className="font-medium text-slate-900 truncate">{l.title}</div>
-                        <div className="text-sm font-semibold text-[#0057FF]">
+                        <div className="text-sm font-semibold text-[#0B5E87]">
                           {l.priceAzn.toLocaleString()} ₼
                         </div>
                         <div className="text-xs text-slate-500">
@@ -287,7 +287,7 @@ export function AiChatPanel() {
                     ))}
                     <Link
                       href={m.resultHref ?? "/listings"}
-                      className="block text-center text-sm text-[#0057FF] hover:underline"
+                      className="block text-center text-sm text-[#0B5E87] hover:underline"
                     >
                       Bütün nəticələrə bax →
                     </Link>
@@ -324,7 +324,7 @@ export function AiChatPanel() {
                 disabled={loading || imageSearching || (remaining !== null && remaining <= 0)}
                 title="Şəkillə axtar"
                 aria-label="Şəkillə axtar"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white/60 text-slate-600 transition hover:border-[#0057FF]/40 hover:text-[#0057FF] disabled:opacity-50"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 bg-white/60 text-slate-600 transition hover:border-[#0B5E87]/40 hover:text-[#0B5E87] disabled:opacity-50"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -337,12 +337,12 @@ export function AiChatPanel() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Nə axtarırsınız?"
                 disabled={loading || imageSearching || (remaining !== null && remaining <= 0)}
-                className="flex-1 rounded-xl border border-slate-900/10 bg-white/60 px-4 py-2.5 text-base text-slate-900 outline-none focus:border-[#0057FF] disabled:opacity-50"
+                className="flex-1 rounded-xl border border-slate-900/10 bg-white/60 px-4 py-2.5 text-base text-slate-900 outline-none focus:border-[#0B5E87] disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={loading || imageSearching || !input.trim() || (remaining !== null && remaining <= 0)}
-                className="rounded-xl bg-[#0057FF] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0046CC] disabled:opacity-50"
+                className="rounded-xl bg-[#0B5E87] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#08415E] disabled:opacity-50"
               >
                 Göndər
               </button>

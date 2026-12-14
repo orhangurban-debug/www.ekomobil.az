@@ -28,7 +28,7 @@ const STATUS_META: Record<string, { label: string; dot: string; cls: string }> =
   active:         { label: "Aktiv",      dot: "bg-emerald-500", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   pending_review: { label: "Yoxlamada", dot: "bg-amber-500",   cls: "bg-amber-50 text-amber-700 border-amber-200" },
   draft:          { label: "Qaralama",   dot: "bg-slate-400",   cls: "bg-slate-50 text-slate-600 border-slate-200" },
-  sold:           { label: "Satılıb",    dot: "bg-[#0057FF]",   cls: "bg-blue-50 text-[#0057FF] border-blue-200" },
+  sold:           { label: "Satılıb",    dot: "bg-[#0B5E87]",   cls: "bg-blue-50 text-[#0B5E87] border-blue-200" },
   rejected:       { label: "Rədd edilib",dot: "bg-red-500",     cls: "bg-red-50 text-red-700 border-red-200" },
   archived:       { label: "Arxiv",      dot: "bg-slate-300",   cls: "bg-slate-50 text-slate-500 border-slate-200" },
   inactive:       { label: "Deaktiv",    dot: "bg-slate-300",   cls: "bg-slate-50 text-slate-500 border-slate-200" }
@@ -47,9 +47,9 @@ function WelcomeBanner({ welcome, pendingReports }: { welcome?: string; pendingR
         </div>
       )}
       {welcome === "business" && (
-        <div className="flex items-center justify-between rounded-2xl border border-[#0057FF]/20 bg-[#0057FF]/5 px-5 py-3">
+        <div className="flex items-center justify-between rounded-2xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 px-5 py-3">
           <div>
-            <p className="font-semibold text-[#0057FF]">Biznes hesabı üçün növbəti addım</p>
+            <p className="font-semibold text-[#0B5E87]">Biznes hesabı üçün növbəti addım</p>
             <p className="text-sm text-slate-600">Salon və mağaza eyni hesabda, ayrı planlarla aktivləşir.</p>
           </div>
           <Link href="/me" className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">
@@ -58,10 +58,10 @@ function WelcomeBanner({ welcome, pendingReports }: { welcome?: string; pendingR
         </div>
       )}
       {welcome === "salon" && (
-        <div className="flex items-center justify-between rounded-2xl border border-[#0057FF]/20 bg-[#0057FF]/5 px-5 py-3">
-          <p className="font-semibold text-[#0057FF]">Salon yaradın — qısa yoxlamadan sonra aktivləşəcək.</p>
+        <div className="flex items-center justify-between rounded-2xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 px-5 py-3">
+          <p className="font-semibold text-[#0B5E87]">Salon yaradın — qısa yoxlamadan sonra aktivləşəcək.</p>
           <div className="flex shrink-0 gap-2">
-            <Link href="/dealer/apply" className="rounded-lg bg-[#0057FF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#004ADF]">Yarat</Link>
+            <Link href="/dealer/apply" className="rounded-lg bg-[#0B5E87] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#004ADF]">Yarat</Link>
             <Link href="/me" className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">Sonra</Link>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default async function ProfilePage({
           <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
             {/* Avatar + Identity */}
             <div className="flex items-center gap-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0057FF] to-[#0040CC] text-2xl font-bold text-white shadow-md">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0B5E87] to-[#0040CC] text-2xl font-bold text-white shadow-md">
                 {displayName.slice(0, 2).toUpperCase()}
               </div>
               <div>
@@ -312,7 +312,7 @@ export default async function ProfilePage({
                   <div className="flex items-center gap-3">
                     <h2 className="font-semibold text-slate-900">Auksion bildirişləri</h2>
                     {unreadAuctions > 0 && (
-                      <span className="rounded-full bg-[#0057FF] px-2.5 py-0.5 text-xs font-bold text-white">
+                      <span className="rounded-full bg-[#0B5E87] px-2.5 py-0.5 text-xs font-bold text-white">
                         {unreadAuctions}
                       </span>
                     )}
@@ -323,19 +323,19 @@ export default async function ProfilePage({
                 </div>
                 <div className="divide-y divide-slate-100">
                   {auctionNotifications.map((item) => (
-                    <div key={item.id} className={`px-5 py-3.5 ${!item.isRead ? "bg-[#0057FF]/3" : ""}`}>
+                    <div key={item.id} className={`px-5 py-3.5 ${!item.isRead ? "bg-[#0B5E87]/3" : ""}`}>
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <p className="font-medium text-sm text-slate-900">{item.title}</p>
                             {!item.isRead && (
-                              <span className="h-2 w-2 rounded-full bg-[#0057FF] shrink-0" />
+                              <span className="h-2 w-2 rounded-full bg-[#0B5E87] shrink-0" />
                             )}
                           </div>
                           <p className="mt-0.5 text-sm text-slate-500 line-clamp-2">{item.message}</p>
                           <p className="mt-1 text-xs text-slate-400">{new Date(item.createdAt).toLocaleString("az-AZ")}</p>
                           {item.ctaHref && (
-                            <Link href={item.ctaHref} className="mt-1.5 inline-block text-xs font-medium text-[#0057FF] hover:underline">
+                            <Link href={item.ctaHref} className="mt-1.5 inline-block text-xs font-medium text-[#0B5E87] hover:underline">
                               Aç →
                             </Link>
                           )}
@@ -406,14 +406,14 @@ export default async function ProfilePage({
                     </span>
                   )}
                 </div>
-                <Link href="/me/payments" className="text-xs font-medium text-[#0057FF] hover:underline">
+                <Link href="/me/payments" className="text-xs font-medium text-[#0B5E87] hover:underline">
                   Hamısı →
                 </Link>
               </div>
               {invoices.length === 0 ? (
                 <div className="px-5 py-6 text-center">
                   <p className="text-sm text-slate-500">Hələ ödəniş invoysu yoxdur</p>
-                  <Link href="/pricing" className="mt-1.5 inline-block text-xs font-medium text-[#0057FF] hover:underline">
+                  <Link href="/pricing" className="mt-1.5 inline-block text-xs font-medium text-[#0B5E87] hover:underline">
                     Planları kəşf et →
                   </Link>
                 </div>
@@ -484,7 +484,7 @@ export default async function ProfilePage({
                       <div key={search.id} className="px-5 py-3.5">
                         <div className="flex items-start justify-between gap-2">
                           <span className="text-sm font-medium text-slate-800">{search.name || "Axtarış"}</span>
-                          <Link href={searchHref} className="shrink-0 text-xs font-medium text-[#0057FF] hover:underline">Aç →</Link>
+                          <Link href={searchHref} className="shrink-0 text-xs font-medium text-[#0B5E87] hover:underline">Aç →</Link>
                         </div>
                         {parts.length > 0 && (
                           <div className="mt-1.5 flex flex-wrap gap-1">

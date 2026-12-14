@@ -129,7 +129,7 @@ export function PrivacyControls({ variant = "full" }: { variant?: "full" | "comp
         )}
       </div>
       {variant === "compact" && (
-        <Link href="/me/privacy" className="inline-block text-xs font-medium text-[#0057FF] hover:underline">
+        <Link href="/me/privacy" className="inline-block text-xs font-medium text-[#0B5E87] hover:underline">
           Düzəliş, silinmə və digər məxfilik sorğuları →
         </Link>
       )}

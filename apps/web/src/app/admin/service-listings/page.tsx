@@ -58,7 +58,7 @@ export default async function AdminServiceListingsPage({
         <h2 className="text-xl font-bold text-slate-900">Servis partnyor müraciətləri</h2>
         <p className="mt-1 text-sm text-slate-500">
           Servis/ekspertiza/usta partnyor müraciətlərini təsdiqləyərək canlı, axtarıla bilən{" "}
-          <Link href="/services" className="text-[#0057FF] hover:underline" target="_blank">
+          <Link href="/services" className="text-[#0B5E87] hover:underline" target="_blank">
             /services
           </Link>{" "}
           səhifəsində göstərin.

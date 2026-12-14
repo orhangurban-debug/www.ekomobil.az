@@ -6,7 +6,7 @@ import { DealersFiltersPanel } from "@/components/dealer/dealers-filters-panel";
 
 function DealerJoinBanner() {
   return (
-    <div className="rounded-2xl border border-[#0057FF]/20 bg-[#0057FF]/5 px-6 py-5">
+    <div className="rounded-2xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 px-6 py-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold text-slate-900">Siz salon sahibisinizsə — platforma üzərindən satın</p>
@@ -19,7 +19,7 @@ function DealerJoinBanner() {
         </div>
         <Link
           href="/dealer/apply"
-          className="shrink-0 rounded-xl bg-[#0057FF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0046CC]"
+          className="shrink-0 rounded-xl bg-[#0B5E87] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#08415E]"
         >
           Salon müraciəti →
         </Link>
@@ -40,7 +40,7 @@ function DealerAvatar({ name, logoUrl }: { name: string; logoUrl?: string }) {
     );
   }
   return (
-    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0057FF] text-xl font-bold text-white shadow-sm">
+    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0B5E87] text-xl font-bold text-white shadow-sm">
       {name.slice(0, 2).toUpperCase()}
     </div>
   );
@@ -102,13 +102,13 @@ export default async function DealersPage({
                 <Link
                   key={dealer.id}
                   href={`/dealers/${dealer.id}`}
-                  className="group rounded-2xl border glass-panel border-slate-900/10 p-5 transition hover:border-[#0057FF]/50 hover:shadow-lg"
+                  className="group rounded-2xl border glass-panel border-slate-900/10 p-5 transition hover:border-[#0B5E87]/50 hover:shadow-lg"
                 >
                   <div className="flex items-start gap-4">
                     <DealerAvatar name={dealer.name} logoUrl={dealer.logoUrl} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="truncate font-semibold text-slate-900 group-hover:text-[#0057FF]">
+                        <h3 className="truncate font-semibold text-slate-900 group-hover:text-[#0B5E87]">
                           {dealer.name}
                         </h3>
                         {dealer.verified && (
@@ -125,7 +125,7 @@ export default async function DealersPage({
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-slate-900/10 pt-3 text-xs text-slate-500">
                     <span>{dealer.activeListingCount} aktiv elan</span>
-                    <span className="text-[#0057FF] group-hover:underline">Profilə bax →</span>
+                    <span className="text-[#0B5E87] group-hover:underline">Profilə bax →</span>
                   </div>
                 </Link>
               ))}

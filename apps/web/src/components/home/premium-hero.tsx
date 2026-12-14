@@ -10,14 +10,14 @@ export function PremiumHero({ activeCount }: PremiumHeroProps) {
     <section className="relative flex min-h-[92dvh] flex-col overflow-hidden bg-[#F4F7FD]">
       {/* Ambient light-glass background */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_80%_at_50%_-20%,rgba(0,87,255,0.16),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_10%,rgba(0,87,255,0.10),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_120%_80%_at_50%_-20%,rgba(11, 94, 135,0.16),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_10%,rgba(11, 94, 135,0.10),transparent)]" />
         <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-white via-white/60 to-transparent" />
         {/* Abstract car silhouette, frosted glass */}
         <div className="absolute bottom-[8%] left-1/2 h-[42%] w-[min(920px,95vw)] -translate-x-1/2">
-          <div className="absolute inset-x-[10%] bottom-[18%] h-[3px] rounded-full bg-[#0057FF]/30 blur-sm" />
+          <div className="absolute inset-x-[10%] bottom-[18%] h-[3px] rounded-full bg-[#0B5E87]/30 blur-sm" />
           <div
-            className="absolute inset-x-[5%] bottom-[20%] h-[38%] rounded-[3rem] border border-white/60 bg-gradient-to-b from-white/70 to-white/20 shadow-[0_40px_120px_rgba(0,87,255,0.16)] backdrop-blur-sm"
+            className="absolute inset-x-[5%] bottom-[20%] h-[38%] rounded-[3rem] border border-white/60 bg-gradient-to-b from-white/70 to-white/20 shadow-[0_40px_120px_rgba(11, 94, 135,0.16)] backdrop-blur-sm"
             style={{ clipPath: "polygon(8% 100%, 0% 55%, 12% 35%, 28% 22%, 72% 22%, 88% 35%, 100% 55%, 92% 100%)" }}
           />
         </div>
@@ -25,7 +25,7 @@ export function PremiumHero({ activeCount }: PremiumHeroProps) {
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-10 pt-32 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#0057FF]">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#0B5E87]">
             Ekoloji · Eleqant · Ekomobil
           </p>
           <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-7xl">

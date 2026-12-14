@@ -16,7 +16,7 @@ const STATUS_META: Record<string, { label: string; dot: string; cls: string }> =
   active:         { label: "Aktiv",       dot: "bg-emerald-500", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   pending_review: { label: "Yoxlamada",  dot: "bg-amber-500",   cls: "bg-amber-50 text-amber-700 border-amber-200" },
   draft:          { label: "Qaralama",    dot: "bg-slate-400",   cls: "bg-slate-50 text-slate-600 border-slate-200" },
-  sold:           { label: "Satılıb",     dot: "bg-[#0057FF]",   cls: "bg-blue-50 text-[#0057FF] border-blue-200" },
+  sold:           { label: "Satılıb",     dot: "bg-[#0B5E87]",   cls: "bg-blue-50 text-[#0B5E87] border-blue-200" },
   rejected:       { label: "Rədd edilib", dot: "bg-red-500",     cls: "bg-red-50 text-red-700 border-red-200" },
   archived:       { label: "Silinib",     dot: "bg-slate-300",   cls: "bg-slate-50 text-slate-500 border-slate-200" },
   inactive:       { label: "Gizli",       dot: "bg-slate-400",   cls: "bg-slate-50 text-slate-600 border-slate-200" }
@@ -70,7 +70,7 @@ export function MyListingsSection({ listings, draftPaymentMap, hasStore, hasSalo
             >
               {t.label}
               <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                tab === t.key ? "bg-[#0057FF]/10 text-[#0057FF]" : "bg-slate-200 text-slate-500"
+                tab === t.key ? "bg-[#0B5E87]/10 text-[#0B5E87]" : "bg-slate-200 text-slate-500"
               }`}>
                 {t.count}
               </span>
@@ -127,7 +127,7 @@ export function MyListingsSection({ listings, draftPaymentMap, hasStore, hasSalo
             </Link>
           )}
           {tab === "car" && hasSalon && (
-            <Link href="/dealer" className="rounded-xl border border-[#0057FF]/20 bg-[#0057FF]/5 px-5 py-2 text-sm font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/10">
+            <Link href="/dealer" className="rounded-xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 px-5 py-2 text-sm font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/10">
               🚗 Salon panelinə keç
             </Link>
           )}
@@ -166,7 +166,7 @@ export function MyListingsSection({ listings, draftPaymentMap, hasStore, hasSalo
                   {/* Info */}
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link href={`/listings/${item.id}`} className="line-clamp-1 font-semibold text-slate-900 transition hover:text-[#0057FF]">
+                      <Link href={`/listings/${item.id}`} className="line-clamp-1 font-semibold text-slate-900 transition hover:text-[#0B5E87]">
                         {item.title}
                       </Link>
                       <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${sm.cls}`}>
@@ -177,7 +177,7 @@ export function MyListingsSection({ listings, draftPaymentMap, hasStore, hasSalo
                         <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-700">Hissə</span>
                       )}
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-[#0057FF]">
+                    <p className="mt-1 text-sm font-semibold text-[#0B5E87]">
                       {item.priceAzn.toLocaleString("az-AZ")} ₼
                       <span className="ml-2 text-xs font-normal text-slate-400">
                         {item.city}{item.year ? ` · ${item.year}` : ""}
@@ -221,7 +221,7 @@ export function MyListingsSection({ listings, draftPaymentMap, hasStore, hasSalo
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 border-t border-slate-50 bg-slate-50/60 px-5 py-2">
-                  <Link href={`/listings/${item.id}`} className="text-xs font-medium text-[#0057FF] transition hover:underline">
+                  <Link href={`/listings/${item.id}`} className="text-xs font-medium text-[#0B5E87] transition hover:underline">
                     Elana bax →
                   </Link>
                   <span className="text-slate-200">|</span>
@@ -272,7 +272,7 @@ export function MyListingsSection({ listings, draftPaymentMap, hasStore, hasSalo
       )}
       {tab === "car" && hasSalon && shown.length > 0 && (
         <div className="border-t border-slate-100 px-5 py-3">
-          <Link href="/dealer" className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#0057FF] hover:underline">
+          <Link href="/dealer" className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#0B5E87] hover:underline">
             🚗 Salon panelinə keç →
           </Link>
         </div>

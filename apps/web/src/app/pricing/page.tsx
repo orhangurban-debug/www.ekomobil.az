@@ -69,7 +69,7 @@ function XIcon() {
 function SectionHeader({ label, title, sub }: { label: string; title: string; sub: string }) {
   return (
     <div className="mb-10 text-center">
-      <span className="inline-block rounded-full bg-[#0057FF]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0057FF]">
+      <span className="inline-block rounded-full bg-[#0B5E87]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0B5E87]">
         {label}
       </span>
       <h2 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">{title}</h2>
@@ -90,9 +90,9 @@ type AuctionCategoryStyle = {
 
 const AUCTION_CATEGORY_STYLES: Record<ListingKind, AuctionCategoryStyle> = {
   vehicle: {
-    headerClass: "bg-[#0057FF]/10 border-[#0057FF]/20",
-    borderClass: "border-[#0057FF]/25",
-    ringClass: "ring-1 ring-[#0057FF]/15"
+    headerClass: "bg-[#0B5E87]/10 border-[#0B5E87]/20",
+    borderClass: "border-[#0B5E87]/25",
+    ringClass: "ring-1 ring-[#0B5E87]/15"
   },
   part: {
     headerClass: "bg-fuchsia-500/10 border-fuchsia-500/20",
@@ -255,7 +255,7 @@ export default async function PricingPage() {
   const isLoggedIn = Boolean(sessionUser);
   const isDealerAccount = sessionUser?.role === "dealer" || sessionUser?.role === "admin";
   const bizCtaClass =
-    "mt-5 block w-full rounded-xl bg-[#0057FF] py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#0046CC]";
+    "mt-5 block w-full rounded-xl bg-[#0B5E87] py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#08415E]";
   const serviceCategories = getServicePlanCategoriesWithOverrides(pricingPlanConfig.service, pricingPlanConfig.launchPromo);
   const promoActive = isLaunchPromoActive(pricingPlanConfig.launchPromo);
   const promoBadge = getLaunchPromoBadgeText(pricingPlanConfig.launchPromo);
@@ -302,7 +302,7 @@ export default async function PricingPage() {
       {/* ─── Page hero ─────────────────────────────────────────────── */}
       <div className="relative overflow-hidden border-b glass-panel border-slate-900/10 px-4 py-14 text-center">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-[#0057FF]/10 blur-3xl" />
+          <div className="absolute left-1/2 top-0 h-64 w-[42rem] -translate-x-1/2 rounded-full bg-[#0B5E87]/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-3xl">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -337,8 +337,8 @@ export default async function PricingPage() {
             <p className="mt-1 text-base font-bold text-slate-900">Pulsuz başla</p>
             <p className="mt-1 text-xs text-slate-500">1 aktiv pulsuz elan. Ödənişli plana keç — limit yoxdur.</p>
           </div>
-          <div className="rounded-2xl border border-[#0057FF]/30 bg-[#0057FF]/5 p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#0057FF]">İrəlilətmə</p>
+          <div className="rounded-2xl border border-[#0B5E87]/30 bg-[#0B5E87]/5 p-4 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#0B5E87]">İrəlilətmə</p>
             <p className="mt-1 text-base font-bold text-slate-900">Elanı öndə tut</p>
             <p className="mt-1 text-xs text-slate-600">İrəli çək, VIP, Premium — elanı daha çox nəzərə çarpdır.</p>
           </div>
@@ -401,7 +401,7 @@ export default async function PricingPage() {
                     <th className="py-3 pl-5 pr-3 text-left font-medium">Avtomobil qiymət aralığı</th>
                     <th className="px-3 py-3 text-center font-medium">Pulsuz</th>
                     <th className="px-3 py-3 text-center font-medium text-slate-700">Standart</th>
-                    <th className="px-3 py-3 text-center font-medium text-[#0057FF]">VIP</th>
+                    <th className="px-3 py-3 text-center font-medium text-[#0B5E87]">VIP</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-900/10">
@@ -412,7 +412,7 @@ export default async function PricingPage() {
                       <td className="px-3 py-3 text-center font-semibold text-slate-900">
                         {tier.standardPriceAzn} ₼
                       </td>
-                      <td className="px-3 py-3 text-center font-bold text-[#0057FF]">
+                      <td className="px-3 py-3 text-center font-bold text-[#0B5E87]">
                         {tier.vipPriceAzn} ₼
                       </td>
                     </tr>
@@ -435,7 +435,7 @@ export default async function PricingPage() {
             <p className="text-sm font-semibold text-slate-900">Şəkil emalı — bütün planlar üçün eynidir</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-3 text-xs text-slate-600">
               <div className="flex items-start gap-2">
-                <span className="mt-0.5 shrink-0 rounded bg-[#0057FF]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#0057FF]">AVTO</span>
+                <span className="mt-0.5 shrink-0 rounded bg-[#0B5E87]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#0B5E87]">AVTO</span>
                 <span><strong>İstənilən format qəbul olunur</strong> — JPEG, PNG, WebP, HEIC, BMP. Sistem avtomatik JPEG-ə çevirir.</span>
               </div>
               <div className="flex items-start gap-2">
@@ -462,12 +462,12 @@ export default async function PricingPage() {
             key={plan.id}
                   className={`relative flex flex-col rounded-2xl border card p-6 ${
                     isVip
-                      ? "border-[#0057FF] shadow-[0_0_0_1px_rgba(0,87,255,0.4),0_8px_32px_rgba(0,87,255,0.12)]"
+                      ? "border-[#0B5E87] shadow-[0_0_0_1px_rgba(11, 94, 135,0.4),0_8px_32px_rgba(11, 94, 135,0.12)]"
                       : "border-slate-900/10 shadow-sm"
                   }`}
                 >
                   {isVip && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0057FF] px-3 py-1 text-xs font-bold text-white shadow">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0B5E87] px-3 py-1 text-xs font-bold text-white shadow">
                 Ən populyar
               </span>
             )}
@@ -479,7 +479,7 @@ export default async function PricingPage() {
                       ) : (
                         <>
                           <span className="text-xs text-slate-400 font-medium">-dən</span>
-                          <span className={`text-3xl font-bold ${isVip ? "text-[#0057FF]" : "text-slate-900"}`}>
+                          <span className={`text-3xl font-bold ${isVip ? "text-[#0B5E87]" : "text-slate-900"}`}>
                             {isStandard ? listingPlanMinFee("standard") : listingPlanMinFee("vip")} ₼
                           </span>
                           <span className="text-sm text-slate-400">/ elan</span>
@@ -537,7 +537,7 @@ export default async function PricingPage() {
                     className={`mt-6 block w-full rounded-xl py-2.5 text-center text-sm font-semibold transition ${
                       plan.priceAzn === 0
                   ? "bg-white/63 text-slate-700 hover:bg-slate-900/10"
-                  : "bg-[#0057FF] text-white hover:bg-[#0046CC]"
+                  : "bg-[#0B5E87] text-white hover:bg-[#08415E]"
               }`}
             >
                     {plan.priceAzn === 0 ? "Pulsuz yerləşdir" : "Elan ver"}
@@ -585,13 +585,13 @@ export default async function PricingPage() {
               },
               {
                 icon: (
-                  <svg className="h-6 w-6 text-[#0057FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                  <svg className="h-6 w-6 text-[#0B5E87]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                   </svg>
                 ),
                 title: "Premium",
                 desc: "Ana səhifənin Premium blokunda yer alır. Ən güclü mövqe — VIP + İrəli çək xidmətləri daxildir.",
-                color: "bg-[#0057FF]/5 border-[#0057FF]/20"
+                color: "bg-[#0B5E87]/5 border-[#0B5E87]/20"
               }
             ].map((item) => (
               <div key={item.title} className={`rounded-2xl border p-5 ${item.color}`}>
@@ -656,24 +656,24 @@ export default async function PricingPage() {
                   key={pkg.id}
                   className={`flex flex-col rounded-xl border card p-4 shadow-sm ${
                     pkg.isPopular
-                      ? "border-[#0057FF] ring-1 ring-[#0057FF]/30"
-                      : "border-[#0057FF]/25"
+                      ? "border-[#0B5E87] ring-1 ring-[#0B5E87]/30"
+                      : "border-[#0B5E87]/25"
                   }`}
                 >
-                  <p className="text-sm font-semibold text-[#0057FF]">{pkg.nameAz}</p>
+                  <p className="text-sm font-semibold text-[#0B5E87]">{pkg.nameAz}</p>
                   {pkg.includedBonuses.length > 0 && (
                     <ul className="mt-1 flex-1 space-y-0.5 text-xs text-slate-500">
                       {pkg.includedBonuses.map((b) => (
                         <li key={b} className="flex items-center gap-1">
-                          <span className="text-[#0057FF]">✓</span> {b}
+                          <span className="text-[#0B5E87]">✓</span> {b}
                         </li>
                       ))}
                     </ul>
                   )}
                   <div className="mt-3 flex items-baseline justify-between">
-                    <span className="text-xl font-bold text-[#0057FF]">{pkg.priceAzn} ₼</span>
+                    <span className="text-xl font-bold text-[#0B5E87]">{pkg.priceAzn} ₼</span>
                     {pkg.isPopular && (
-                      <span className="rounded-full bg-[#0057FF]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0057FF]">Populyar</span>
+                      <span className="rounded-full bg-[#0B5E87]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0B5E87]">Populyar</span>
                     )}
                   </div>
                 </div>
@@ -724,12 +724,12 @@ export default async function PricingPage() {
                 key={plan.id}
                 className={`relative flex flex-col rounded-2xl border card p-6 ${
                   plan.highlight
-                    ? "border-[#0057FF] shadow-[0_0_0_1px_rgba(0,87,255,0.4),0_8px_32px_rgba(0,87,255,0.12)]"
+                    ? "border-[#0B5E87] shadow-[0_0_0_1px_rgba(11, 94, 135,0.4),0_8px_32px_rgba(11, 94, 135,0.12)]"
                     : "border-slate-900/10 shadow-sm"
                 }`}
               >
                 {plan.highlight && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0057FF] px-3 py-1 text-xs font-bold text-white shadow">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0B5E87] px-3 py-1 text-xs font-bold text-white shadow">
                     Ən populyar
                   </span>
                 )}
@@ -740,7 +740,7 @@ export default async function PricingPage() {
                       <span className="text-3xl font-bold text-emerald-600">Pulsuz</span>
                     ) : (
                       <>
-                        <span className={`text-3xl font-bold ${plan.highlight ? "text-[#0057FF]" : "text-slate-900"}`}>
+                        <span className={`text-3xl font-bold ${plan.highlight ? "text-[#0B5E87]" : "text-slate-900"}`}>
                           {plan.priceAzn} ₼
                         </span>
                         <span className="text-sm text-slate-400">/ ay</span>
@@ -871,12 +871,12 @@ export default async function PricingPage() {
                 key={plan.id}
                 className={`relative flex flex-col rounded-2xl border card p-6 ${
                   plan.highlight
-                    ? "border-[#0057FF] shadow-[0_0_0_1px_rgba(0,87,255,0.4),0_8px_32px_rgba(0,87,255,0.12)]"
+                    ? "border-[#0B5E87] shadow-[0_0_0_1px_rgba(11, 94, 135,0.4),0_8px_32px_rgba(11, 94, 135,0.12)]"
                     : "border-slate-900/10 shadow-sm"
                 }`}
               >
                 {plan.highlight && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0057FF] px-3 py-1 text-xs font-bold text-white shadow">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0B5E87] px-3 py-1 text-xs font-bold text-white shadow">
                     Ən populyar
                   </span>
                 )}
@@ -887,7 +887,7 @@ export default async function PricingPage() {
                       <span className="text-3xl font-bold text-emerald-600">Pulsuz</span>
                     ) : (
                       <>
-                        <span className={`text-3xl font-bold ${plan.highlight ? "text-[#0057FF]" : "text-slate-900"}`}>
+                        <span className={`text-3xl font-bold ${plan.highlight ? "text-[#0B5E87]" : "text-slate-900"}`}>
                           {plan.priceAzn} ₼
                         </span>
                         <span className="text-sm text-slate-400">/ ay</span>
@@ -998,7 +998,7 @@ export default async function PricingPage() {
               <a
                 key={cat.id}
                 href={`#service-${cat.id}`}
-                className="rounded-full border border-slate-900/10 bg-white/60 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm transition hover:border-[#0057FF]/40 hover:text-[#0057FF]"
+                className="rounded-full border border-slate-900/10 bg-white/60 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm transition hover:border-[#0B5E87]/40 hover:text-[#0B5E87]"
               >
                 {cat.label}
               </a>
@@ -1016,7 +1016,7 @@ export default async function PricingPage() {
                   </div>
                   <Link
                     href="/partners/inspection"
-                    className="text-xs font-medium text-[#0057FF] hover:underline"
+                    className="text-xs font-medium text-[#0B5E87] hover:underline"
                   >
                     Tərəfdaşlıq müraciəti →
                   </Link>
@@ -1046,12 +1046,12 @@ export default async function PricingPage() {
                       key={plan.id}
                       className={`relative flex flex-col rounded-2xl border card p-6 ${
                         plan.highlight
-                          ? "border-[#0057FF] shadow-[0_0_0_1px_rgba(0,87,255,0.4),0_8px_32px_rgba(0,87,255,0.12)]"
+                          ? "border-[#0B5E87] shadow-[0_0_0_1px_rgba(11, 94, 135,0.4),0_8px_32px_rgba(11, 94, 135,0.12)]"
                           : "border-slate-900/10 shadow-sm"
                       }`}
                     >
                       {plan.tagAz && (
-                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0057FF] px-3 py-1 text-xs font-bold text-white shadow">
+                        <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0B5E87] px-3 py-1 text-xs font-bold text-white shadow">
                           {plan.tagAz}
                         </span>
                       )}
@@ -1063,7 +1063,7 @@ export default async function PricingPage() {
                             <span className="text-3xl font-bold text-slate-900">Pulsuz</span>
                           ) : (
                             <>
-                              <span className={`text-3xl font-bold ${plan.highlight ? "text-[#0057FF]" : "text-slate-900"}`}>
+                              <span className={`text-3xl font-bold ${plan.highlight ? "text-[#0B5E87]" : "text-slate-900"}`}>
                                 {plan.priceAzn} ₼
                               </span>
                               <span className="text-sm text-slate-400">{plan.billingAz}</span>
@@ -1107,10 +1107,10 @@ export default async function PricingPage() {
                         href={plan.ctaHref}
                         className={`mt-6 block w-full rounded-xl py-2.5 text-center text-sm font-semibold transition ${
                           plan.highlight
-                            ? "bg-[#0057FF] text-white hover:bg-[#0046CC]"
+                            ? "bg-[#0B5E87] text-white hover:bg-[#08415E]"
                             : plan.priceAzn === 0
                             ? "bg-white/63 text-slate-700 hover:bg-slate-900/10"
-                            : "border border-[#0057FF] text-[#0057FF] hover:bg-[#0057FF]/5"
+                            : "border border-[#0B5E87] text-[#0B5E87] hover:bg-[#0B5E87]/5"
                         }`}
                       >
                         {plan.ctaLabel}
@@ -1126,7 +1126,7 @@ export default async function PricingPage() {
             <strong className="text-slate-900">Qeyd:</strong> EkoMobil servis profilini saytda siyahıya alır
             və müştəri əlaqəsini asanlaşdırır. Göstərilən xidmətin keyfiyyəti xidmət təminatçısının məsuliyyətindədir.
             Tərəfdaşlıq üçün{" "}
-            <Link href="/partners/inspection" className="font-semibold text-[#0057FF] hover:underline">
+            <Link href="/partners/inspection" className="font-semibold text-[#0B5E87] hover:underline">
               müraciət formasını
             </Link>
             {" "}doldurun.
@@ -1149,12 +1149,12 @@ export default async function PricingPage() {
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
               <Link
                 href="/rules/auction"
-                className="font-semibold text-[#0057FF] underline decoration-[#0057FF]/40 underline-offset-4 hover:decoration-[#0057FF]"
+                className="font-semibold text-[#0B5E87] underline decoration-[#0B5E87]/40 underline-offset-4 hover:decoration-[#0B5E87]"
               >
                 Auksion qaydaları (tam mətn)
               </Link>
               <span className="hidden text-slate-400 sm:inline" aria-hidden>|</span>
-              <a href="#auction-vehicle" className="font-medium text-slate-700 hover:text-[#0057FF]">
+              <a href="#auction-vehicle" className="font-medium text-slate-700 hover:text-[#0B5E87]">
                 Avtomobil haqları
               </a>
               <a href="#auction-part" className="font-medium text-fuchsia-800 hover:underline">
@@ -1197,21 +1197,21 @@ export default async function PricingPage() {
                 platforma öhdəlik haqqı tətbiq edilir; bu həm platforma tamlığını qoruyur, həm zərər görən tərəfi
                 kompensasiya edir. Məbləğlər ayrıca bank ödənişi ilə tutulur; kartdan avtomatik silinmə tətbiq edilmir.
                 Ətraflı hüquqi izah üçün{" "}
-                <Link href="/rules/auction" className="font-semibold text-[#0057FF] underline underline-offset-2">
+                <Link href="/rules/auction" className="font-semibold text-[#0B5E87] underline underline-offset-2">
                   auksion qaydaları
                 </Link>{" "}
                 səhifəsinə keçin.
               </p>
             </AuctionDetailsBlock>
             <AuctionDetailsBlock title="Satıcı üçün addımlar (A–Z)">
-              <ol className="list-decimal space-y-2.5 pl-5 marker:font-medium marker:text-[#0057FF]">
+              <ol className="list-decimal space-y-2.5 pl-5 marker:font-medium marker:text-[#0B5E87]">
                 {AUCTION_SELLER_STEPS_AZ.map((s) => (
                   <li key={s} className="leading-relaxed">{s}</li>
                 ))}
               </ol>
             </AuctionDetailsBlock>
             <AuctionDetailsBlock title="Alıcı üçün addımlar (A–Z)">
-              <ol className="list-decimal space-y-2.5 pl-5 marker:font-medium marker:text-[#0057FF]">
+              <ol className="list-decimal space-y-2.5 pl-5 marker:font-medium marker:text-[#0B5E87]">
                 {AUCTION_BUYER_STEPS_AZ.map((s) => (
                   <li key={s} className="leading-relaxed">{s}</li>
                 ))}

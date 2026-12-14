@@ -105,7 +105,7 @@ export default async function PublicDealerPage({
             {profile.activeListingCount}
           </span>
         </h2>
-        <Link href="/listings?sellerType=dealer" className="text-sm font-medium text-[#0057FF] hover:underline">
+        <Link href="/listings?sellerType=dealer" className="text-sm font-medium text-[#0B5E87] hover:underline">
           Bütün salon elanları
         </Link>
       </div>

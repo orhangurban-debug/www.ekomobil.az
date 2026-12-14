@@ -239,7 +239,7 @@ export function AdminListingActions({ listingId, currentStatus, listingTitle, ow
               disabled={busy}
               onClick={() => void extendPlan()}
               title="Elanın aktivlik müddətini uzadır"
-              className="flex items-center gap-1.5 rounded-xl border border-[#0057FF]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0057FF] hover:bg-[#0057FF]/5 disabled:opacity-60"
+              className="flex items-center gap-1.5 rounded-xl border border-[#0B5E87]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B5E87] hover:bg-[#0B5E87]/5 disabled:opacity-60"
             >
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />

@@ -15,7 +15,7 @@ function InfoHint({ text }: { text: string }) {
   return (
     <details className="group relative inline-block">
       <summary className="list-none cursor-pointer">
-        <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-slate-300 bg-white text-[10px] font-bold text-slate-500 transition hover:border-[#0057FF] hover:text-[#0057FF]">
+        <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-slate-300 bg-white text-[10px] font-bold text-slate-500 transition hover:border-[#0B5E87] hover:text-[#0B5E87]">
           i
         </span>
       </summary>
@@ -291,7 +291,7 @@ export function AuctionSellForm({
           </p>
           <Link
             href={`/listings/${selected.id}`}
-            className="mt-2 inline-block text-xs font-medium text-[#0057FF] hover:underline"
+            className="mt-2 inline-block text-xs font-medium text-[#0B5E87] hover:underline"
           >
             Elanı redaktə et →
           </Link>
@@ -535,7 +535,7 @@ export function AuctionSellForm({
         )}
       </div>
 
-      <div className="rounded-xl border border-[#0057FF]/20 bg-[#0057FF]/5 p-4 text-sm text-slate-700">
+      <div className="rounded-xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 p-4 text-sm text-slate-700">
         Avtomobilin əsas satış ödənişi EkoMobil üzərindən keçmir. Qalib alıcı əsas məbləği birbaşa satıcıya ödəyir.
         Bu mərhələdə yalnız platforma lot haqqı ödənişi açılacaq ({listingFeeAzn.toLocaleString("az-AZ")} ₼).
         Alıcı iştirak etməzsə lot satışsız bağlanır və satış komisyonu tutulmur.
@@ -586,7 +586,7 @@ export function AuctionSellForm({
           </div>
           <div className="rounded-xl bg-white px-4 py-3 ring-1 ring-slate-200">
             <div className="text-xs text-slate-500">Bu elan üçün nümunə ümumi xərc</div>
-            <div className="mt-1 text-xl font-bold text-[#0057FF]">
+            <div className="mt-1 text-xl font-bold text-[#0B5E87]">
               {(listingFeeAzn + successFeePreviewAzn).toLocaleString("az-AZ")} ₼
             </div>
             <div className="mt-1 text-[11px] text-slate-500">
@@ -617,7 +617,7 @@ export function AuctionSellForm({
         </div>
         <p className="text-xs text-slate-600">
           Ətraflı axın və mərhələlər:{" "}
-          <Link href="/rules/auction" className="font-medium text-[#0057FF] hover:underline">
+          <Link href="/rules/auction" className="font-medium text-[#0B5E87] hover:underline">
             Auksion çərçivəsi
           </Link>
         </p>

@@ -14,7 +14,7 @@ const STATUS_META: Record<string, { label: string; dot: string; cls: string }> =
   active:         { label: "Aktiv",      dot: "bg-emerald-500", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   pending_review: { label: "Yoxlamada", dot: "bg-amber-500",   cls: "bg-amber-50 text-amber-700 border-amber-200" },
   draft:          { label: "Qaralama",   dot: "bg-slate-400",   cls: "bg-slate-50 text-slate-600 border-slate-200" },
-  sold:           { label: "Satılıb",    dot: "bg-[#0057FF]",   cls: "bg-blue-50 text-[#0057FF] border-blue-200" },
+  sold:           { label: "Satılıb",    dot: "bg-[#0B5E87]",   cls: "bg-blue-50 text-[#0B5E87] border-blue-200" },
   rejected:       { label: "Rədd edilib",dot: "bg-red-500",     cls: "bg-red-50 text-red-700 border-red-200" },
   archived:       { label: "Arxiv",      dot: "bg-slate-300",   cls: "bg-slate-50 text-slate-500 border-slate-200" }
 };
@@ -115,7 +115,7 @@ export default async function StorePortalPage() {
               <Link href={`/sellers/${user.id}`} target="_blank" className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
                 İctimai profil ↗
               </Link>
-              <Link href="/parts/publish" className="rounded-xl bg-[#0057FF] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#004ADF]">
+              <Link href="/parts/publish" className="rounded-xl bg-[#0B5E87] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#004ADF]">
                 + Hissə elanı
               </Link>
             </div>
@@ -156,7 +156,7 @@ export default async function StorePortalPage() {
                   {totalCount}
                 </span>
               </div>
-              <Link href="/parts/publish" className="rounded-lg bg-[#0057FF] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#004ADF]">
+              <Link href="/parts/publish" className="rounded-lg bg-[#0B5E87] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#004ADF]">
                 + Yeni elan
               </Link>
             </div>
@@ -170,7 +170,7 @@ export default async function StorePortalPage() {
                   <p className="font-medium text-slate-700">Hələ elanınız yoxdur</p>
                   <p className="mt-1 text-sm text-slate-400">İlk elanınızı əlavə edin — dəqiqələr içində hazır olacaq</p>
                 </div>
-                <Link href="/parts/publish" className="rounded-xl bg-[#0057FF] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#004ADF]">
+                <Link href="/parts/publish" className="rounded-xl bg-[#0B5E87] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#004ADF]">
                   İlk elanınızı əlavə edin
                 </Link>
               </div>
@@ -196,7 +196,7 @@ export default async function StorePortalPage() {
                         {/* Info */}
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <Link href={`/listings/${item.id}`} className="font-semibold text-sm text-slate-900 transition hover:text-[#0057FF] line-clamp-1">
+                            <Link href={`/listings/${item.id}`} className="font-semibold text-sm text-slate-900 transition hover:text-[#0B5E87] line-clamp-1">
                               {item.title}
                             </Link>
                             <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${sm.cls}`}>
@@ -205,7 +205,7 @@ export default async function StorePortalPage() {
                             </span>
                           </div>
 
-                          <p className="mt-1 text-sm font-bold text-[#0057FF]">
+                          <p className="mt-1 text-sm font-bold text-[#0B5E87]">
                             {item.priceAzn.toLocaleString("az-AZ")} ₼
                             {item.partCategory && (
                               <span className="ml-2 text-xs font-normal text-slate-400">{item.partCategory}</span>
@@ -249,7 +249,7 @@ export default async function StorePortalPage() {
 
                       {/* Action strip */}
                       <div className="flex flex-wrap items-center gap-3 border-t border-slate-50 bg-slate-50/60 px-5 py-2">
-                        <Link href={`/listings/${item.id}`} className="text-xs font-medium text-[#0057FF] hover:underline">
+                        <Link href={`/listings/${item.id}`} className="text-xs font-medium text-[#0B5E87] hover:underline">
                           Elana bax →
                         </Link>
                         <span className="text-slate-200">|</span>

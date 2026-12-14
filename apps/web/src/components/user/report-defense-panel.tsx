@@ -70,7 +70,7 @@ export function ReportDefensePanel({ reports }: { reports: UserReportRecord[] })
                 {USER_REPORT_REASON_LABELS[report.reasonCode as UserReportReason]}
               </p>
               {report.listingId && (
-                <Link href={`/listings/${report.listingId}`} className="text-xs text-[#0057FF] hover:underline">
+                <Link href={`/listings/${report.listingId}`} className="text-xs text-[#0B5E87] hover:underline">
                   Elana bax →
                 </Link>
               )}

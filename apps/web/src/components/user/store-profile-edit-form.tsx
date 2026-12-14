@@ -110,7 +110,7 @@ function ImageUploadField({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 py-2.5 text-xs font-medium text-slate-600 transition hover:border-[#0057FF]/60 hover:bg-blue-50 hover:text-[#0057FF] disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 py-2.5 text-xs font-medium text-slate-600 transition hover:border-[#0B5E87]/60 hover:bg-blue-50 hover:text-[#0B5E87] disabled:opacity-50"
         >
           {uploading ? (
             <>
@@ -214,7 +214,7 @@ export function StoreProfileEditForm({ initialData, entitlements, publicProfileU
             onChange={e => setStoreName(e.target.value)}
             maxLength={80}
             placeholder="Mağaza adı"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0057FF]/20"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/20"
           />
           <input
             type="text"
@@ -222,7 +222,7 @@ export function StoreProfileEditForm({ initialData, entitlements, publicProfileU
             onChange={e => setCity(e.target.value)}
             maxLength={60}
             placeholder="Şəhər"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 placeholder-slate-400 focus:border-[#0057FF] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0057FF]/20"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-600 placeholder-slate-400 focus:border-[#0B5E87] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/20"
           />
         </div>
       </div>
@@ -238,7 +238,7 @@ export function StoreProfileEditForm({ initialData, entitlements, publicProfileU
           maxLength={500}
           rows={3}
           placeholder="Mağazanız haqqında qısa məlumat, ixtisas sahəniz, maraqlar..."
-          className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0057FF] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0057FF]/20"
+          className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#0B5E87] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0B5E87]/20"
         />
       </div>
 
@@ -347,14 +347,14 @@ export function StoreProfileEditForm({ initialData, entitlements, publicProfileU
             href={publicProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-[#0057FF] hover:underline"
+            className="text-xs text-[#0B5E87] hover:underline"
           >
             İctimai profilə bax ↗
           </a>
           <button
             onClick={handleSave}
             disabled={saving || saved}
-            className="ml-auto rounded-xl bg-[#0057FF] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#004ADF] disabled:opacity-60"
+            className="ml-auto rounded-xl bg-[#0B5E87] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#004ADF] disabled:opacity-60"
           >
             {saved ? "✓ Saxlanıldı" : saving ? "Saxlanılır..." : "Dəyişiklikləri yadda saxla"}
           </button>

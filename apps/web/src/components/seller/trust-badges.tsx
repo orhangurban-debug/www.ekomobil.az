@@ -134,7 +134,7 @@ export function TrustCompletenessPanel({
                 <a
                   key={item.label}
                   href={item.href}
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 transition hover:border-[#0057FF]/30 hover:bg-[#0057FF]/3 hover:text-[#0057FF]"
+                  className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-sm text-slate-700 transition hover:border-[#0B5E87]/30 hover:bg-[#0B5E87]/3 hover:text-[#0B5E87]"
                 >
                   <span className="text-base">{item.icon}</span>
                   <span className="flex-1">{item.label}</span>

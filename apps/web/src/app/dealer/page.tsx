@@ -23,7 +23,7 @@ function StatusBadge({ status }: { status: string }) {
     sold: "bg-white/63 text-slate-500 text-xs font-semibold px-2.5 py-0.5 rounded-full",
     new: "badge-verified",
     contacted: "badge-neutral",
-    visit_booked: "bg-[#0057FF]/10 text-[#0057FF] text-xs font-semibold px-2.5 py-0.5 rounded-full",
+    visit_booked: "bg-[#0B5E87]/10 text-[#0B5E87] text-xs font-semibold px-2.5 py-0.5 rounded-full",
     closed: "badge-neutral"
   };
   const labels: Record<string, string> = {
@@ -139,13 +139,13 @@ export default async function DealerPortalPage() {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-900/10 bg-white/60 px-6 py-4">
         <div>
           <p className="text-sm font-medium text-slate-900">
-            Aktiv plan: <span className="font-semibold text-[#0057FF]">{dealerPlan.nameAz}</span>
+            Aktiv plan: <span className="font-semibold text-[#0B5E87]">{dealerPlan.nameAz}</span>
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
             Plan yüksəltmə, aylıq yeniləmə və tam qiymət cədvəli üçün Qiymətlər səhifəsinə keçin.
           </p>
         </div>
-        <Link href="/pricing#dealer" className="shrink-0 rounded-xl border border-[#0057FF]/30 bg-[#0057FF]/5 px-4 py-2 text-sm font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/10">
+        <Link href="/pricing#dealer" className="shrink-0 rounded-xl border border-[#0B5E87]/30 bg-[#0B5E87]/5 px-4 py-2 text-sm font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/10">
           Planları gör →
         </Link>
       </div>
@@ -221,18 +221,18 @@ export default async function DealerPortalPage() {
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-sm text-slate-400">
                     Hələ elan yoxdur.{" "}
-                    <Link href="/publish" className="font-medium text-[#0057FF] hover:underline">İlk elanı yerləşdir →</Link>
+                    <Link href="/publish" className="font-medium text-[#0B5E87] hover:underline">İlk elanı yerləşdir →</Link>
                   </td>
                 </tr>
               ) : (
                 dashboard.inventory.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-900/5 transition">
                     <td className="px-6 py-4 font-medium text-slate-900">
-                      <Link href={`/listings/${item.id}`} className="hover:text-[#0057FF]">
+                      <Link href={`/listings/${item.id}`} className="hover:text-[#0B5E87]">
                         {item.title}
                       </Link>
                     </td>
-                    <td className="px-6 py-4 text-right font-semibold text-[#0057FF]">{item.priceAzn.toLocaleString()} ₼</td>
+                    <td className="px-6 py-4 text-right font-semibold text-[#0B5E87]">{item.priceAzn.toLocaleString()} ₼</td>
                     <td className="px-6 py-4 text-center">
                       <span className="text-xs font-medium text-emerald-700">
                         Salon abunə
