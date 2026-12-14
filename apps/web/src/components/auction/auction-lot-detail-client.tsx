@@ -219,7 +219,7 @@ export function AuctionLotDetailClient({ auctionId }: { auctionId: string }) {
     <div className="min-h-screen bg-white/60">
       <div className="relative overflow-hidden bg-[#0c1a2e] px-4 py-12 text-center sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-[#0057FF]/15 blur-[100px]" />
+          <div className="absolute left-1/2 top-0 h-64 w-[600px] -translate-x-1/2 rounded-full bg-[#0B5E87]/15 blur-[100px]" />
         </div>
         <div className="relative mx-auto max-w-5xl">
           <div className="mb-4 text-left">
@@ -287,9 +287,9 @@ export function AuctionLotDetailClient({ auctionId }: { auctionId: string }) {
                 )}
 
                 <div className="mt-5 grid gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl bg-[#0057FF]/5 px-5 py-4 ring-1 ring-[#0057FF]/20">
+                  <div className="rounded-2xl bg-[#0B5E87]/5 px-5 py-4 ring-1 ring-[#0B5E87]/20">
                     <div className="text-xs text-slate-500">Cari ən yüksək təklif</div>
-                    <div className="text-3xl font-bold text-[#0057FF]">
+                    <div className="text-3xl font-bold text-[#0B5E87]">
                       {(lot.currentBidAzn ?? lot.startingBidAzn).toLocaleString("az-AZ")} ₼
                     </div>
                   </div>
@@ -401,7 +401,7 @@ export function AuctionLotDetailClient({ auctionId }: { auctionId: string }) {
                           placeholder={`Min: ${minBid.toLocaleString("az-AZ")} ₼`}
                         />
                       </div>
-                      <div className="rounded-xl bg-[#0057FF]/5 p-3 text-xs text-[#0057FF] ring-1 ring-[#0057FF]/15">
+                      <div className="rounded-xl bg-[#0B5E87]/5 p-3 text-xs text-[#0B5E87] ring-1 ring-[#0B5E87]/15">
                         İlk bid minimum məbləğlə göndərilir, maksimal limit isə serverə saxlanılır.
                       </div>
                       <button
@@ -453,7 +453,7 @@ export function AuctionLotDetailClient({ auctionId }: { auctionId: string }) {
                       <Link
                         key={item.id}
                         href={`/auction/${item.id}`}
-                        className="block rounded-2xl border border-slate-900/10 bg-white p-4 transition hover:border-[#0057FF] hover:shadow-sm"
+                        className="block rounded-2xl border border-slate-900/10 bg-white p-4 transition hover:border-[#0B5E87] hover:shadow-sm"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
@@ -462,7 +462,7 @@ export function AuctionLotDetailClient({ auctionId }: { auctionId: string }) {
                           </div>
                           <div className="text-right">
                             <div className="text-xs text-slate-500">Cari</div>
-                            <div className="font-bold text-[#0057FF]">
+                            <div className="font-bold text-[#0B5E87]">
                               {(item.currentBidAzn ?? item.startingBidAzn).toLocaleString("az-AZ")} ₼
                             </div>
                           </div>

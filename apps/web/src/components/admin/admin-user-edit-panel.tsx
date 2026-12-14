@@ -268,7 +268,7 @@ export function AdminUserEditPanel({
                 type="button"
                 disabled={busy}
                 onClick={() => setGrantOpen(true)}
-                className="rounded-lg border border-[#0057FF]/20 bg-[#0057FF]/5 px-3 py-1.5 text-xs font-semibold text-[#0057FF] hover:bg-[#0057FF]/10 disabled:opacity-60"
+                className="rounded-lg border border-[#0B5E87]/20 bg-[#0B5E87]/5 px-3 py-1.5 text-xs font-semibold text-[#0B5E87] hover:bg-[#0B5E87]/10 disabled:opacity-60"
               >
                 Admin/staff təyin et
               </button>

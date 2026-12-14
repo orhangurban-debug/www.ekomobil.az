@@ -126,7 +126,7 @@ export function AdminServiceListingsTable({
                 {SERVICE_PROVIDER_TYPE_LABELS[item.providerType]} • {item.city} • {item.phone}
               </p>
               {item.status === "approved" && (
-                <Link href={`/services/${item.slug}`} target="_blank" className="mt-1 inline-block text-xs text-[#0057FF] hover:underline">
+                <Link href={`/services/${item.slug}`} target="_blank" className="mt-1 inline-block text-xs text-[#0B5E87] hover:underline">
                   Canlı profilə bax →
                 </Link>
               )}

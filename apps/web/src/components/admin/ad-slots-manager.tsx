@@ -25,7 +25,7 @@ function emptyCustom(): NonNullable<AdSlotItem["customContent"]> {
     sub: "",
     cta: "Ətraflı",
     href: "/",
-    accent: "#0057FF"
+    accent: "#0B5E87"
   };
 }
 

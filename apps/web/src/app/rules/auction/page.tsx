@@ -108,7 +108,7 @@ export default async function AuctionFrameworkPage() {
           <h2 className="text-xl font-semibold text-slate-900">Əsas satışdan imtina və intizam ödənişləri</h2>
           <p className="mt-3">
             Aşağıdakı məbləğlər <strong>platforma xidmət/intizam haqlarıdır</strong>, avtomobilin qiyməti deyil. Dəqiq rəqəmlər{" "}
-            <Link href="/pricing#auction" className="text-[#0057FF] hover:underline">
+            <Link href="/pricing#auction" className="text-[#0B5E87] hover:underline">
               qiymətlər səhifəsində
             </Link>{" "}
             göstərilir.
@@ -141,7 +141,7 @@ export default async function AuctionFrameworkPage() {
             </ul>
             <p className="mt-2">
               Əlavə qaydalar üçün{" "}
-              <Link href="/refund-policy" className="text-[#0057FF] hover:underline">
+              <Link href="/refund-policy" className="text-[#0B5E87] hover:underline">
                 refund və cərimə siyasətinə
               </Link>{" "}
               baxın.

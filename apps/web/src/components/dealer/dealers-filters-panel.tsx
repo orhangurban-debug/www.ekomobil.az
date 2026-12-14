@@ -55,7 +55,7 @@ export function DealersFiltersPanel({
         <input
           type="checkbox"
           checked={verifiedOnly}
-          className="h-4 w-4 rounded accent-[#0057FF]"
+          className="h-4 w-4 rounded accent-[#0B5E87]"
           onChange={(e) => {
             setVerifiedOnly(e.target.checked);
             apply(city, e.target.checked);

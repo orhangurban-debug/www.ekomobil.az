@@ -174,7 +174,7 @@ function LoginForm() {
           © {new Date().getFullYear()} EkoMobil — ekomobil.az
         </p>
         <p className="mt-3 text-center text-sm text-slate-500">
-          Hesabın yoxdur? <Link href="/register" className="font-medium text-[#0057FF]">Qeydiyyat</Link>
+          Hesabın yoxdur? <Link href="/register" className="font-medium text-[#0B5E87]">Qeydiyyat</Link>
         </p>
       </div>
     </div>

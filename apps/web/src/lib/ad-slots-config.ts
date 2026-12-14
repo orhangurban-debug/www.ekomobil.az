@@ -230,7 +230,7 @@ function parseSlotItem(raw: unknown, fallback: AdSlotItem): AdSlotItem {
       sub: String(c.sub ?? ""),
       cta: String(c.cta ?? "Ətraflı"),
       href: String(c.href ?? "/"),
-      accent: String(c.accent ?? "#0057FF")
+      accent: String(c.accent ?? "#0B5E87")
     };
   }
 

@@ -6,7 +6,7 @@ const QUICK_LINKS = [
     emoji: "🚗",
     label: "Elanlar",
     sub: "Alqı-satqı",
-    color: "bg-[#0057FF]/8 hover:bg-[#0057FF]/14 border-[#0057FF]/15"
+    color: "bg-[#0B5E87]/8 hover:bg-[#0B5E87]/14 border-[#0B5E87]/15"
   },
   {
     href: "/auction",

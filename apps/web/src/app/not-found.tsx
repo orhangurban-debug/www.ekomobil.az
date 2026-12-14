@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
       <div className="max-w-md">
-        <p className="text-sm font-semibold uppercase tracking-widest text-[#0057FF]">404</p>
+        <p className="text-sm font-semibold uppercase tracking-widest text-[#0B5E87]">404</p>
         <h1 className="mt-2 text-2xl font-bold text-slate-900">Səhifə tapılmadı</h1>
         <p className="mt-3 text-slate-500">
           Axtardığınız səhifə mövcud deyil, silinib və ya ünvanı dəyişib. Elan artıq aktiv olmaya bilər.

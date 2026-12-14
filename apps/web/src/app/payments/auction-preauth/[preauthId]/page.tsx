@@ -34,7 +34,7 @@ export default async function AuctionPreauthPage({
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="rounded-2xl border glass-panel border-slate-900/10 p-8 shadow-sm">
         <div className="mb-6">
-          <p className="text-sm font-medium text-[#0057FF]">Auksion pre-auth</p>
+          <p className="text-sm font-medium text-[#0B5E87]">Auksion pre-auth</p>
           <h1 className="mt-2 text-2xl font-bold text-slate-900">Bid üçün kart hold</h1>
           <p className="mt-2 text-sm text-slate-500">
             Bu əməliyyat əsas satış ödənişi deyil. Yalnız auksion iştirak öhdəliyini təsdiqləyən kart hold əməliyyatıdır.

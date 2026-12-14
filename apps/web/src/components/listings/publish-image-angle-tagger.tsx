@@ -75,8 +75,8 @@ function TagChip({
       onClick={onSelect}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 ${
         selected
-          ? "border-[#0057FF] bg-[#0057FF] text-white shadow-sm shadow-[#0057FF]/30"
-          : "border-slate-200 bg-white/80 text-slate-700 hover:border-[#0057FF]/50 hover:bg-[#0057FF]/8 hover:text-[#0057FF]"
+          ? "border-[#0B5E87] bg-[#0B5E87] text-white shadow-sm shadow-[#0B5E87]/30"
+          : "border-slate-200 bg-white/80 text-slate-700 hover:border-[#0B5E87]/50 hover:bg-[#0B5E87]/8 hover:text-[#0B5E87]"
       }`}
     >
       <span className="text-[13px] leading-none">{TAG_ICONS[tag.id] ?? "📷"}</span>
@@ -112,7 +112,7 @@ function ClaimedTagChip({
       onClick={() => (selectedOnThisImage ? onClear() : onAssign())}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-95 ${
         selectedOnThisImage
-          ? "border-[#0057FF] bg-[#0057FF] text-white shadow-sm shadow-[#0057FF]/30"
+          ? "border-[#0B5E87] bg-[#0B5E87] text-white shadow-sm shadow-[#0B5E87]/30"
           : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-400 hover:bg-emerald-100"
       }`}
     >
@@ -176,9 +176,9 @@ function ImageTagCard({
   const cardTone = isCover
     ? needsCoverTag
       ? "border-amber-300/80 bg-amber-50/70"
-      : "border-[#0057FF]/30 bg-gradient-to-br from-[#0057FF]/[0.05] to-white/90 shadow-sm"
+      : "border-[#0B5E87]/30 bg-gradient-to-br from-[#0B5E87]/[0.05] to-white/90 shadow-sm"
     : selectedTag
-      ? "border-[#0057FF]/20 bg-white/90"
+      ? "border-[#0B5E87]/20 bg-white/90"
       : "border-slate-200 bg-white/80";
 
   return (
@@ -192,7 +192,7 @@ function ImageTagCard({
             className="h-full w-full object-cover"
           />
           {selectedTag ? (
-            <div className="absolute inset-x-0 bottom-0 bg-[#0057FF]/90 px-1.5 py-1 text-center">
+            <div className="absolute inset-x-0 bottom-0 bg-[#0B5E87]/90 px-1.5 py-1 text-center">
               <span className="text-[10px] font-bold leading-none text-white">
                 {TAG_ICONS[selectedTag]} {photoTagLabel(selectedTag)}
               </span>
@@ -235,7 +235,7 @@ function ImageTagCard({
                 {isCover ? "Ana şəkil" : `Şəkil ${index + 1}`}
               </p>
               {isCover && (
-                <span className="rounded-full bg-[#0057FF] px-2 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded-full bg-[#0B5E87] px-2 py-0.5 text-[10px] font-bold text-white">
                   Üz qabığı
                 </span>
               )}
@@ -252,7 +252,7 @@ function ImageTagCard({
           ) : selectedTag ? (
             <div className="mt-1.5 flex items-center gap-1.5">
               <span className="text-sm">{TAG_ICONS[selectedTag]}</span>
-              <span className="text-sm font-medium text-[#0057FF]">{photoTagLabel(selectedTag)}</span>
+              <span className="text-sm font-medium text-[#0B5E87]">{photoTagLabel(selectedTag)}</span>
               <button
                 type="button"
                 onClick={() => onAssignAngle(null)}
@@ -269,7 +269,7 @@ function ImageTagCard({
             <button
               type="button"
               onClick={() => setShowOptionalTags(true)}
-              className="mt-2 text-xs font-semibold text-[#0057FF] hover:underline"
+              className="mt-2 text-xs font-semibold text-[#0B5E87] hover:underline"
             >
               {selectedTag ? "İstiqaməti dəyiş" : "İstiqamət seç (tövsiyə)"}
             </button>
@@ -330,7 +330,7 @@ function ImageTagCard({
                         activeGroup === g.id
                           ? "border-slate-700 bg-slate-800 text-white"
                           : groupHasSelection
-                            ? "border-[#0057FF]/30 bg-[#0057FF]/8 text-[#0057FF]"
+                            ? "border-[#0B5E87]/30 bg-[#0B5E87]/8 text-[#0B5E87]"
                             : "border-slate-200 bg-white/70 text-slate-600 hover:border-slate-300 hover:bg-slate-50"
                       }`}
                     >
@@ -431,7 +431,7 @@ export function PublishImageAngleTagger({
               className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                 recommendationComplete
                   ? "bg-emerald-500/15 text-emerald-700"
-                  : "bg-[#0057FF]/10 text-[#0057FF]"
+                  : "bg-[#0B5E87]/10 text-[#0B5E87]"
               }`}
             >
               {completedRequirements}/{PROTOCOL_REQUIREMENT_OPTIONS.length}
@@ -478,10 +478,10 @@ export function PublishImageAngleTagger({
           compact ? "min-h-[112px] p-4" : "min-h-[148px] p-6"
         } ${
           uploadProcessing
-            ? "border-[#0057FF]/50 bg-[#0057FF]/8 shadow-inner"
+            ? "border-[#0B5E87]/50 bg-[#0B5E87]/8 shadow-inner"
             : isDragging
-              ? "scale-[1.01] border-[#0057FF] bg-[#0057FF]/12 shadow-lg shadow-[#0057FF]/20"
-              : "border-[#0057FF]/40 bg-gradient-to-b from-[#0057FF]/[0.07] via-white/70 to-white/80 hover:border-[#0057FF] hover:bg-[#0057FF]/10 hover:shadow-md hover:shadow-[#0057FF]/15 active:scale-[0.99]"
+              ? "scale-[1.01] border-[#0B5E87] bg-[#0B5E87]/12 shadow-lg shadow-[#0B5E87]/20"
+              : "border-[#0B5E87]/40 bg-gradient-to-b from-[#0B5E87]/[0.07] via-white/70 to-white/80 hover:border-[#0B5E87] hover:bg-[#0B5E87]/10 hover:shadow-md hover:shadow-[#0B5E87]/15 active:scale-[0.99]"
         }`}
         onClick={() => fileInputRef.current?.click()}
         onDragEnter={(e) => {
@@ -509,18 +509,18 @@ export function PublishImageAngleTagger({
         />
         {uploadProcessing ? (
           <div className="flex flex-col items-center gap-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0057FF]/15">
-              <svg className="h-5 w-5 animate-spin text-[#0057FF]" fill="none" viewBox="0 0 24 24">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0B5E87]/15">
+              <svg className="h-5 w-5 animate-spin text-[#0B5E87]" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
             </div>
-            <p className="text-sm font-medium text-[#0057FF]">Şəkillər sıxılır…</p>
+            <p className="text-sm font-medium text-[#0B5E87]">Şəkillər sıxılır…</p>
           </div>
         ) : (
           <>
             <div
-              className={`flex items-center justify-center rounded-full bg-[#0057FF] text-white shadow-lg shadow-[#0057FF]/30 transition-transform duration-200 group-hover:scale-105 ${
+              className={`flex items-center justify-center rounded-full bg-[#0B5E87] text-white shadow-lg shadow-[#0B5E87]/30 transition-transform duration-200 group-hover:scale-105 ${
                 compact ? "h-11 w-11" : "h-14 w-14"
               }`}
             >
@@ -538,7 +538,7 @@ export function PublishImageAngleTagger({
                 />
               </svg>
             </div>
-            <span className="btn-primary pointer-events-none px-5 py-2.5 text-sm shadow-[0_6px_20px_rgba(0,87,255,0.35)] group-hover:shadow-[0_8px_24px_rgba(0,87,255,0.45)]">
+            <span className="btn-primary pointer-events-none px-5 py-2.5 text-sm shadow-[0_6px_20px_rgba(11, 94, 135,0.35)] group-hover:shadow-[0_8px_24px_rgba(11, 94, 135,0.45)]">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
               </svg>
@@ -546,7 +546,7 @@ export function PublishImageAngleTagger({
             </span>
             <p className="text-sm text-slate-600">
               {isDragging ? (
-                <span className="font-semibold text-[#0057FF]">Buraxın — şəkillər əlavə olunacaq</span>
+                <span className="font-semibold text-[#0B5E87]">Buraxın — şəkillər əlavə olunacaq</span>
               ) : (
                 <>
                   və ya faylları bura <span className="font-medium text-slate-700">sürükləyin</span>

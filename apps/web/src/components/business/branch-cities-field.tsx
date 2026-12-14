@@ -35,7 +35,7 @@ export function BranchCitiesField({
               onClick={() => toggle(city)}
               className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                 selected
-                  ? "border-[#0057FF] bg-[#0057FF]/10 text-[#0057FF]"
+                  ? "border-[#0B5E87] bg-[#0B5E87]/10 text-[#0B5E87]"
                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
               }`}
             >

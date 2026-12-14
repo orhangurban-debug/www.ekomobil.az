@@ -284,7 +284,7 @@ export function AuctionConfirmationPanel({
           {listingId && (
             <Link
               href={`/listings/${listingId}`}
-              className="mt-2 inline-block text-sm font-medium text-[#0057FF] hover:underline"
+              className="mt-2 inline-block text-sm font-medium text-[#0B5E87] hover:underline"
             >
               Elan qiymətini redaktə et →
             </Link>

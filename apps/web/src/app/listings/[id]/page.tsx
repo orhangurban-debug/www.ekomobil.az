@@ -413,7 +413,7 @@ export default async function ListingDetailPage({
           {/* Price card */}
           <div className="card p-6">
             <h1 className="text-xl font-bold leading-snug text-slate-900">{listing.title}</h1>
-            <p className="mt-3 text-3xl font-bold text-[#0057FF]">
+            <p className="mt-3 text-3xl font-bold text-[#0B5E87]">
               {listing.priceAzn.toLocaleString("az-AZ")} ₼
             </p>
             {listing.priceInsight && (
@@ -571,7 +571,7 @@ export default async function ListingDetailPage({
                 <div className="rounded-xl border border-slate-900/10 bg-white/60 p-3 text-xs text-slate-600">
                   <strong>VIN hesabatı:</strong>{" "}
                   {listing.vinInfoUrl ? (
-                    <a href={listing.vinInfoUrl} target="_blank" rel="noopener noreferrer" className="text-[#0057FF] hover:underline">
+                    <a href={listing.vinInfoUrl} target="_blank" rel="noopener noreferrer" className="text-[#0B5E87] hover:underline">
                       Hesabatı aç →
                     </a>
                   ) : (
@@ -583,7 +583,7 @@ export default async function ListingDetailPage({
                 <div className="rounded-xl border border-slate-900/10 bg-white/60 p-3 text-xs text-slate-600">
                   <strong>Servis tarixçəsi sənədi:</strong>{" "}
                   {listing.serviceHistoryUrl ? (
-                    <a href={listing.serviceHistoryUrl} target="_blank" rel="noopener noreferrer" className="text-[#0057FF] hover:underline">
+                    <a href={listing.serviceHistoryUrl} target="_blank" rel="noopener noreferrer" className="text-[#0B5E87] hover:underline">
                       Sənədi aç →
                     </a>
                   ) : (
@@ -610,7 +610,7 @@ export default async function ListingDetailPage({
               ?? (isDealer ? "Avtomobil salonu" : "Satıcı");
             const sellerLabel = isDealer ? "Salon" : sellerProfile?.isStore ? "Mağaza" : "Fərdi satıcı";
             const labelColor = isDealer
-              ? "bg-[#0057FF]/10 text-[#0057FF]"
+              ? "bg-[#0B5E87]/10 text-[#0B5E87]"
               : sellerProfile?.isStore ? "bg-violet-100 text-violet-700" : "bg-slate-100 text-slate-600";
             const count = sellerProfile?.activeListingCount;
             const city = sellerProfile?.city;
@@ -630,7 +630,7 @@ export default async function ListingDetailPage({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={logoUrl} alt={displayName} className="h-10 w-10 shrink-0 rounded-xl object-cover ring-2 ring-slate-100" />
                   ) : (
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0057FF] to-[#0046CC] text-sm font-bold text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B5E87] to-[#08415E] text-sm font-bold text-white">
                       {displayName.split(" ").map((w: string) => w[0]).slice(0, 2).join("").toUpperCase() || "EK"}
                     </div>
                   )}
@@ -687,14 +687,14 @@ export default async function ListingDetailPage({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start gap-3 rounded-xl border border-slate-900/10 bg-white/60 p-3 transition hover:border-[#0057FF] hover:shadow-sm"
+                      className="group flex items-start gap-3 rounded-xl border border-slate-900/10 bg-white/60 p-3 transition hover:border-[#0B5E87] hover:shadow-sm"
                     >
-                      <svg className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#0057FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <svg className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#0B5E87]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium text-slate-900 group-hover:text-[#0057FF]">{link.nameAz}</span>
+                          <span className="text-sm font-medium text-slate-900 group-hover:text-[#0B5E87]">{link.nameAz}</span>
                           {link.free ? (
                             <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">Pulsuz</span>
                           ) : (

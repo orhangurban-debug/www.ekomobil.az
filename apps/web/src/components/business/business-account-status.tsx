@@ -130,7 +130,7 @@ export function BusinessAccountStatus({
           dashboardHref="/partners/my-services"
           listings={ekspertListings}
         />
-        <Link href="/pricing" className="mt-1 block text-center text-xs text-slate-400 hover:text-[#0057FF] transition">
+        <Link href="/pricing" className="mt-1 block text-center text-xs text-slate-400 hover:text-[#0B5E87] transition">
           Bütün planları gör →
         </Link>
       </div>
@@ -227,7 +227,7 @@ function ServiceRow({
     ? "bg-emerald-600 text-white hover:bg-emerald-700"
     : pending
     ? "border border-amber-300 bg-white text-amber-700 cursor-default"
-    : "bg-[#0057FF] text-white hover:bg-[#004ADF]";
+    : "bg-[#0B5E87] text-white hover:bg-[#004ADF]";
 
   return (
     <div className={`rounded-xl border p-3.5 ${borderBg}`}>
@@ -323,7 +323,7 @@ function SidebarRow({
     ? "bg-emerald-600 text-white hover:bg-emerald-700"
     : pending
     ? "border border-amber-300 bg-white text-amber-700 cursor-default"
-    : "bg-[#0057FF] text-white hover:bg-[#004ADF]";
+    : "bg-[#0B5E87] text-white hover:bg-[#004ADF]";
 
   return (
     <div className={`rounded-xl border p-3.5 ${borderBg}`}>
@@ -352,7 +352,7 @@ function SidebarRow({
           href={publicHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex text-xs font-semibold text-[#0057FF] hover:underline"
+          className="mt-2 inline-flex text-xs font-semibold text-[#0B5E87] hover:underline"
         >
           {publicLabel} ↗
         </Link>
@@ -366,7 +366,7 @@ function SidebarRow({
         </p>
       )}
       {!active && !pending && (
-        <Link href={secondaryHref} className="mt-2 block text-xs text-slate-400 hover:text-[#0057FF] transition">
+        <Link href={secondaryHref} className="mt-2 block text-xs text-slate-400 hover:text-[#0B5E87] transition">
           Planları gör →
         </Link>
       )}
@@ -414,7 +414,7 @@ function StatusTile({
       {pending && !active ? (
         <p className="mt-2 text-xs text-amber-600">1–2 iş günü ərzində aktivləşdiriləcək.</p>
       ) : (
-        <Link href={href} className="mt-2 inline-block text-xs font-medium text-[#0057FF] hover:underline">
+        <Link href={href} className="mt-2 inline-block text-xs font-medium text-[#0B5E87] hover:underline">
           {actionLabel} →
         </Link>
       )}

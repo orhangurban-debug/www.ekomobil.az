@@ -256,7 +256,7 @@ function StepIndicator({ current }: { current: Step }) {
               </div>
               <span
                 className={`mt-1 max-w-full truncate px-0.5 text-center text-[10px] font-medium leading-tight sm:mt-0 sm:ml-2 sm:px-0 sm:text-sm sm:mr-6 ${
-                  i === idx ? "text-[#0057FF]" : "text-slate-400"
+                  i === idx ? "text-[#0B5E87]" : "text-slate-400"
                 }`}
               >
                 {step}
@@ -1064,7 +1064,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                     )}
                     <p className="mt-3 text-xs text-emerald-800">
                       Əlaqə məlumatını dəyişmək üçün{" "}
-                      <Link href="/dealer" className="font-medium text-[#0057FF] hover:underline">
+                      <Link href="/dealer" className="font-medium text-[#0B5E87] hover:underline">
                         salon paneli
                       </Link>
                       ndən profil parametrlərini yeniləyin.
@@ -1076,8 +1076,8 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                     )}
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-[#0057FF]/20 bg-[#0057FF]/5 p-4">
-                    <p className="mb-3 text-sm font-semibold text-[#0057FF]">📞 Əlaqə məlumatı</p>
+                  <div className="rounded-2xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 p-4">
+                    <p className="mb-3 text-sm font-semibold text-[#0B5E87]">📞 Əlaqə məlumatı</p>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
                         <label className={fieldLabelClass("contactPhone")}>
@@ -1176,7 +1176,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={seatHeating}
                       onChange={(e) => setSeatHeating(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Oturacaq isidilməsi
                   </label>
@@ -1185,7 +1185,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={seatCooling}
                       onChange={(e) => setSeatCooling(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Oturacaq soyudulması
                   </label>
@@ -1197,7 +1197,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={camera360}
                       onChange={(e) => setCamera360(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     360 kamera
                   </label>
@@ -1206,7 +1206,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={parkingSensors}
                       onChange={(e) => setParkingSensors(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Park sensoru
                   </label>
@@ -1218,7 +1218,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={adaptiveCruise}
                       onChange={(e) => setAdaptiveCruise(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Adaptive cruise control
                   </label>
@@ -1227,7 +1227,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={laneAssist}
                       onChange={(e) => setLaneAssist(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Zolaq izləmə (lane assist)
                   </label>
@@ -1255,7 +1255,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                         type="checkbox"
                         checked={hasServiceBook}
                         onChange={(e) => setHasServiceBook(e.target.checked)}
-                        className="h-4 w-4 rounded accent-[#0057FF]"
+                        className="h-4 w-4 rounded accent-[#0B5E87]"
                       />
                       Servis kitabçası var
                     </label>
@@ -1264,7 +1264,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                         type="checkbox"
                         checked={hasRepairHistory}
                         onChange={(e) => setHasRepairHistory(e.target.checked)}
-                        className="h-4 w-4 rounded accent-[#0057FF]"
+                        className="h-4 w-4 rounded accent-[#0B5E87]"
                       />
                       Təmir tarixçəsi var
                     </label>
@@ -1392,7 +1392,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                     type="checkbox"
                     checked={hasSunroof}
                     onChange={(e) => setHasSunroof(e.target.checked)}
-                    className="h-4 w-4 rounded accent-[#0057FF]"
+                    className="h-4 w-4 rounded accent-[#0B5E87]"
                   />
                   Lyuku var
                 </label>
@@ -1403,7 +1403,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={creditAvailable}
                       onChange={(e) => setCreditAvailable(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Kreditə uyğundur
                   </label>
@@ -1412,7 +1412,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                       type="checkbox"
                       checked={barterAvailable}
                       onChange={(e) => setBarterAvailable(e.target.checked)}
-                      className="h-4 w-4 rounded accent-[#0057FF]"
+                      className="h-4 w-4 rounded accent-[#0B5E87]"
                     />
                     Barter mümkündür
                   </label>
@@ -1510,8 +1510,8 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                 {uploadedImages.length >= minimumRequiredImages &&
                   coverAngleMissing === false &&
                   !mediaCheck.isRecommendedComplete && (
-                  <div className="rounded-xl border border-[#0057FF]/20 bg-[#0057FF]/5 p-4">
-                    <p className="text-sm font-medium text-[#0057FF] mb-1">
+                  <div className="rounded-xl border border-[#0B5E87]/20 bg-[#0B5E87]/5 p-4">
+                    <p className="text-sm font-medium text-[#0B5E87] mb-1">
                       Tövsiyə: {mediaCheck.recommendedCompletedCount}/{mediaCheck.recommendedTotalCount} rakurs
                     </p>
                     <p className="text-xs text-slate-600">
@@ -1597,7 +1597,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                     {dealerSlotsFull && (
                       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                         Aktiv elan limitiniz dolub. Yeni elan üçün mövcud elanı deaktiv edin və ya{" "}
-                        <Link href="/pricing#dealer" className="font-medium text-[#0057FF] hover:underline">
+                        <Link href="/pricing#dealer" className="font-medium text-[#0B5E87] hover:underline">
                           planı yüksəldin
                         </Link>
                         .
@@ -1630,7 +1630,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                           key={plan.id}
                           className={`flex cursor-pointer items-start gap-4 rounded-2xl border-2 p-4 transition ${
                             planType === plan.id
-                              ? "border-[#0057FF] bg-[#0057FF]/5"
+                              ? "border-[#0B5E87] bg-[#0B5E87]/5"
                               : "glass-panel border-slate-900/10 hover:border-slate-900/15"
                           }`}
                         >
@@ -1640,7 +1640,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
                             value={plan.id}
                             checked={planType === plan.id}
                             onChange={() => setPlanType(plan.id)}
-                            className="mt-1 h-4 w-4 accent-[#0057FF]"
+                            className="mt-1 h-4 w-4 accent-[#0B5E87]"
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
@@ -1797,7 +1797,7 @@ export function VehiclePublishForm({ dealerPublishContext }: { dealerPublishCont
               </p>
               {typeof result.trustScore === "number" && (
                 <p className="mt-3 text-slate-500">
-                  Etibar xalınız: <strong className="text-[#0057FF]">{result.trustScore}/100</strong>
+                  Etibar xalınız: <strong className="text-[#0B5E87]">{result.trustScore}/100</strong>
                 </p>
               )}
             </div>

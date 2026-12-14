@@ -227,15 +227,15 @@ export function ComboboxInput({
               onMouseEnter={() => setHighlighted(idx)}
               className={`flex cursor-pointer items-center justify-between px-3.5 py-2.5 text-sm transition-colors ${
                 idx === highlighted
-                  ? "bg-[#0057FF] text-white"
+                  ? "bg-[#0B5E87] text-white"
                   : normalize(opt) === normalize(value)
-                    ? "bg-[#0057FF]/8 font-medium text-[#0057FF]"
+                    ? "bg-[#0B5E87]/8 font-medium text-[#0B5E87]"
                     : "text-slate-800 hover:bg-slate-50"
               }`}
             >
               <span>{opt}</span>
               {normalize(opt) === normalize(value) && idx !== highlighted && (
-                <svg className="h-4 w-4 shrink-0 text-[#0057FF]" fill="currentColor" viewBox="0 0 20 20">
+                <svg className="h-4 w-4 shrink-0 text-[#0B5E87]" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293a1 1 0 00-1.414 1.414l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z" clipRule="evenodd" />
                 </svg>
               )}
@@ -249,9 +249,9 @@ export function ComboboxInput({
                 e.preventDefault();
                 acceptCustom();
               }}
-              className="cursor-pointer border-t border-slate-100 px-3.5 py-2.5 text-sm text-slate-700 hover:bg-[#0057FF]/8"
+              className="cursor-pointer border-t border-slate-100 px-3.5 py-2.5 text-sm text-slate-700 hover:bg-[#0B5E87]/8"
             >
-              <span className="font-medium text-[#0057FF]">&ldquo;{trimmed}&rdquo;</span>
+              <span className="font-medium text-[#0B5E87]">&ldquo;{trimmed}&rdquo;</span>
               <span className="text-slate-500"> — {customEntryLabel}</span>
             </li>
           )}

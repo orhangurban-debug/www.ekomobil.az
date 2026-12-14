@@ -67,7 +67,7 @@ function ProfileAvatar({
   }
 
   return (
-    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#0057FF] text-2xl font-bold text-white shadow-md ring-4 ring-white sm:h-24 sm:w-24">
+    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#0B5E87] text-2xl font-bold text-white shadow-md ring-4 ring-white sm:h-24 sm:w-24">
       {initials || "EK"}
     </div>
   );
@@ -187,7 +187,7 @@ export function PublicProfileShell({
                       profileKind === "store"
                         ? "bg-slate-900 text-white"
                         : profileKind === "dealer"
-                          ? "bg-[#0057FF] text-white"
+                          ? "bg-[#0B5E87] text-white"
                           : profileKind === "inspection"
                             ? "bg-emerald-700 text-white"
                             : profileKind === "service"
@@ -234,7 +234,7 @@ export function PublicProfileShell({
                         href={mapHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-semibold text-[#0057FF] hover:underline"
+                        className="font-semibold text-[#0B5E87] hover:underline"
                       >
                         Xəritədə aç
                       </a>
@@ -247,7 +247,7 @@ export function PublicProfileShell({
                     {callPhone && (
                       <a
                         href={telHref(callPhone)}
-                        className="inline-flex items-center justify-center rounded-lg bg-[#0057FF] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0046CC]"
+                        className="inline-flex items-center justify-center rounded-lg bg-[#0B5E87] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#08415E]"
                       >
                         Zəng et
                       </a>

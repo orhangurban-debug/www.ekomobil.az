@@ -73,7 +73,7 @@ export function BusinessLeadsInbox({
                     {lead.note && <div className="mt-1 text-xs text-slate-400 line-clamp-2">{lead.note}</div>}
                   </td>
                   <td className="px-6 py-4">
-                    <Link href={`/listings/${lead.listingId}`} className="text-[#0057FF] hover:underline">
+                    <Link href={`/listings/${lead.listingId}`} className="text-[#0B5E87] hover:underline">
                       {(lead as LeadRecord & { listingTitle?: string }).listingTitle || lead.listingId.slice(0, 8)}
                     </Link>
                   </td>

@@ -4,16 +4,17 @@ import { ContactActionButton } from "@/components/support/contact-action-button"
 
 export function Footer({ logoUrl }: { logoUrl: string }) {
   return (
-    <footer className="mt-24 border-t border-slate-900/8 bg-white/70 backdrop-blur-xl">
+    <footer className="mt-24 bg-[#0B0F14] text-[#B9C0CA]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
           <div className="col-span-2 md:col-span-1">
-            <BrandLogo logoUrl={logoUrl} size="footer" />
+            <BrandLogo logoUrl={logoUrl} size="footer" tone="dark" />
+            <p className="mt-4 max-w-[16rem] text-sm leading-relaxed text-[#9AA3AE]">Azərbaycanın şəffaf avtomobil bazarı: 360° baxış, bazar qiyməti və VIN tarixçəsi.</p>
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Platforma</h4>
-            <ul className="mt-3 space-y-2">
+            <h4 className="font-data text-xs font-semibold uppercase tracking-[0.12em] text-[#4DB8E8]">Platforma</h4>
+            <ul className="mt-4 space-y-2.5">
               {[
                 { href: "/listings", label: "Elanlar" },
                 { href: "/parts", label: "Mağaza elanları" },
@@ -24,7 +25,7 @@ export function Footer({ logoUrl }: { logoUrl: string }) {
                 { href: "/advertise", label: "Reklam ver" }
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-slate-500 transition hover:text-[#0057FF]">
+                  <Link href={link.href} className="text-sm text-[#D5DAE0] transition hover:text-[#4DB8E8]">
                     {link.label}
                   </Link>
                 </li>
@@ -33,8 +34,8 @@ export function Footer({ logoUrl }: { logoUrl: string }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Alıcı üçün</h4>
-            <ul className="mt-3 space-y-2">
+            <h4 className="font-data text-xs font-semibold uppercase tracking-[0.12em] text-[#4DB8E8]">Alıcı üçün</h4>
+            <ul className="mt-4 space-y-2.5">
               {[
                 { href: "/trust#vin-yoxlama", label: "VIN yoxlaması" },
                 { href: "/trust#servis-tarixcesi", label: "Servis tarixçəsi" },
@@ -43,7 +44,7 @@ export function Footer({ logoUrl }: { logoUrl: string }) {
                 { href: "/rules/auction", label: "Auksion qaydaları" }
               ].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-slate-500 transition hover:text-[#0057FF]">
+                  <Link href={item.href} className="text-sm text-[#D5DAE0] transition hover:text-[#4DB8E8]">
                     {item.label}
                   </Link>
                 </li>
@@ -52,8 +53,8 @@ export function Footer({ logoUrl }: { logoUrl: string }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Hüquqi sənədlər</h4>
-            <ul className="mt-3 space-y-2">
+            <h4 className="font-data text-xs font-semibold uppercase tracking-[0.12em] text-[#4DB8E8]">Hüquqi sənədlər</h4>
+            <ul className="mt-4 space-y-2.5">
               {[
                 { href: "/rules", label: "Qaydalar" },
                 { href: "/terms", label: "İstifadə şərtləri" },
@@ -62,7 +63,7 @@ export function Footer({ logoUrl }: { logoUrl: string }) {
                 { href: "/refund-policy", label: "Geri qaytarma siyasəti" }
               ].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-slate-500 transition hover:text-[#0057FF]">
+                  <Link href={item.href} className="text-sm text-[#D5DAE0] transition hover:text-[#4DB8E8]">
                     {item.label}
                   </Link>
                 </li>
@@ -71,18 +72,18 @@ export function Footer({ logoUrl }: { logoUrl: string }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Əlaqə</h4>
-            <ul className="mt-3 space-y-2">
+            <h4 className="font-data text-xs font-semibold uppercase tracking-[0.12em] text-[#4DB8E8]">Əlaqə</h4>
+            <ul className="mt-4 space-y-2.5">
               <li>
-                <ContactActionButton intent="support" className="text-sm text-slate-500 transition hover:text-[#0057FF] !bg-transparent !border-0 !p-0 !shadow-none font-normal" variant="link" />
+                <ContactActionButton intent="support" className="text-sm text-[#D5DAE0] transition hover:text-[#4DB8E8] !bg-transparent !border-0 !p-0 !shadow-none font-normal" variant="link" />
               </li>
-              <li className="text-sm text-slate-500">Bakı, Azərbaycan</li>
+              <li className="text-sm text-[#9AA3AE]">Bakı, Azərbaycan</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-2 border-t border-slate-900/8 pt-8 sm:flex-row sm:justify-between">
-          <p className="text-xs text-slate-400">
+        <div className="mt-10 flex flex-col items-center justify-center gap-2 border-t border-[#1E242C] pt-8 sm:flex-row sm:justify-between">
+          <p className="font-data text-xs text-[#9AA3AE]">
             © {new Date().getFullYear()} EkoMobil. Bütün hüquqlar qorunur.
           </p>
         </div>

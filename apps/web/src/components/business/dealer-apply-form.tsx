@@ -158,7 +158,7 @@ export function DealerApplyForm({
 
       <div className="mb-6 rounded-xl border border-slate-900/10 bg-white/60 px-4 py-3 text-sm text-slate-700">
         Ehtiyat hissə mağazası açmaq istəyirsinizsə{" "}
-        <Link href="/parts/apply" className="font-medium text-[#0057FF] hover:underline">
+        <Link href="/parts/apply" className="font-medium text-[#0B5E87] hover:underline">
           mağaza yarat
         </Link>{" "}
         səhifəsindən istifadə edin — salon hesabından asılı deyil.
@@ -270,7 +270,7 @@ export function DealerApplyForm({
 
       <p className="mt-6 text-center text-xs text-slate-400">
         Suallarınız varsa{" "}
-        <Link href="/trust#support-request" className="text-[#0057FF] hover:underline">
+        <Link href="/trust#support-request" className="text-[#0B5E87] hover:underline">
           dəstək sorğusu göndərin
         </Link>
       </p>

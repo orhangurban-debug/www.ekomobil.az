@@ -101,7 +101,7 @@ export function AdminStaffGrantModal({
                   key={type}
                   className={`flex cursor-pointer gap-3 rounded-xl border px-3 py-2.5 ${
                     staffType === type
-                      ? "border-[#0057FF]/30 bg-[#0057FF]/5"
+                      ? "border-[#0B5E87]/30 bg-[#0B5E87]/5"
                       : "border-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -176,7 +176,7 @@ export function AdminStaffGrantModal({
                 role: resolvedRole
               })
             }
-            className="rounded-lg bg-[#0057FF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0046CC] disabled:opacity-60"
+            className="rounded-lg bg-[#0B5E87] px-4 py-2 text-sm font-semibold text-white hover:bg-[#08415E] disabled:opacity-60"
           >
             {busy ? "Tətbiq olunur..." : "Təsdiq et və tətbiq et"}
           </button>

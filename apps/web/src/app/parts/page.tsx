@@ -152,13 +152,13 @@ export default async function PartsPage({
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-900/10 bg-white/60 px-6 py-4">
           <div>
             <p className="text-sm font-medium text-slate-900">
-              Aktiv plan: <span className="font-semibold text-[#0057FF]">{currentPartsPlan.nameAz}</span>
+              Aktiv plan: <span className="font-semibold text-[#0B5E87]">{currentPartsPlan.nameAz}</span>
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
               Plan yüksəltmə, aylıq yeniləmə və tam qiymət cədvəli üçün Qiymətlər səhifəsinə keçin.
             </p>
           </div>
-          <Link href="/pricing#parts-store" className="shrink-0 rounded-xl border border-[#0057FF]/30 bg-[#0057FF]/5 px-4 py-2 text-sm font-semibold text-[#0057FF] transition hover:bg-[#0057FF]/10">
+          <Link href="/pricing#parts-store" className="shrink-0 rounded-xl border border-[#0B5E87]/30 bg-[#0B5E87]/5 px-4 py-2 text-sm font-semibold text-[#0B5E87] transition hover:bg-[#0B5E87]/10">
             Planları gör →
           </Link>
         </div>
@@ -224,7 +224,7 @@ export default async function PartsPage({
               >
                 ← Əvvəlki
               </Link>
-              <span className="px-4 py-2 text-sm font-semibold text-[#0057FF] bg-[#0057FF]/10 rounded-lg">{result.page}</span>
+              <span className="px-4 py-2 text-sm font-semibold text-[#0B5E87] bg-[#0B5E87]/10 rounded-lg">{result.page}</span>
               <Link
                 href={
                   result.total > result.page * result.pageSize
@@ -248,7 +248,7 @@ export default async function PartsPage({
           <div className="grid gap-4 sm:grid-cols-2">
             <Link
               href="/parts/publish"
-              className="group flex items-center gap-4 rounded-2xl border border-slate-900/10 bg-white/70 p-5 transition hover:border-[#0057FF]/40 hover:shadow-md"
+              className="group flex items-center gap-4 rounded-2xl border border-slate-900/10 bg-white/70 p-5 transition hover:border-[#0B5E87]/40 hover:shadow-md"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xl">
                 👤
@@ -257,7 +257,7 @@ export default async function PartsPage({
                 <p className="font-semibold text-slate-900">Fərdi satıcı kimi sat</p>
                 <p className="text-sm text-slate-500">Tək elan, dərhal, admin gözləmədən.</p>
               </div>
-              <span className="ml-auto text-sm font-medium text-[#0057FF] shrink-0">→</span>
+              <span className="ml-auto text-sm font-medium text-[#0B5E87] shrink-0">→</span>
             </Link>
 
             <Link

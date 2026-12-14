@@ -129,7 +129,7 @@ export function AuctionDocumentsManager({
             <input
               type="file"
               accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
-              className="input-field text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#0057FF]/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-[#0057FF]"
+              className="input-field text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#0B5E87]/10 file:px-3 file:py-2 file:text-sm file:font-medium file:text-[#0B5E87]"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             />
           </div>

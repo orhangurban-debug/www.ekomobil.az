@@ -274,7 +274,7 @@ export function PartsFiltersPanel({
             type="checkbox"
             checked={query.inStock ?? false}
             onChange={(e) => setQuery((prev) => ({ ...prev, inStock: e.target.checked || undefined }))}
-            className="h-4 w-4 rounded accent-[#0057FF]"
+            className="h-4 w-4 rounded accent-[#0B5E87]"
           />
           Stokda olanlar
         </label>
@@ -283,7 +283,7 @@ export function PartsFiltersPanel({
             type="checkbox"
             checked={query.sellerVerified ?? false}
             onChange={(e) => setQuery((prev) => ({ ...prev, sellerVerified: e.target.checked || undefined }))}
-            className="h-4 w-4 rounded accent-[#0057FF]"
+            className="h-4 w-4 rounded accent-[#0B5E87]"
           />
           Satıcı doğrulanmış
         </label>

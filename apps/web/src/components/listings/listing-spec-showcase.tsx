@@ -25,7 +25,7 @@ export function ListingSpecShowcase({ specs }: ListingSpecShowcaseProps) {
                 {spec.value}
               </span>
               {spec.unit && (
-                <span className="text-lg font-semibold uppercase tracking-wider text-[#0057FF]">
+                <span className="text-lg font-semibold uppercase tracking-wider text-[#0B5E87]">
                   {spec.unit}
                 </span>
               )}

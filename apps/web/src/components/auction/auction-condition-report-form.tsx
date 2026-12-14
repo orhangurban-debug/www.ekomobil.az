@@ -241,7 +241,7 @@ export function AuctionConditionReportForm({ auctionId, initial }: Props) {
                   key={v} type="button"
                   onClick={() => setField("paintStatus", v)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition
-                    ${form.paintStatus === v ? "border-[#0057FF] bg-[#0057FF]/10 text-[#0057FF] ring-2 ring-[#0057FF]" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}
+                    ${form.paintStatus === v ? "border-[#0B5E87] bg-[#0B5E87]/10 text-[#0B5E87] ring-2 ring-[#0B5E87]" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}
                 >{PAINT_LABELS[v]}</button>
               ))}
             </div>
@@ -289,7 +289,7 @@ export function AuctionConditionReportForm({ auctionId, initial }: Props) {
               { key: "vinMatchesDocs", label: "VIN sənədlərlə uyğundur" },
               { key: "registrationValid", label: "Qeydiyyat qüvvədədir" }
             ].map(({ key, label }) => (
-              <label key={key} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm hover:border-[#0057FF]/40">
+              <label key={key} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm hover:border-[#0B5E87]/40">
                 <input
                   type="checkbox"
                   checked={(form as unknown as Record<string, boolean>)[key]}
@@ -308,7 +308,7 @@ export function AuctionConditionReportForm({ auctionId, initial }: Props) {
                   key={v} type="button"
                   onClick={() => setField("accidentHistory", v)}
                   className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition
-                    ${form.accidentHistory === v ? "border-[#0057FF] bg-[#0057FF]/10 text-[#0057FF] ring-2 ring-[#0057FF]" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}
+                    ${form.accidentHistory === v ? "border-[#0B5E87] bg-[#0B5E87]/10 text-[#0B5E87] ring-2 ring-[#0B5E87]" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}
                 >{ACCIDENT_LABELS[v]}</button>
               ))}
             </div>
@@ -335,7 +335,7 @@ export function AuctionConditionReportForm({ auctionId, initial }: Props) {
                 value={(form as unknown as Record<string, string>)[key]}
                 onChange={(e) => setField(key as keyof typeof form, e.target.value as never)}
                 placeholder="Varsa qeyd edin..."
-                className="mt-1 w-full resize-none rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#0057FF] focus:outline-none"
+                className="mt-1 w-full resize-none rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-[#0B5E87] focus:outline-none"
               />
             </div>
           ))}
@@ -351,7 +351,7 @@ export function AuctionConditionReportForm({ auctionId, initial }: Props) {
         <div className="space-y-3">
           <div className="flex gap-3">
             {(["seller_self", "certified_partner"] as InspectorType[]).map((v) => (
-              <label key={v} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm hover:border-[#0057FF]/40">
+              <label key={v} className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm hover:border-[#0B5E87]/40">
                 <input
                   type="radio" name="inspectorType" value={v}
                   checked={form.inspectorType === v}

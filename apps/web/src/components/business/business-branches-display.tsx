@@ -76,7 +76,7 @@ export function BusinessBranchesDisplay({
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-medium text-slate-900">{location.title}</p>
               {location.isPrimary && (
-                <span className="rounded bg-[#0057FF]/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#0057FF]">
+                <span className="rounded bg-[#0B5E87]/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#0B5E87]">
                   Əsas
                 </span>
               )}
@@ -89,7 +89,7 @@ export function BusinessBranchesDisplay({
 
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
               {location.phone && (
-                <a href={telHref(location.phone)} className="font-medium text-slate-800 hover:text-[#0057FF]">
+                <a href={telHref(location.phone)} className="font-medium text-slate-800 hover:text-[#0B5E87]">
                   {location.phone}
                 </a>
               )}
@@ -99,7 +99,7 @@ export function BusinessBranchesDisplay({
                   href={location.mapUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-semibold text-[#0057FF] hover:underline"
+                  className="font-semibold text-[#0B5E87] hover:underline"
                 >
                   Xəritədə aç
                 </a>

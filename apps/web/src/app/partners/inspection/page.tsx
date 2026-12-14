@@ -56,7 +56,7 @@ export default async function InspectionPartnersPage({
           <p className="font-semibold text-slate-900">Növbəti addım</p>
           <p className="mt-1 text-xs leading-relaxed">
             Müraciət admin yoxlamasından keçir. Təsdiqdən sonra profil aktiv olur. İlk qeydiyyat üçün 30 günlük pulsuz sınaq tətbiq olunur.{" "}
-            <Link href="/pricing#services" className="font-medium text-[#0057FF] hover:underline">
+            <Link href="/pricing#services" className="font-medium text-[#0B5E87] hover:underline">
               Qiymət planlarına bax →
             </Link>
           </p>

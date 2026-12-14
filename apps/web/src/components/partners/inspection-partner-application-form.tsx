@@ -677,7 +677,7 @@ export function InspectionPartnerApplicationForm({
       {/* ── 1. Şəkillər ─────────────────────────────────────────────── */}
       <div className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm sm:p-6">
         <h2 className="text-base font-semibold text-slate-900">
-          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">1</span>
+          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">1</span>
           Şəkilləri yükləyin
         </h2>
         <p className="mt-1 text-sm text-slate-500">
@@ -748,7 +748,7 @@ export function InspectionPartnerApplicationForm({
       {/* ── 2. Servis tipi ──────────────────────────────────────────── */}
       <div id="field-providerType" className={`rounded-2xl border p-4 shadow-sm sm:p-6 ${fieldErrors.providerType ? "border-rose-300 bg-rose-50/40" : "border-slate-900/10 bg-white"}`}>
         <h2 className="text-base font-semibold text-slate-900">
-          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">2</span>
+          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">2</span>
           Servis növünü seçin
           <span className="ml-1 text-rose-500">*</span>
         </h2>
@@ -779,8 +779,8 @@ export function InspectionPartnerApplicationForm({
                     }}
                     className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
                       providerType === t.value
-                        ? "border-[#0057FF] bg-[#0057FF]/10 text-[#0057FF]"
-                        : "border-slate-900/10 bg-white text-slate-700 hover:border-[#0057FF]/40 hover:text-[#0057FF]"
+                        ? "border-[#0B5E87] bg-[#0B5E87]/10 text-[#0B5E87]"
+                        : "border-slate-900/10 bg-white text-slate-700 hover:border-[#0B5E87]/40 hover:text-[#0B5E87]"
                     }`}
                   >
                     <span>{t.icon}</span>
@@ -797,7 +797,7 @@ export function InspectionPartnerApplicationForm({
       {providerType && (
         <div className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm sm:p-6">
           <h2 className="text-base font-semibold text-slate-900">
-            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">3</span>
+            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">3</span>
             Xidmət növlərini seçin
             <span className="ml-2 text-xs font-normal text-slate-500">(birdən çox seçilə bilər)</span>
           </h2>
@@ -813,8 +813,8 @@ export function InspectionPartnerApplicationForm({
                 onClick={() => toggleTag(tag)}
                 className={`rounded-full border px-3 py-1.5 text-sm transition ${
                   selectedTags.includes(tag)
-                    ? "border-[#0057FF] bg-[#0057FF]/10 font-medium text-[#0057FF]"
-                    : "border-slate-900/10 bg-white/60 text-slate-600 hover:border-[#0057FF]/40"
+                    ? "border-[#0B5E87] bg-[#0B5E87]/10 font-medium text-[#0B5E87]"
+                    : "border-slate-900/10 bg-white/60 text-slate-600 hover:border-[#0B5E87]/40"
                 }`}
               >
                 {selectedTags.includes(tag) ? "✓ " : ""}{tag}
@@ -827,10 +827,10 @@ export function InspectionPartnerApplicationForm({
               {selectedTags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#0057FF]/10 px-2.5 py-1 text-xs font-medium text-[#0057FF]"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#0B5E87]/10 px-2.5 py-1 text-xs font-medium text-[#0B5E87]"
                 >
                   {tag}
-                  <button type="button" onClick={() => toggleTag(tag)} className="hover:text-[#0057FF]/60">×</button>
+                  <button type="button" onClick={() => toggleTag(tag)} className="hover:text-[#0B5E87]/60">×</button>
                 </span>
               ))}
             </div>
@@ -843,7 +843,7 @@ export function InspectionPartnerApplicationForm({
       {providerType && (
         <div className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm sm:p-6">
           <h2 className="text-base font-semibold text-slate-900">
-            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">4</span>
+            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">4</span>
             Əsas məlumatlar
           </h2>
 
@@ -974,7 +974,7 @@ export function InspectionPartnerApplicationForm({
       {providerType && (
         <div className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm sm:p-6">
           <h2 className="text-base font-semibold text-slate-900">
-            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">5</span>
+            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">5</span>
             Əlaqə məlumatları
           </h2>
 
@@ -1045,10 +1045,10 @@ export function InspectionPartnerApplicationForm({
         <div className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-slate-900">
-              <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">6</span>
+              <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">6</span>
               Maraqlandığınız plan
             </h2>
-            <Link href="/pricing#services" className="text-xs text-[#0057FF] hover:underline">
+            <Link href="/pricing#services" className="text-xs text-[#0B5E87] hover:underline">
               Tam qiymət cədvəlinə bax →
             </Link>
           </div>
@@ -1069,11 +1069,11 @@ export function InspectionPartnerApplicationForm({
                 }}
                 className={`flex flex-col items-start rounded-xl border p-4 text-left transition ${
                   selectedPlan === plan.value
-                    ? "border-[#0057FF] bg-[#0057FF]/5"
-                    : "border-slate-900/10 bg-white hover:border-[#0057FF]/40"
+                    ? "border-[#0B5E87] bg-[#0B5E87]/5"
+                    : "border-slate-900/10 bg-white hover:border-[#0B5E87]/40"
                 }`}
               >
-                <span className={`text-sm font-semibold ${selectedPlan === plan.value ? "text-[#0057FF]" : "text-slate-800"}`}>
+                <span className={`text-sm font-semibold ${selectedPlan === plan.value ? "text-[#0B5E87]" : "text-slate-800"}`}>
                   {plan.label}
                 </span>
                 <span className="mt-0.5 text-xs text-slate-500">{plan.desc}</span>
@@ -1092,7 +1092,7 @@ export function InspectionPartnerApplicationForm({
       {providerType && (
         <div className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm sm:p-6">
           <h2 className="text-base font-semibold text-slate-900">
-            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0057FF]/10 text-xs font-bold text-[#0057FF]">7</span>
+            <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0B5E87]/10 text-xs font-bold text-[#0B5E87]">7</span>
             Əlavə məlumat
             <span className="ml-2 text-xs font-normal text-slate-500">(isteğe bağlı)</span>
           </h2>

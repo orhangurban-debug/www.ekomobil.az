@@ -339,8 +339,8 @@ export function ListingsFiltersPanel({
                 onClick={() => setQuery((prev) => ({ ...prev, minPrice: p.min, maxPrice: p.max }))}
                 className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
                   active
-                    ? "border-[#0057FF] bg-[#0057FF]/10 text-[#0057FF]"
-                    : "border-slate-900/10 text-slate-500 hover:border-[#0057FF]/40 hover:text-[#0057FF]"
+                    ? "border-[#0B5E87] bg-[#0B5E87]/10 text-[#0B5E87]"
+                    : "border-slate-900/10 text-slate-500 hover:border-[#0B5E87]/40 hover:text-[#0B5E87]"
                 }`}
               >
                 {p.label}
@@ -420,7 +420,7 @@ export function ListingsFiltersPanel({
           <span>
             Ətraflı filterlər
             {advancedCount > 0 && (
-              <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0057FF] px-1 text-[10px] font-bold text-white">
+              <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0B5E87] px-1 text-[10px] font-bold text-white">
                 {advancedCount}
               </span>
             )}
@@ -597,7 +597,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.hasSunroof ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, hasSunroof: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Lyuku var
               </label>
@@ -606,7 +606,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.vinProvided ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, vinProvided: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 VIN daxil edilib
               </label>
@@ -615,7 +615,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.seatHeating ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, seatHeating: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Oturacaq isidilməsi
               </label>
@@ -624,7 +624,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.seatCooling ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, seatCooling: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Oturacaq soyudulması
               </label>
@@ -633,7 +633,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.camera360 ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, camera360: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 360 kamera
               </label>
@@ -642,7 +642,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.parkingSensors ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, parkingSensors: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Park sensoru
               </label>
@@ -651,7 +651,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.adaptiveCruise ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, adaptiveCruise: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Adaptive cruise
               </label>
@@ -660,7 +660,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.laneAssist ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, laneAssist: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Lane assist
               </label>
@@ -669,7 +669,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.hasServiceBook ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, hasServiceBook: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Servis kitabçası var
               </label>
@@ -678,7 +678,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.hasRepairHistory ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, hasRepairHistory: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Təmir tarixçəsi var
               </label>
@@ -687,7 +687,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.creditAvailable ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, creditAvailable: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Kreditə uyğundur
               </label>
@@ -696,7 +696,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.barterAvailable ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, barterAvailable: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Barter mümkündür
               </label>
@@ -705,7 +705,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.sellerVerified ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, sellerVerified: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 Satıcı doğrulanmış
               </label>
@@ -714,7 +714,7 @@ export function ListingsFiltersPanel({
                   type="checkbox"
                   checked={query.vinVerified ?? false}
                   onChange={(e) => setQuery((prev) => ({ ...prev, vinVerified: e.target.checked || undefined }))}
-                  className="h-4 w-4 rounded accent-[#0057FF]"
+                  className="h-4 w-4 rounded accent-[#0B5E87]"
                 />
                 VIN doğrulanmış
               </label>

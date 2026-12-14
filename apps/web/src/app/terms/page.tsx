@@ -45,7 +45,7 @@ export default function TermsPage() {
         {/* Quick nav */}
         <nav className="mb-12 rounded-2xl border border-slate-900/10 bg-white/60 px-5 py-5">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Mündəricat</p>
-          <ol className="space-y-1 text-sm text-[#0057FF]">
+          <ol className="space-y-1 text-sm text-[#0B5E87]">
             {[
               { href: "#parties", label: "1. Tərəflər" },
               { href: "#platform-role", label: "2. Platformanın rolu" },
@@ -169,7 +169,7 @@ export default function TermsPage() {
             </Sub>
             <Sub title="Auksion iştirakçıları">
               <ul className="list-disc space-y-1.5 pl-5 text-sm">
-                <li>Auksionun gedişi, depozit saxlanması, intizam ödənişləri <Link href="/rules/auction" className="text-[#0057FF] hover:underline">Auksion çərçivəsi</Link> sənədinə tabedir — bu razılaşma ilə bərabər qüvvə daşıyır</li>
+                <li>Auksionun gedişi, depozit saxlanması, intizam ödənişləri <Link href="/rules/auction" className="text-[#0B5E87] hover:underline">Auksion çərçivəsi</Link> sənədinə tabedir — bu razılaşma ilə bərabər qüvvə daşıyır</li>
                 <li>Hər bir bid <strong>bağlayıcı öhdəlikdir</strong>; texniki nasazlıq, şəbəkə problemi və ya istifadəçi xətası bid-i ləğv etmir</li>
                 <li>Satıcı lotu canlıya çıxardıqda qalib alıcıya satış öhdəliyi yaranır; imtina intizam ödənişi ilə nəticələnir</li>
               </ul>
@@ -210,7 +210,7 @@ export default function TermsPage() {
               <p className="text-sm">
                 Elan planları (Standart, VIP) hər elan üçün ayrıca bir dəfəlik ödənişdir. Plan qiyməti
                 avtomobilin elan qiymətinə görə dəyişir — bax:{" "}
-                <Link href="/pricing#listings" className="text-[#0057FF] hover:underline">Qiymət cədvəli</Link>.
+                <Link href="/pricing#listings" className="text-[#0B5E87] hover:underline">Qiymət cədvəli</Link>.
               </p>
             </Sub>
             <Sub title="İrəlilətmə xidmətləri">
@@ -236,7 +236,7 @@ export default function TermsPage() {
               </ul>
               <p className="mt-2 text-sm">
                 Tam qaydalar üçün{" "}
-                <Link href="/refund-policy" className="text-[#0057FF] hover:underline">Refund və cərimə siyasəti</Link>{" "}
+                <Link href="/refund-policy" className="text-[#0B5E87] hover:underline">Refund və cərimə siyasəti</Link>{" "}
                 sənədinə baxın.
               </p>
             </Sub>
@@ -315,7 +315,7 @@ export default function TermsPage() {
               Ağır pozuntular (fırıldaqçılıq, oğurluq, saxta VIN) birbaşa daimi ban ilə nəticələnə bilər.
               Bu hallarda platforma qeydiyyat məlumatları, elan tarixçəsi, texniki loglar və şikayət qeydlərini
               qanuni əsasla hüquq-mühafizə orqanlarına təqdim edə bilər.{" "}
-              <Link href="/legal" className="text-[#0057FF] hover:underline">
+              <Link href="/legal" className="text-[#0B5E87] hover:underline">
                 Hüquqi məlumat
               </Link>
             </p>
@@ -428,7 +428,7 @@ export default function TermsPage() {
             </p>
             <p>
               Cari versiyaya həmişə{" "}
-              <Link href="/terms" className="text-[#0057FF] hover:underline">ekomobil.az/terms</Link>{" "}
+              <Link href="/terms" className="text-[#0B5E87] hover:underline">ekomobil.az/terms</Link>{" "}
               ünvanından daxil ola bilərsiniz. Yuxarıdakı &quot;Son yenilənmə&quot; tarixi hər dəyişiklikdə güncəllənir.
             </p>
           </Section>
@@ -447,10 +447,10 @@ export default function TermsPage() {
 
         {/* Footer links */}
         <div className="mt-16 flex flex-wrap gap-4 border-t border-slate-900/10 pt-8 text-sm">
-          <Link href="/privacy" className="text-[#0057FF] hover:underline">Məxfilik Siyasəti</Link>
-          <Link href="/rules" className="text-[#0057FF] hover:underline">Platforma Qaydaları</Link>
-          <Link href="/refund-policy" className="text-[#0057FF] hover:underline">Refund siyasəti</Link>
-          <Link href="/pricing" className="text-[#0057FF] hover:underline">Qiymətlər</Link>
+          <Link href="/privacy" className="text-[#0B5E87] hover:underline">Məxfilik Siyasəti</Link>
+          <Link href="/rules" className="text-[#0B5E87] hover:underline">Platforma Qaydaları</Link>
+          <Link href="/refund-policy" className="text-[#0B5E87] hover:underline">Refund siyasəti</Link>
+          <Link href="/pricing" className="text-[#0B5E87] hover:underline">Qiymətlər</Link>
         </div>
       </div>
     </div>

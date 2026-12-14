@@ -50,7 +50,7 @@ export function PlatformAudiences() {
             return (
               <div
                 key={item.title}
-                className="group flex flex-col rounded-2xl border border-slate-900/8 bg-white/70 p-5 backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#0057FF]/25 hover:shadow-[0_12px_40px_rgba(0,87,255,0.08)]"
+                className="group flex flex-col rounded-2xl border border-slate-900/8 bg-white/70 p-5 backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#0B5E87]/25 hover:shadow-[0_12px_40px_rgba(11, 94, 135,0.08)]"
               >
                 <div className={`icon-tile icon-tile-${item.tone} h-11 w-11 rounded-xl`}>
                   <Icon className="h-5 w-5" strokeWidth={2.25} aria-hidden="true" />
@@ -61,7 +61,7 @@ export function PlatformAudiences() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0057FF] transition group-hover:gap-1.5"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B5E87] transition group-hover:gap-1.5"
                     >
                       {link.label}
                       <ArrowRight className="h-3 w-3" />

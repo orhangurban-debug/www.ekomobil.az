@@ -226,11 +226,11 @@ export function PartsBulkPublishForm({ storePublishContext }: { storePublishCont
       ) : (
         <>
       <nav className="mb-6 text-sm text-slate-500">
-        <Link href="/parts" className="hover:text-[#0057FF]">
+        <Link href="/parts" className="hover:text-[#0B5E87]">
           Mağaza elanları
         </Link>
         <span className="mx-2">/</span>
-        <Link href="/parts/publish" className="hover:text-[#0057FF]">
+        <Link href="/parts/publish" className="hover:text-[#0B5E87]">
           Yeni elan
         </Link>
         <span className="mx-2">/</span>
@@ -306,7 +306,7 @@ export function PartsBulkPublishForm({ storePublishContext }: { storePublishCont
             {bulkExceedsSlots && (
               <p className="text-sm text-amber-700">
                 {drafts.length} elan üçün yalnız {storeSlotsRemaining} boş slot var.{" "}
-                <Link href="/pricing#parts-store" className="font-medium text-[#0057FF] hover:underline">
+                <Link href="/pricing#parts-store" className="font-medium text-[#0B5E87] hover:underline">
                   Planı yüksəldin
                 </Link>{" "}
                 və ya elan sayını azaldın.

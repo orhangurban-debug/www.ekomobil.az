@@ -56,7 +56,7 @@ export default async function AuctionServicePaymentPage({
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="rounded-2xl border glass-panel border-slate-900/10 p-8 shadow-sm">
         <div className="mb-6">
-          <p className="text-sm font-medium text-[#0057FF]">Kapital Bank skeleton</p>
+          <p className="text-sm font-medium text-[#0B5E87]">Kapital Bank skeleton</p>
           <h1 className="mt-2 text-2xl font-bold text-slate-900">{getEventLabel(payment.eventType)}</h1>
           <p className="mt-2 text-sm text-slate-500">
             Bu səhifə auksion xidmət ödənişləri üçün daxili checkout placeholder rolunu oynayır.

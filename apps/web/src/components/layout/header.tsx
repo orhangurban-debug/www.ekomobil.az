@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCompare } from "@/components/compare/compare-context";
 import type { UserRole } from "@/lib/auth";
+import { Building2, Car, Package, Plus, Store, Wrench, type LucideIcon } from "lucide-react";
 
 const GLOBAL_NOTICE_VERSION = "v3";
 const GLOBAL_NOTICE_STORAGE_KEY = `ekomobil_global_notice_hidden_${GLOBAL_NOTICE_VERSION}`;
@@ -21,21 +22,23 @@ const navLinks: Array<{ href: string; label: string; live?: boolean }> = [
   { href: "/pricing", label: "Qiymətlər" },
 ];
 
-const accentBg = "bg-[#0057FF]/12 text-[#0057FF]";
-const navIdle = "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900";
+const accentBg = "bg-[#161B22] text-[#F4F2EE]";
+const navIdle = "text-[#B9C0CA] hover:bg-[#161B22] hover:text-[#F4F2EE]";
+const mobileActive = "bg-[#161B22] text-[#F4F2EE]";
+const mobileIdle = "text-[#D5DAE0] hover:bg-[#161B22]";
 
 /** Build context-aware "Elan ver" dropdown items based on active subscriptions. */
 function buildSellItems(hasStorePlan: boolean, hasSalonPlan: boolean) {
   return [
     {
       href: "/publish",
-      icon: "🚗",
+      icon: Car,
       label: hasSalonPlan ? "Salon elanı yerləşdir" : "Maşın sat",
       desc: hasSalonPlan ? "Salon inventarına əlavə et" : "Fərdi avtomobil elanı",
     },
     {
       href: hasStorePlan ? "/parts/publish" : "/parts/apply",
-      icon: "📦",
+      icon: Package,
       label: hasStorePlan ? "Hissə elanı yerləşdir" : "Hissə sat",
       desc: hasStorePlan ? "Mağaza inventarına əlavə et" : "Fərdi elan və ya mağaza aç",
     },
@@ -43,27 +46,27 @@ function buildSellItems(hasStorePlan: boolean, hasSalonPlan: boolean) {
     hasSalonPlan
       ? {
           href: "/dealer",
-          icon: "🏢",
+          icon: Building2,
           label: "Salon paneli",
           desc: "Salonunuzu idarə edin",
         }
       : {
           href: "/dealer/apply",
-          icon: "🏢",
+          icon: Building2,
           label: "Salon müraciəti",
           desc: "Avtomobil satış salonu",
         },
     // Store panel — only show if active (otherwise it's already in parts row above)
     ...(hasStorePlan
-      ? [{ href: "/parts/store", icon: "📦", label: "Mağaza paneli", desc: "Mağazanızı idarə edin" }]
+      ? [{ href: "/parts/store", icon: Store, label: "Mağaza paneli", desc: "Mağazanızı idarə edin" }]
       : []),
     {
       href: "/partners/inspection",
-      icon: "🔧",
+      icon: Wrench,
       label: "Servis profili yarat",
       desc: "Mexanik, elektrik, ekspertiza…",
     },
-  ] as { href: string | null; icon: string; label: string; desc: string }[];
+  ] as { href: string | null; icon: LucideIcon; label: string; desc: string }[];
 }
 
 export function Header({
@@ -198,8 +201,8 @@ export function Header({
         </div>
       )}
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <BrandLogo logoUrl={logoUrl} />
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <BrandLogo logoUrl={logoUrl} tone="dark" />
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-0.5">
@@ -207,12 +210,12 @@ export function Header({
             <Link
               key={link.href}
               href={link.href}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                pathname === link.href ? accentBg : navIdle
+              className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-[15px] transition ${
+                pathname === link.href || pathname.startsWith(`${link.href}/`) ? accentBg : navIdle
               }`}
             >
               {link.live && (
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500" />
+                <span className="h-2 w-2 rounded-full bg-[#FF6B2C]" aria-hidden="true" />
               )}
               {link.label}
             </Link>
@@ -246,7 +249,7 @@ export function Header({
               <path strokeLinecap="round" strokeLinejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
             </svg>
             {mounted && compareIds.length > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#0057FF] text-[10px] font-bold text-white">
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#4DB8E8] text-[10px] font-bold text-[#0B0F14]">
                 {compareIds.length}
               </span>
             )}
@@ -255,27 +258,27 @@ export function Header({
           {/* Auth */}
           {userEmail ? (
             <div className="hidden md:flex items-center gap-2">
-              <Link href="/me" className={`flex h-9 items-center rounded-lg px-3 text-sm font-medium transition ${navIdle}`}>
+              <Link href="/me" className={`flex h-11 items-center rounded-xl px-3 text-[15px] transition ${navIdle}`}>
                 Profil
               </Link>
               {(userRole === "admin" || userRole === "support") && (
-                <Link href="/admin" className="btn-secondary text-xs px-3 py-1.5">Admin</Link>
+                <Link href="/admin" className="btn-ghost-dark !min-h-9 text-xs px-3 py-1.5">Admin</Link>
               )}
               <button
                 type="button"
                 onClick={() => void onLogout()}
                 disabled={logoutLoading}
-                className="btn-secondary text-xs px-3 py-1.5 disabled:opacity-60"
+                className="btn-ghost-dark !min-h-9 text-xs px-3 py-1.5 disabled:opacity-60"
               >
                 {logoutLoading ? "Çıxılır..." : "Çıxış"}
               </button>
             </div>
           ) : (
             <div className="hidden md:flex items-center gap-2">
-              <Link href="/login" className={`flex h-9 items-center rounded-lg px-3 text-sm font-medium transition ${navIdle}`}>
+              <Link href="/login" className={`flex h-11 items-center rounded-xl px-3 text-[15px] transition ${navIdle}`}>
                 Daxil ol
               </Link>
-              <Link href="/register" className="btn-secondary text-sm px-3 py-1.5">
+              <Link href="/register" className="btn-ghost-dark !min-h-10 text-sm px-3 py-1.5">
                 Qeydiyyat
               </Link>
             </div>
@@ -290,6 +293,7 @@ export function Header({
               aria-expanded={sellOpen}
               aria-haspopup="true"
             >
+              <Plus className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
               Elan ver
               <svg
                 className={`h-3.5 w-3.5 transition-transform ${sellOpen ? "rotate-180" : ""}`}
@@ -303,27 +307,27 @@ export function Header({
             </button>
 
             {sellOpen && (
-              <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl border border-slate-900/10 bg-white/95 py-2 shadow-xl backdrop-blur-xl">
+              <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl border border-[#E4E0D8] bg-white py-2 text-[#0B0F14] shadow-[0_16px_48px_rgba(11,15,20,0.24)]">
                 {sellItems.map((item) =>
                   item.href ? (
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="flex items-start gap-3 px-4 py-3 transition hover:bg-slate-50"
+                      className="flex items-start gap-3 px-4 py-3 transition hover:bg-[#F4F2EE]"
                       onClick={() => setSellOpen(false)}
                     >
-                      <span className="mt-0.5 text-lg leading-none">{item.icon}</span>
+                      <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-[#0B5E87]" strokeWidth={1.8} aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-semibold text-slate-900">{item.label}</p>
-                        <p className="text-xs text-slate-500">{item.desc}</p>
+                        <p className="text-sm font-semibold text-[#0B0F14]">{item.label}</p>
+                        <p className="text-xs text-[#4A525E]">{item.desc}</p>
                       </div>
                     </Link>
                   ) : (
                     <div key={item.label} className="flex items-start gap-3 px-4 py-3 opacity-40 cursor-not-allowed select-none">
-                      <span className="mt-0.5 text-lg leading-none">{item.icon}</span>
+                      <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-[#0B5E87]" strokeWidth={1.8} aria-hidden="true" />
                       <div>
-                        <p className="text-sm font-semibold text-slate-900">{item.label}</p>
-                        <p className="text-xs text-slate-500">{item.desc}</p>
+                        <p className="text-sm font-semibold text-[#0B0F14]">{item.label}</p>
+                        <p className="text-xs text-[#4A525E]">{item.desc}</p>
                       </div>
                     </div>
                   )
@@ -339,7 +343,7 @@ export function Header({
             aria-label={menuOpen ? "Menyunu bağla" : "Menyunu aç"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-900/10 bg-white/60 text-slate-900 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2A313B] text-[#F4F2EE] md:hidden"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               {menuOpen ? (
@@ -357,7 +361,7 @@ export function Header({
         <div
           id="mobile-nav-menu"
           ref={mobileMenuRef}
-          className="border-t border-slate-900/8 bg-white/95 px-4 py-3 backdrop-blur-xl md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#1E242C] bg-[#0B0F14] px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
             {/* Browse nav links */}
@@ -366,12 +370,12 @@ export function Header({
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium ${
-                  pathname === link.href ? accentBg : "text-slate-700 hover:bg-slate-900/5"
+                className={`flex items-center gap-1.5 rounded-xl px-4 py-3 text-sm font-medium ${
+                  pathname === link.href ? mobileActive : mobileIdle
                 }`}
               >
                 {link.live && (
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500" />
+                  <span className="h-2 w-2 rounded-full bg-[#FF6B2C]" aria-hidden="true" />
                 )}
                 {link.label}
               </Link>
@@ -379,8 +383,8 @@ export function Header({
             <Link
               href="/favorites"
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium ${
-                pathname === "/favorites" ? accentBg : "text-slate-700 hover:bg-slate-900/5"
+              className={`flex items-center gap-1.5 rounded-xl px-4 py-3 text-sm font-medium ${
+                pathname === "/favorites" ? mobileActive : mobileIdle
               }`}
             >
               Favorilər
@@ -388,21 +392,21 @@ export function Header({
             <Link
               href={compareHref}
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium ${
-                pathname.startsWith("/compare") ? accentBg : "text-slate-700 hover:bg-slate-900/5"
+              className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium ${
+                pathname.startsWith("/compare") ? mobileActive : mobileIdle
               }`}
             >
               Müqayisə
               {mounted && compareIds.length > 0 && (
-                <span className="rounded-full bg-[#0057FF] px-2 py-0.5 text-xs font-semibold text-white">
+                <span className="rounded-full bg-[#4DB8E8] px-2 py-0.5 text-xs font-semibold text-[#0B0F14]">
                   {compareIds.length}
                 </span>
               )}
             </Link>
 
             {/* "Elan ver" section in mobile menu */}
-            <div className="mt-2 border-t border-slate-900/8 pt-3">
-              <p className="mb-1.5 px-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            <div className="mt-2 border-t border-[#1E242C] pt-3">
+              <p className="mb-1.5 px-4 font-data text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4DB8E8]">
                 Elan ver
               </p>
               {sellItems.map((item) =>
@@ -411,14 +415,14 @@ export function Header({
                     key={item.label}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-900/5"
+                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${mobileIdle}`}
                   >
-                    <span className="text-base">{item.icon}</span>
+                    <item.icon className="h-5 w-5 text-[#4DB8E8]" strokeWidth={1.8} aria-hidden="true" />
                     {item.label}
                   </Link>
                 ) : (
-                  <div key={item.label} className="flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-400 opacity-50 cursor-not-allowed">
-                    <span className="text-base">{item.icon}</span>
+                  <div key={item.label} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#9AA3AE] opacity-50 cursor-not-allowed">
+                    <item.icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                     {item.label}
                     <span className="ml-auto text-[10px] font-semibold uppercase tracking-wide">Tezliklə</span>
                   </div>
@@ -427,18 +431,18 @@ export function Header({
             </div>
 
             {/* Auth section */}
-            <div className="mt-2 flex flex-col gap-2 border-t border-slate-900/8 pt-3">
+            <div className="mt-2 flex flex-col gap-2 border-t border-[#1E242C] pt-3">
               {userEmail ? (
                 <>
-                  <Link href="/me" onClick={() => setMenuOpen(false)} className="btn-secondary text-center">Profil</Link>
+                  <Link href="/me" onClick={() => setMenuOpen(false)} className="btn-ghost-dark text-center">Profil</Link>
                   {(userRole === "admin" || userRole === "support") && (
-                    <Link href="/admin" onClick={() => setMenuOpen(false)} className="btn-secondary text-center">Admin paneli</Link>
+                    <Link href="/admin" onClick={() => setMenuOpen(false)} className="btn-ghost-dark text-center">Admin paneli</Link>
                   )}
                   <button
                     type="button"
                     onClick={() => void onLogout()}
                     disabled={logoutLoading}
-                    className="btn-secondary w-full disabled:opacity-60"
+                    className="btn-ghost-dark w-full disabled:opacity-60"
                   >
                     {logoutLoading ? "Çıxılır..." : "Çıxış"}
                   </button>
@@ -446,7 +450,7 @@ export function Header({
               ) : (
                 <>
                   <Link href="/register" onClick={() => setMenuOpen(false)} className="btn-primary text-center">Qeydiyyat</Link>
-                  <Link href="/login" onClick={() => setMenuOpen(false)} className="btn-secondary text-center">Daxil ol</Link>
+                  <Link href="/login" onClick={() => setMenuOpen(false)} className="btn-ghost-dark text-center">Daxil ol</Link>
                 </>
               )}
             </div>

@@ -1,7 +1,7 @@
 import type { PhotoGuideIllustrationId, VehiclePhotoGuideCategory } from "@/lib/vehicle-photo-guide";
 
 const CAMERA_COLORS = {
-  essential: "#0057FF",
+  essential: "#0B5E87",
   important: "#059669",
   recommended: "#d97706"
 } as const;
@@ -12,7 +12,7 @@ interface IllustrationProps {
   accent?: string;
 }
 
-function CameraMarker({ x, y, color = "#0057FF" }: { x: number; y: number; color?: string }) {
+function CameraMarker({ x, y, color = "#0B5E87" }: { x: number; y: number; color?: string }) {
   return (
     <g>
       <circle cx={x} cy={y} r="4.5" fill={color} opacity="0.9" />
@@ -73,7 +73,7 @@ function CarSilhouette({ variant }: { variant: PhotoGuideIllustrationId }) {
         <rect x="18" y="22" width="44" height="16" rx="3" fill="#475569" opacity="0.35" />
         <rect x="24" y="25" width="14" height="10" rx="2" fill="#64748b" opacity="0.55" />
         <rect x="42" y="25" width="14" height="10" rx="2" fill="#64748b" opacity="0.45" />
-        <circle cx="31" cy="24" r="2.5" fill="#0057FF" />
+        <circle cx="31" cy="24" r="2.5" fill="#0B5E87" />
         <circle cx="49" cy="24" r="2.5" fill="#f59e0b" />
       </g>
     );
@@ -92,8 +92,8 @@ function CarSilhouette({ variant }: { variant: PhotoGuideIllustrationId }) {
   if (showSide) {
     return (
       <g>
-        <rect x="8" y="22" width="64" height="14" rx="3" fill="#0057FF" opacity="0.12" />
-        <rect x="12" y="24" width="56" height="10" rx="2" fill="#0057FF" opacity="0.2" />
+        <rect x="8" y="22" width="64" height="14" rx="3" fill="#0B5E87" opacity="0.12" />
+        <rect x="12" y="24" width="56" height="10" rx="2" fill="#0B5E87" opacity="0.2" />
         <ellipse cx="20" cy="36" rx="6" ry="6" fill="#334155" />
         <ellipse cx="20" cy="36" rx="3.5" ry="3.5" fill="#94a3b8" />
         <ellipse cx="60" cy="36" rx="6" ry="6" fill="#334155" />
@@ -107,8 +107,8 @@ function CarSilhouette({ variant }: { variant: PhotoGuideIllustrationId }) {
   if (showFront) {
     return (
       <g>
-        <rect x="22" y="18" width="36" height="20" rx="4" fill="#0057FF" opacity="0.15" />
-        <rect x="26" y="20" width="28" height="14" rx="3" fill="#0057FF" opacity="0.25" />
+        <rect x="22" y="18" width="36" height="20" rx="4" fill="#0B5E87" opacity="0.15" />
+        <rect x="26" y="20" width="28" height="14" rx="3" fill="#0B5E87" opacity="0.25" />
         <rect x="28" y="22" width="10" height="8" rx="1.5" fill="#bae6fd" opacity="0.8" />
         <rect x="42" y="22" width="10" height="8" rx="1.5" fill="#bae6fd" opacity="0.8" />
         <ellipse cx="30" cy="38" rx="5" ry="5" fill="#334155" />
@@ -132,8 +132,8 @@ function CarSilhouette({ variant }: { variant: PhotoGuideIllustrationId }) {
 
   return (
     <g transform={isRight34 ? "scale(-1,1) translate(-80,0)" : undefined}>
-      <rect x="10" y="20" width="58" height="16" rx="3" fill={isLeft34 ? "#0057FF" : "#7c3aed"} opacity="0.14" />
-      <rect x="14" y="22" width="50" height="12" rx="2" fill={isLeft34 ? "#0057FF" : "#7c3aed"} opacity="0.22" />
+      <rect x="10" y="20" width="58" height="16" rx="3" fill={isLeft34 ? "#0B5E87" : "#7c3aed"} opacity="0.14" />
+      <rect x="14" y="22" width="50" height="12" rx="2" fill={isLeft34 ? "#0B5E87" : "#7c3aed"} opacity="0.22" />
       <ellipse cx="22" cy="36" rx="6" ry="6" fill="#334155" />
       <ellipse cx="22" cy="36" rx="3.5" ry="3.5" fill="#94a3b8" />
       <ellipse cx="56" cy="36" rx="6" ry="6" fill="#334155" />
@@ -209,7 +209,7 @@ function MotorcycleSilhouette({ variant }: { variant: PhotoGuideIllustrationId }
       <g>
         <ellipse cx="30" cy="34" rx="6" ry="6" fill="#334155" />
         <ellipse cx="50" cy="34" rx="6" ry="6" fill="#334155" />
-        <path d="M30 34 C36 20, 44 20, 50 34" fill="none" stroke="#0057FF" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M30 34 C36 20, 44 20, 50 34" fill="none" stroke="#0B5E87" strokeWidth="2.5" strokeLinecap="round" />
         <rect x="36" y="18" width="8" height="6" rx="2" fill="#bae6fd" opacity="0.85" />
       </g>
     );
@@ -237,7 +237,7 @@ function MotorcycleSilhouette({ variant }: { variant: PhotoGuideIllustrationId }
       <path
         d="M22 34 C30 18, 50 18, 58 34"
         fill="none"
-        stroke="#0057FF"
+        stroke="#0B5E87"
         strokeWidth="3"
         strokeLinecap="round"
         opacity="0.55"
@@ -288,8 +288,8 @@ function CommercialSilhouette({ variant }: { variant: PhotoGuideIllustrationId }
   if (isSide) {
     return (
       <g transform={variant === "right_side" ? "scale(-1,1) translate(-80,0)" : undefined}>
-        <rect x="6" y="24" width="48" height="12" rx="2" fill="#0057FF" opacity="0.15" />
-        <rect x="54" y="20" width="20" height="18" rx="2" fill="#0057FF" opacity="0.22" />
+        <rect x="6" y="24" width="48" height="12" rx="2" fill="#0B5E87" opacity="0.15" />
+        <rect x="54" y="20" width="20" height="18" rx="2" fill="#0B5E87" opacity="0.22" />
         <ellipse cx="18" cy="36" rx="5" ry="5" fill="#334155" />
         <ellipse cx="66" cy="36" rx="5" ry="5" fill="#334155" />
         <rect x="10" y="22" width="14" height="10" rx="2" fill="#bae6fd" opacity="0.7" />
@@ -327,7 +327,7 @@ function cameraPosition(id: PhotoGuideIllustrationId, category: VehiclePhotoGuid
   return base;
 }
 
-export function PhotoGuideIllustration({ id, category, accent = "#0057FF" }: IllustrationProps) {
+export function PhotoGuideIllustration({ id, category, accent = "#0B5E87" }: IllustrationProps) {
   const camera = cameraPosition(id, category);
 
   return (

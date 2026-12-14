@@ -54,7 +54,7 @@ export function VehiclePhotoGuide({
           <p className="text-sm font-semibold text-slate-800">Hansı şəkillər yaxşıdır?</p>
           <p className="mt-0.5 text-xs text-slate-500">İstəyə bağlı — bilmirsinizsə, sadəcə maşını müxtəlif tərəfdən çəkin</p>
         </div>
-        <span className="shrink-0 text-xs font-medium text-[#0057FF]">{open ? "Bağla" : "Bax"}</span>
+        <span className="shrink-0 text-xs font-medium text-[#0B5E87]">{open ? "Bağla" : "Bax"}</span>
       </button>
 
       {open && (
@@ -69,8 +69,8 @@ export function VehiclePhotoGuide({
                   onClick={() => selectCategory(item.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     category === item.id
-                      ? "border-[#0057FF] bg-[#0057FF]/10 text-[#0057FF]"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-[#0057FF]/30"
+                      ? "border-[#0B5E87] bg-[#0B5E87]/10 text-[#0B5E87]"
+                      : "border-slate-200 bg-white text-slate-600 hover:border-[#0B5E87]/30"
                   }`}
                 >
                   <span aria-hidden>{item.icon}</span>
@@ -99,7 +99,7 @@ export function VehiclePhotoGuide({
                       <span
                         className={`mt-1 inline-block rounded-full px-1.5 py-0.5 text-[9px] font-bold ${
                           shot.priority === "essential"
-                            ? "bg-[#0057FF]/10 text-[#0057FF]"
+                            ? "bg-[#0B5E87]/10 text-[#0B5E87]"
                             : shot.priority === "important"
                               ? "bg-emerald-500/10 text-emerald-700"
                               : "bg-slate-100 text-slate-500"
