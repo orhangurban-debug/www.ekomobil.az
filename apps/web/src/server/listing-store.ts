@@ -342,6 +342,185 @@ export async function getActiveListingCount(): Promise<number> {
   }
 }
 
+/** Aktiv elan filtrləri üçün WHERE şərtləri (listListings və facets eyni məntiqi işlədir). */
+export function buildListingWhere(query: ListingQuery): { where: string[]; values: unknown[] } {
+  const values: unknown[] = [];
+  const where: string[] = ["l.status = 'active'"];
+  const listingKind = query.listingKind ?? "vehicle";
+  values.push(listingKind);
+  where.push(`COALESCE(l.listing_kind, 'vehicle') = $${values.length}`);
+
+  if (query.city && query.city !== "Hamısı") {
+    values.push(query.city);
+    where.push(`l.city = $${values.length}`);
+  }
+  if (query.make && query.make !== "Hamısı") {
+    values.push(query.make);
+    where.push(`l.make = $${values.length}`);
+  }
+  if (query.model && query.model !== "Hamısı") {
+    values.push(query.model);
+    where.push(`LOWER(l.model) = LOWER($${values.length})`);
+  }
+  if (query.search) {
+    values.push(`%${query.search.toLowerCase()}%`);
+    where.push(
+      `LOWER(
+        l.title || ' ' || l.make || ' ' || l.model || ' ' || COALESCE(l.description, '') || ' ' ||
+        COALESCE(l.part_category, '') || ' ' || COALESCE(l.part_subcategory, '') || ' ' ||
+        COALESCE(l.part_brand, '') || ' ' || COALESCE(l.part_oem_code, '') || ' ' || COALESCE(l.part_sku, '') || ' ' ||
+        COALESCE(l.part_compatibility, '')
+      ) LIKE $${values.length}`
+    );
+  }
+  if (query.partOemCode) {
+    values.push(query.partOemCode.trim().toLowerCase());
+    where.push(`LOWER(COALESCE(l.part_oem_code, '')) = $${values.length}`);
+  }
+  if (query.partCompatibilitySearch) {
+    values.push(`%${query.partCompatibilitySearch.toLowerCase()}%`);
+    where.push(`LOWER(COALESCE(l.part_compatibility, '')) LIKE $${values.length}`);
+  }
+  if (query.compareIds && query.compareIds.length > 0) {
+    values.push(query.compareIds);
+    where.push(`l.id = ANY($${values.length}::text[])`);
+  }
+  if (query.fuelType) {
+    values.push(query.fuelType);
+    where.push(`l.fuel_type = $${values.length}`);
+  }
+  if (query.engineType) {
+    values.push(query.engineType);
+    where.push(`COALESCE(l.engine_type, '') = $${values.length}`);
+  }
+  if (query.transmission) {
+    values.push(query.transmission);
+    where.push(`l.transmission = $${values.length}`);
+  }
+  if (query.minPrice) {
+    values.push(query.minPrice);
+    where.push(`l.price_azn >= $${values.length}`);
+  }
+  if (query.maxPrice) {
+    values.push(query.maxPrice);
+    where.push(`l.price_azn <= $${values.length}`);
+  }
+  if (query.minYear) {
+    values.push(query.minYear);
+    where.push(`l.year >= $${values.length}`);
+  }
+  if (query.maxYear) {
+    values.push(query.maxYear);
+    where.push(`l.year <= $${values.length}`);
+  }
+  if (query.vinVerified) where.push("COALESCE(ts.vin_verified, false) = true");
+  if (query.sellerVerified) where.push("COALESCE(ts.seller_verified, false) = true");
+  if (query.sellerType) {
+    values.push(query.sellerType);
+    where.push(`l.seller_type = $${values.length}`);
+  }
+  if (query.partCategory) {
+    values.push(query.partCategory);
+    where.push(`COALESCE(l.part_category, '') = $${values.length}`);
+  }
+  if (query.partSubcategory) {
+    values.push(query.partSubcategory);
+    where.push(`COALESCE(l.part_subcategory, '') = $${values.length}`);
+  }
+  if (query.partBrand) {
+    values.push(query.partBrand);
+    where.push(`COALESCE(l.part_brand, '') = $${values.length}`);
+  }
+  if (query.partCondition) {
+    values.push(query.partCondition);
+    where.push(`COALESCE(l.part_condition, '') = $${values.length}`);
+  }
+  if (query.partAuthenticity) {
+    values.push(query.partAuthenticity);
+    where.push(`COALESCE(l.part_authenticity, '') = $${values.length}`);
+  }
+  if (query.inStock) {
+    where.push(`COALESCE(l.part_quantity, 0) > 0`);
+  }
+  if (query.minMileage) {
+    values.push(query.minMileage);
+    where.push(`l.mileage_km >= $${values.length}`);
+  }
+  if (query.maxMileage) {
+    values.push(query.maxMileage);
+    where.push(`l.mileage_km <= $${values.length}`);
+  }
+  if (query.bodyType) {
+    values.push(query.bodyType);
+    where.push(`COALESCE(l.body_type, '') = $${values.length}`);
+  }
+  if (query.driveType) {
+    values.push(query.driveType);
+    where.push(`COALESCE(l.drive_type, '') = $${values.length}`);
+  }
+  if (query.color) {
+    values.push(query.color);
+    where.push(`COALESCE(l.color, '') = $${values.length}`);
+  }
+  if (query.condition) {
+    values.push(query.condition);
+    where.push(`COALESCE(l.condition, '') = $${values.length}`);
+  }
+  if (query.minEngineVolumeCc) {
+    values.push(query.minEngineVolumeCc);
+    where.push(`COALESCE(l.engine_volume_cc, 0) >= $${values.length}`);
+  }
+  if (query.maxEngineVolumeCc) {
+    values.push(query.maxEngineVolumeCc);
+    where.push(`COALESCE(l.engine_volume_cc, 0) <= $${values.length}`);
+  }
+  if (query.interiorMaterial) {
+    values.push(query.interiorMaterial);
+    where.push(`COALESCE(l.interior_material, '') = $${values.length}`);
+  }
+  if (query.hasSunroof) {
+    where.push(`COALESCE(l.has_sunroof, false) = true`);
+  }
+  if (query.creditAvailable) {
+    where.push(`COALESCE(l.credit_available, false) = true`);
+  }
+  if (query.barterAvailable) {
+    where.push(`COALESCE(l.barter_available, false) = true`);
+  }
+  if (query.vinProvided) {
+    where.push(`COALESCE(NULLIF(TRIM(l.vin), ''), 'PARTS-NOVIN') <> 'PARTS-NOVIN'`);
+  }
+  if (query.seatHeating) {
+    where.push(`COALESCE(l.seat_heating, false) = true`);
+  }
+  if (query.seatCooling) {
+    where.push(`COALESCE(l.seat_cooling, false) = true`);
+  }
+  if (query.camera360) {
+    where.push(`COALESCE(l.camera_360, false) = true`);
+  }
+  if (query.parkingSensors) {
+    where.push(`COALESCE(l.parking_sensors, false) = true`);
+  }
+  if (query.adaptiveCruise) {
+    where.push(`COALESCE(l.adaptive_cruise, false) = true`);
+  }
+  if (query.laneAssist) {
+    where.push(`COALESCE(l.lane_assist, false) = true`);
+  }
+  if (query.maxOwnersCount) {
+    values.push(query.maxOwnersCount);
+    where.push(`COALESCE(l.owners_count, 999) <= $${values.length}`);
+  }
+  if (query.hasServiceBook) {
+    where.push(`COALESCE(l.has_service_book, false) = true`);
+  }
+  if (query.hasRepairHistory) {
+    where.push(`COALESCE(l.has_repair_history, false) = true`);
+  }
+  return { where, values };
+}
+
 export async function listListings(query: ListingQuery): Promise<ListingQueryResult> {
   const page = query.page ?? 1;
   const pageSize = query.pageSize ?? 9;
@@ -352,180 +531,7 @@ export async function listListings(query: ListingQuery): Promise<ListingQueryRes
     const boostTableExists = await hasListingBoostActivationsTable();
     const mediaOrderSql = await listingMediaOrderSql();
     const pool = getPgPool();
-    const values: unknown[] = [];
-    const where: string[] = ["l.status = 'active'"];
-    const listingKind = query.listingKind ?? "vehicle";
-    values.push(listingKind);
-    where.push(`COALESCE(l.listing_kind, 'vehicle') = $${values.length}`);
-
-    if (query.city && query.city !== "Hamısı") {
-      values.push(query.city);
-      where.push(`l.city = $${values.length}`);
-    }
-    if (query.make && query.make !== "Hamısı") {
-      values.push(query.make);
-      where.push(`l.make = $${values.length}`);
-    }
-    if (query.model && query.model !== "Hamısı") {
-      values.push(query.model);
-      where.push(`LOWER(l.model) = LOWER($${values.length})`);
-    }
-    if (query.search) {
-      values.push(`%${query.search.toLowerCase()}%`);
-      where.push(
-        `LOWER(
-          l.title || ' ' || l.make || ' ' || l.model || ' ' || COALESCE(l.description, '') || ' ' ||
-          COALESCE(l.part_category, '') || ' ' || COALESCE(l.part_subcategory, '') || ' ' ||
-          COALESCE(l.part_brand, '') || ' ' || COALESCE(l.part_oem_code, '') || ' ' || COALESCE(l.part_sku, '') || ' ' ||
-          COALESCE(l.part_compatibility, '')
-        ) LIKE $${values.length}`
-      );
-    }
-    if (query.partOemCode) {
-      values.push(query.partOemCode.trim().toLowerCase());
-      where.push(`LOWER(COALESCE(l.part_oem_code, '')) = $${values.length}`);
-    }
-    if (query.partCompatibilitySearch) {
-      values.push(`%${query.partCompatibilitySearch.toLowerCase()}%`);
-      where.push(`LOWER(COALESCE(l.part_compatibility, '')) LIKE $${values.length}`);
-    }
-    if (query.compareIds && query.compareIds.length > 0) {
-      values.push(query.compareIds);
-      where.push(`l.id = ANY($${values.length}::text[])`);
-    }
-    if (query.fuelType) {
-      values.push(query.fuelType);
-      where.push(`l.fuel_type = $${values.length}`);
-    }
-    if (query.engineType) {
-      values.push(query.engineType);
-      where.push(`COALESCE(l.engine_type, '') = $${values.length}`);
-    }
-    if (query.transmission) {
-      values.push(query.transmission);
-      where.push(`l.transmission = $${values.length}`);
-    }
-    if (query.minPrice) {
-      values.push(query.minPrice);
-      where.push(`l.price_azn >= $${values.length}`);
-    }
-    if (query.maxPrice) {
-      values.push(query.maxPrice);
-      where.push(`l.price_azn <= $${values.length}`);
-    }
-    if (query.minYear) {
-      values.push(query.minYear);
-      where.push(`l.year >= $${values.length}`);
-    }
-    if (query.maxYear) {
-      values.push(query.maxYear);
-      where.push(`l.year <= $${values.length}`);
-    }
-    if (query.vinVerified) where.push("COALESCE(ts.vin_verified, false) = true");
-    if (query.sellerVerified) where.push("COALESCE(ts.seller_verified, false) = true");
-    if (query.sellerType) {
-      values.push(query.sellerType);
-      where.push(`l.seller_type = $${values.length}`);
-    }
-    if (query.partCategory) {
-      values.push(query.partCategory);
-      where.push(`COALESCE(l.part_category, '') = $${values.length}`);
-    }
-    if (query.partSubcategory) {
-      values.push(query.partSubcategory);
-      where.push(`COALESCE(l.part_subcategory, '') = $${values.length}`);
-    }
-    if (query.partBrand) {
-      values.push(query.partBrand);
-      where.push(`COALESCE(l.part_brand, '') = $${values.length}`);
-    }
-    if (query.partCondition) {
-      values.push(query.partCondition);
-      where.push(`COALESCE(l.part_condition, '') = $${values.length}`);
-    }
-    if (query.partAuthenticity) {
-      values.push(query.partAuthenticity);
-      where.push(`COALESCE(l.part_authenticity, '') = $${values.length}`);
-    }
-    if (query.inStock) {
-      where.push(`COALESCE(l.part_quantity, 0) > 0`);
-    }
-    if (query.minMileage) {
-      values.push(query.minMileage);
-      where.push(`l.mileage_km >= $${values.length}`);
-    }
-    if (query.maxMileage) {
-      values.push(query.maxMileage);
-      where.push(`l.mileage_km <= $${values.length}`);
-    }
-    if (query.bodyType) {
-      values.push(query.bodyType);
-      where.push(`COALESCE(l.body_type, '') = $${values.length}`);
-    }
-    if (query.driveType) {
-      values.push(query.driveType);
-      where.push(`COALESCE(l.drive_type, '') = $${values.length}`);
-    }
-    if (query.color) {
-      values.push(query.color);
-      where.push(`COALESCE(l.color, '') = $${values.length}`);
-    }
-    if (query.condition) {
-      values.push(query.condition);
-      where.push(`COALESCE(l.condition, '') = $${values.length}`);
-    }
-    if (query.minEngineVolumeCc) {
-      values.push(query.minEngineVolumeCc);
-      where.push(`COALESCE(l.engine_volume_cc, 0) >= $${values.length}`);
-    }
-    if (query.maxEngineVolumeCc) {
-      values.push(query.maxEngineVolumeCc);
-      where.push(`COALESCE(l.engine_volume_cc, 0) <= $${values.length}`);
-    }
-    if (query.interiorMaterial) {
-      values.push(query.interiorMaterial);
-      where.push(`COALESCE(l.interior_material, '') = $${values.length}`);
-    }
-    if (query.hasSunroof) {
-      where.push(`COALESCE(l.has_sunroof, false) = true`);
-    }
-    if (query.creditAvailable) {
-      where.push(`COALESCE(l.credit_available, false) = true`);
-    }
-    if (query.barterAvailable) {
-      where.push(`COALESCE(l.barter_available, false) = true`);
-    }
-    if (query.vinProvided) {
-      where.push(`COALESCE(NULLIF(TRIM(l.vin), ''), 'PARTS-NOVIN') <> 'PARTS-NOVIN'`);
-    }
-    if (query.seatHeating) {
-      where.push(`COALESCE(l.seat_heating, false) = true`);
-    }
-    if (query.seatCooling) {
-      where.push(`COALESCE(l.seat_cooling, false) = true`);
-    }
-    if (query.camera360) {
-      where.push(`COALESCE(l.camera_360, false) = true`);
-    }
-    if (query.parkingSensors) {
-      where.push(`COALESCE(l.parking_sensors, false) = true`);
-    }
-    if (query.adaptiveCruise) {
-      where.push(`COALESCE(l.adaptive_cruise, false) = true`);
-    }
-    if (query.laneAssist) {
-      where.push(`COALESCE(l.lane_assist, false) = true`);
-    }
-    if (query.maxOwnersCount) {
-      values.push(query.maxOwnersCount);
-      where.push(`COALESCE(l.owners_count, 999) <= $${values.length}`);
-    }
-    if (query.hasServiceBook) {
-      where.push(`COALESCE(l.has_service_book, false) = true`);
-    }
-    if (query.hasRepairHistory) {
-      where.push(`COALESCE(l.has_repair_history, false) = true`);
-    }
+    const { where, values } = buildListingWhere(query);
 
     const planOrder = `${listingPlanPriorityOrderSql("l")} ASC`;
     const boostOrder = getBoostOrderSql("l");
@@ -1831,4 +1837,54 @@ export async function setListingLifecycleForOwner(
   } catch {
     return { ok: false, error: "Status yenilənərkən xəta baş verdi." };
   }
+}
+
+export interface ListingFacets {
+  total: number;
+  /** Qiymət paylanması (qiymət filtri nəzərə alınmadan), 24 sütun. */
+  price: { min: number; max: number; buckets: number[] } | null;
+}
+
+export const PRICE_HISTOGRAM_BUCKETS = 24;
+
+/** Filtr paneli üçün: canlı nəticə sayı və qiymət histoqramı. */
+export async function getListingFacets(query: ListingQuery): Promise<ListingFacets> {
+  const pool = getPgPool();
+  const full = buildListingWhere(query);
+  const noPrice = buildListingWhere({ ...query, minPrice: undefined, maxPrice: undefined });
+  const from = `
+    FROM listings l
+    LEFT JOIN listing_trust_signals ts ON ts.listing_id = l.id
+  `;
+  const [countResult, histResult] = await Promise.all([
+    pool.query<{ count: string }>(`SELECT COUNT(*)::text AS count ${from} WHERE ${full.where.join(" AND ")}`, full.values),
+    pool.query<{ mn: string | null; mx: string | null; bucket: number | null; n: string }>(
+      `
+        WITH f AS (
+          SELECT l.price_azn::numeric AS p ${from}
+          WHERE ${noPrice.where.join(" AND ")} AND l.price_azn > 0
+        ),
+        b AS (
+          SELECT MIN(p) AS mn, percentile_cont(0.98) WITHIN GROUP (ORDER BY p) AS mx FROM f
+        )
+        SELECT b.mn::text AS mn, b.mx::text AS mx,
+          CASE WHEN b.mx > b.mn
+            THEN LEAST(width_bucket(LEAST(f.p, b.mx), b.mn, b.mx, ${PRICE_HISTOGRAM_BUCKETS}), ${PRICE_HISTOGRAM_BUCKETS})
+            ELSE 1 END AS bucket,
+          COUNT(*)::text AS n
+        FROM f CROSS JOIN b
+        GROUP BY b.mn, b.mx, 3
+        ORDER BY 3
+      `,
+      noPrice.values
+    )
+  ]);
+  const total = Number(countResult.rows[0]?.count ?? "0");
+  const first = histResult.rows[0];
+  if (!first || first.mn === null || first.mx === null) return { total, price: null };
+  const buckets = Array.from({ length: PRICE_HISTOGRAM_BUCKETS }, () => 0);
+  for (const row of histResult.rows) {
+    if (row.bucket && row.bucket >= 1) buckets[row.bucket - 1] += Number(row.n);
+  }
+  return { total, price: { min: Math.floor(Number(first.mn)), max: Math.ceil(Number(first.mx)), buckets } };
 }

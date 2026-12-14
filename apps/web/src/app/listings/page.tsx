@@ -9,6 +9,8 @@ import { PageHero } from "@/components/ui/page-hero";
 import { listListings } from "@/server/listing-store";
 import { getAdSlotsConfig } from "@/server/system-settings-store";
 import { getAdSlotById } from "@/lib/ad-slots-config";
+import { parseListingSearchParams } from "@/lib/listing-search-params";
+import { formatThousands } from "@/lib/format-mileage";
 
 export const metadata: Metadata = {
   title: "Bütün elanlar",
@@ -69,54 +71,7 @@ export default async function ListingsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const query = {
-    city: typeof params.city === "string" ? params.city : undefined,
-    make: typeof params.make === "string" ? params.make : undefined,
-    model: typeof params.model === "string" ? params.model : undefined,
-    search: typeof params.q === "string" ? params.q : undefined,
-    minPrice: typeof params.minPrice === "string" ? Number(params.minPrice) : undefined,
-    maxPrice: typeof params.maxPrice === "string" ? Number(params.maxPrice) : undefined,
-    minYear: typeof params.minYear === "string" ? Number(params.minYear) : undefined,
-    maxYear: typeof params.maxYear === "string" ? Number(params.maxYear) : undefined,
-    minMileage: typeof params.minMileage === "string" ? Number(params.minMileage) : undefined,
-    maxMileage: typeof params.maxMileage === "string" ? Number(params.maxMileage) : undefined,
-    fuelType: typeof params.fuelType === "string" ? params.fuelType : undefined,
-    engineType: typeof params.engineType === "string" ? params.engineType : undefined,
-    transmission: typeof params.transmission === "string" ? params.transmission : undefined,
-    bodyType: typeof params.bodyType === "string" ? params.bodyType : undefined,
-    driveType: typeof params.driveType === "string" ? params.driveType : undefined,
-    color: typeof params.color === "string" ? params.color : undefined,
-    condition: typeof params.condition === "string" ? params.condition : undefined,
-    minEngineVolumeCc: typeof params.minEngineVolumeCc === "string" ? Number(params.minEngineVolumeCc) : undefined,
-    maxEngineVolumeCc: typeof params.maxEngineVolumeCc === "string" ? Number(params.maxEngineVolumeCc) : undefined,
-    interiorMaterial: typeof params.interiorMaterial === "string" ? params.interiorMaterial : undefined,
-    hasSunroof: params.hasSunroof === "1" ? true : undefined,
-    creditAvailable: params.creditAvailable === "1" ? true : undefined,
-    barterAvailable: params.barterAvailable === "1" ? true : undefined,
-    vinProvided: params.vinProvided === "1" ? true : undefined,
-    seatHeating: params.seatHeating === "1" ? true : undefined,
-    seatCooling: params.seatCooling === "1" ? true : undefined,
-    camera360: params.camera360 === "1" ? true : undefined,
-    parkingSensors: params.parkingSensors === "1" ? true : undefined,
-    adaptiveCruise: params.adaptiveCruise === "1" ? true : undefined,
-    laneAssist: params.laneAssist === "1" ? true : undefined,
-    maxOwnersCount: typeof params.maxOwnersCount === "string" ? Number(params.maxOwnersCount) : undefined,
-    hasServiceBook: params.hasServiceBook === "1" ? true : undefined,
-    hasRepairHistory: params.hasRepairHistory === "1" ? true : undefined,
-    sellerType: (typeof params.sellerType === "string" ? params.sellerType : undefined) as "private" | "dealer" | undefined,
-    vinVerified: params.vinVerified === "1" ? true : undefined,
-    sellerVerified: params.sellerVerified === "1" ? true : undefined,
-    listingKind: "vehicle" as const,
-    sort: (typeof params.sort === "string" ? params.sort : "recent") as
-      | "trust_desc"
-      | "price_asc"
-      | "price_desc"
-      | "year_desc"
-      | "mileage_asc"
-      | "recent",
-    page: typeof params.page === "string" ? Number(params.page) : 1,
-    pageSize: 9
-  };
+  const query = parseListingSearchParams(params);
   const [result, adSlotsConfig] = await Promise.all([listListings(query), getAdSlotsConfig()]);
   const listingsInlineAd = getAdSlotById(adSlotsConfig, "listings-inline");
   const listingsBottomAd = getAdSlotById(adSlotsConfig, "listings-bottom");
@@ -146,16 +101,25 @@ export default async function ListingsPage({
     query.sellerVerified ? { label: "Satıcı doğrulanmış", href: chipHref(params, "sellerVerified") } : null
   ].filter(Boolean) as Array<{ label: string; href: string }>;
 
+  const quickChips: Array<{ key: string; value: string; label: string; active: boolean }> = [
+    { key: "transmission", value: "Avtomat", label: "Avtomat", active: query.transmission === "Avtomat" },
+    { key: "creditAvailable", value: "1", label: "Kreditə uyğun", active: Boolean(query.creditAvailable) },
+    { key: "vinProvided", value: "1", label: "VIN daxil edilib", active: Boolean(query.vinProvided) },
+    { key: "sellerVerified", value: "1", label: "Təsdiqli satıcı", active: Boolean(query.sellerVerified) },
+    { key: "sellerType", value: "dealer", label: "Salondan", active: query.sellerType === "dealer" },
+    { key: "fuelType", value: "Hibrid", label: "Hibrid", active: query.fuelType === "Hibrid" }
+  ];
+
   return (
     <div>
       <PageHero
         icon={CarFront}
         title="Bütün elanlar"
-        subtitle={`${result.total} avtomobil elanı tapıldı`}
+        subtitle={`${formatThousands(result.total)} avtomobil elanı`}
         variant="dark"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-10 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* Sidebar filters */}
         <aside className="w-full shrink-0 lg:w-72">
@@ -164,29 +128,56 @@ export default async function ListingsPage({
 
         {/* Listings grid */}
         <div className="flex-1">
-          {/* Sort bar */}
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {activeChips.length > 0 ? (
-                activeChips.map((chip) => (
-                  <Link key={chip.label} href={chip.href} className="badge-verified">
-                    {chip.label} ×
+          {/* Tez filtrlər: bir toxunuşla aç/bağla */}
+          <nav aria-label="Tez filtrlər" className="mb-4 flex gap-2 overflow-x-auto pb-1">
+            {quickChips.map((chip) => (
+              <Link
+                key={chip.key + chip.value}
+                href={chipHref(params, chip.key, chip.active ? undefined : chip.value)}
+                aria-pressed={chip.active}
+                className={`chip shrink-0 ${chip.active ? "chip-active" : ""}`}
+              >
+                {chip.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-data text-sm text-[#4A525E]">
+              <span className="font-bold text-[#0B0F14]">{formatThousands(result.total)}</span> elan
+            </p>
+            {activeChips.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {activeChips.map((chip) => (
+                  <Link
+                    key={chip.label}
+                    href={chip.href}
+                    className="chip gap-1.5 border-[#0B0F14] text-[#0B0F14]"
+                    aria-label={`${chip.label} filtrini sil`}
+                  >
+                    {chip.label} <span aria-hidden="true">×</span>
                   </Link>
-                ))
-              ) : null}
-            </div>
+                ))}
+                <Link href="/listings" className="chip">Hamısını sil</Link>
+              </div>
+            )}
           </div>
 
           {result.items.length === 0 ? (
-            <div className="glass-panel flex flex-col items-center justify-center gap-4 py-20 text-center">
-              <svg className="h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <div>
-                <p className="font-medium text-slate-700">Heç bir elan tapılmadı</p>
-                <p className="mt-1 text-sm text-slate-400">Filterləri dəyişdirin və ya axtarışı genişləndirin.</p>
+            <div className="rounded-[28px] bg-[#0B0F14] p-8 text-[#F4F2EE] sm:p-10">
+              <p className="eyebrow text-[#4DB8E8]">0 nəticə</p>
+              <h2 className="font-display mt-3 text-2xl font-semibold">{activeChips.length > 0 ? "Bu filtrlərə uyğun elan hələ yoxdur" : "Hələ aktiv elan yoxdur"}</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#B9C0CA]">
+                {activeChips.length > 0
+                  ? "Filtrləri genişləndirin və ya axtarışı saxlayın: sonra bir kliklə geri qayıdarsınız."
+                  : "Platforma yenidir və ilk elanlar qəbul olunur. Maşınınız varsa, əvvəlcə onun bazar qiymətini öyrənin."}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {activeChips.length > 0 && <Link href="/listings" className="btn-primary">Filtrləri sıfırla</Link>}
+                <Link href="/sell" className={activeChips.length > 0 ? "btn-ghost-dark" : "btn-primary"}>
+                  Maşınım neçəyə gedər?
+                </Link>
               </div>
-              <Link href="/listings" className="btn-secondary text-sm">Bütün elanlara bax</Link>
             </div>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -209,15 +200,15 @@ export default async function ListingsPage({
             </div>
           )}
 
-          {/* Pagination placeholder */}
-          <div className="mt-10 flex items-center justify-center gap-2">
+          {result.total > result.pageSize && (
+          <nav aria-label="Səhifələr" className="mt-10 flex items-center justify-center gap-2">
             <Link
               href={query.page > 1 ? pageHref(params, query.page - 1) : "#"}
               className={`btn-secondary px-4 py-2 text-sm ${query.page <= 1 ? "pointer-events-none opacity-50" : ""}`}
             >
               ← Əvvəlki
             </Link>
-            <span className="rounded-lg bg-[#0B5E87]/15 px-4 py-2 text-sm font-semibold text-[#93c5fd]">{result.page}</span>
+            <span className="font-data rounded-lg bg-[#0B0F14] px-4 py-2 text-sm font-semibold text-[#F4F2EE]" aria-current="page">{result.page}</span>
             <Link
               href={
                 result.total > result.page * result.pageSize
@@ -230,7 +221,8 @@ export default async function ListingsPage({
             >
               Növbəti →
             </Link>
-          </div>
+          </nav>
+          )}
         </div>
       </div>
       </div>
