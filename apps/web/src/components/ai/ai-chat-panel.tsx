@@ -44,7 +44,7 @@ function toCardData(item: {
     vinVerified: item.vinVerified,
     sellerVerified: item.sellerVerified,
     mediaComplete: item.mediaComplete,
-    priceInsight: (item.priceInsight as ListingCardData["priceInsight"]) ?? "market_rate",
+    priceInsight: item.priceInsight as ListingCardData["priceInsight"],
     mileageFlagSeverity: item.mileageFlagSeverity as ListingCardData["mileageFlagSeverity"],
     planType: item.planType as ListingCardData["planType"],
     listingKind: item.listingKind === "part" ? "part" : "vehicle"

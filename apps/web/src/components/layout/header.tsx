@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCompare } from "@/components/compare/compare-context";
 import type { UserRole } from "@/lib/auth";
-import { Building2, Car, Package, Plus, Store, Wrench, type LucideIcon } from "lucide-react";
+import { Building2, Car, Package, Plus, Store, Wrench, type LucideIcon, Gauge } from "lucide-react";
 
 const GLOBAL_NOTICE_VERSION = "v3";
 const GLOBAL_NOTICE_STORAGE_KEY = `ekomobil_global_notice_hidden_${GLOBAL_NOTICE_VERSION}`;
@@ -30,6 +30,12 @@ const mobileIdle = "text-[#D5DAE0] hover:bg-[#161B22]";
 /** Build context-aware "Elan ver" dropdown items based on active subscriptions. */
 function buildSellItems(hasStorePlan: boolean, hasSalonPlan: boolean) {
   return [
+    {
+      href: "/sell",
+      icon: Gauge,
+      label: "Maşınım neçəyə gedər?",
+      desc: "Pulsuz qiymətləndirmə, qeydiyyatsız",
+    },
     {
       href: "/publish",
       icon: Car,

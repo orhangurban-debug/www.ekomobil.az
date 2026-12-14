@@ -14,6 +14,7 @@ import { ListingSpinViewer } from "@/components/listings/listing-spin-viewer";
 import { ListingCreditCalculator } from "@/components/listings/listing-credit-calculator";
 import { MarketMeter, TrustGauge } from "@/components/ui/telemetry";
 import { buildSpinFrames } from "@/lib/listing-spin";
+import { MARKET_TIER_LABEL } from "@/lib/market-price";
 import { ListingFloatingCta } from "@/components/listings/listing-floating-cta";
 import { ListingOwnerStatusBanner } from "@/components/listings/listing-owner-status-banner";
 import { ListingPlanExpiryCounter } from "@/components/listings/listing-plan-expiry-counter";
@@ -34,11 +35,6 @@ import type { PlanType } from "@/lib/listing-plans";
 import type { ListingDetail } from "@/lib/marketplace-types";
 import { formatMileageKm, formatThousands } from "@/lib/format-mileage";
 
-const priceInsightMap = {
-  below_market: { label: "Bazar qiymətindən aşağı", cls: "badge-verified" },
-  market_rate: { label: "Bazar qiymətinə uyğun", cls: "badge-neutral" },
-  above_market: { label: "Bazar qiymətindən yüksək", cls: "badge-warning" }
-};
 
 async function isListingOwner(
   listing: { ownerUserId?: string; dealerOwnerUserId?: string },
@@ -439,11 +435,21 @@ export default async function ListingDetailPage({
             <p className="font-data mt-1 text-3xl font-bold tracking-tight text-[#0B0F14]">
               {formatThousands(listing.priceAzn)} ₼
             </p>
-            {listing.priceInsight && (
-              <div className="mt-4">
-                <MarketMeter insight={listing.priceInsight} size="lg" caption="oxşar elanlarla müqayisə" />
+            {listing.marketSignal ? (
+              <div className="mt-4 space-y-2">
+                <MarketMeter tier={listing.marketSignal.tier} size="lg" />
+                <p className="font-data text-xs leading-relaxed text-[#4A525E]">
+                  {listing.marketSignal.diffAzn === 0
+                    ? "Bazar ortasına bərabər"
+                    : `Bazar ortasından ${formatThousands(Math.abs(listing.marketSignal.diffAzn))}\u00A0₼ ${listing.marketSignal.diffAzn < 0 ? "aşağı" : "yuxarı"}`}
+                  {" · "}orta {formatThousands(listing.marketSignal.medianAzn)}{"\u00A0"}₼ · {listing.marketSignal.sampleSize} oxşar elan
+                </p>
               </div>
-            )}
+            ) : !isPart ? (
+              <p className="mt-3 text-xs leading-relaxed text-[#4A525E]">
+                Bazar müqayisəsi üçün hələ kifayət qədər oxşar elan yoxdur.
+              </p>
+            ) : null}
 
             <div className="mt-5 space-y-2">
               {telPhone ? (
@@ -817,7 +823,7 @@ export default async function ListingDetailPage({
             <div className="rounded-2xl bg-white/60 p-4">
               <div className="text-xs uppercase tracking-wider text-slate-400">Bazara uyğunluq</div>
               <div className="mt-2 text-sm font-semibold text-slate-900">
-                {priceInsightMap[listing.priceInsight ?? "market_rate"].label}
+                {listing.marketSignal ? MARKET_TIER_LABEL[listing.marketSignal.tier] : "Data azdır"}
               </div>
             </div>
             <div className="rounded-2xl bg-white/60 p-4">

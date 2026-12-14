@@ -7,8 +7,7 @@ import {
   ListingQuery,
   ListingQueryResult,
   ListingStatus,
-  ListingSummary,
-  PriceInsight
+  ListingSummary
 } from "@/lib/marketplace-types";
 import { calculatePlanExpiry, type PlanType } from "@/lib/listing-plans";
 import { getCompatibleEngineTypes, getCompatibleTransmissions } from "@/lib/car-data";
@@ -25,6 +24,7 @@ import {
   resolveVehicleListingTitle
 } from "@/lib/listing-title";
 import { syncListingTrustForListing } from "@/server/listing-trust-sync";
+import { attachMarketSignals } from "@/server/market-price-store";
 
 interface ListingRow {
   id: string;
@@ -181,17 +181,6 @@ async function hasListingBoostActivationsTable(): Promise<boolean> {
   }
 }
 
-/**
- * Qeyd: bu bazar-qiyməti aralığı YALNIZ işlənmiş AVTOMOBİL elanları üçün nəzərdə tutulub
- * (22 000–33 000 ₼ təxmini orta bazar seqmenti). Hissə/aksesuar elanları (adətən 5–5000 ₼
- * aralığında) bu funksiyaya ötürülməməlidir — əks halda demək olar ki, HƏR hissə elanı
- * yanlış olaraq "Bazar altı" nişanı alır (bax: çağıran yer — `listingKind === "vehicle"` yoxlaması).
- */
-export function inferPriceInsight(priceAzn: number): PriceInsight {
-  if (priceAzn < 22000) return "below_market";
-  if (priceAzn > 33000) return "above_market";
-  return "market_rate";
-}
 
 /**
  * Elan şəkilləri həmişə öz upload proxy-mizdən (`/api/...`) və ya `data:image/...`
@@ -336,7 +325,6 @@ function mapRowToSummary(row: ListingRow): ListingSummary {
     serviceHistorySummary: row.service_history_summary ?? undefined,
     riskSummary: row.risk_summary ?? undefined,
     lastVerifiedAt: row.last_verified_at?.toISOString(),
-    priceInsight: row.listing_kind === "part" ? undefined : inferPriceInsight(row.price_azn),
     sellerDisplayName: row.seller_display_name ?? undefined
   };
 }
@@ -604,7 +592,7 @@ export async function listListings(query: ListingQuery): Promise<ListingQueryRes
     );
 
     return {
-      items: result.rows.map(mapRowToSummary),
+      items: await attachMarketSignals(result.rows.map(mapRowToSummary)),
       total: Number(countResult.rows[0]?.count ?? "0"),
       page,
       pageSize
@@ -741,8 +729,9 @@ export async function getListingDetail(id: string): Promise<ListingDetail | null
     const mediaUrls = mediaEntries.map((entry) => entry.url);
     const mediaPhotoTags = mediaEntries.map((entry) => entry.photoTag);
 
+    const [summaryWithMarket] = await attachMarketSignals([mapRowToSummary(row)]);
     return {
-      ...mapRowToSummary(row),
+      ...summaryWithMarket,
       mediaUrls,
       mediaPhotoTags,
       contactPhone: row.contact_phone ?? undefined,
@@ -1037,7 +1026,7 @@ export async function getRelatedListings(ids: string[]): Promise<ListingSummary[
       `,
       [ids]
     );
-    return result.rows.map(mapRowToSummary);
+    return attachMarketSignals(result.rows.map(mapRowToSummary));
   } catch {
     return [];
   }

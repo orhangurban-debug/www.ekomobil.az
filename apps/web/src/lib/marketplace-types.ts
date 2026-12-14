@@ -1,3 +1,5 @@
+import type { MarketSignal } from "@/lib/market-price";
+
 export type ListingStatus = "active" | "draft" | "sold" | "pending_review" | "rejected" | "archived" | "inactive";
 export type SellerType = "private" | "dealer";
 export type PlanType = "free" | "standard" | "vip";
@@ -94,6 +96,8 @@ export interface ListingMediaRecord {
 export interface ListingSummary extends ListingRecord, ListingTrustRecord {
   imageUrl?: string;
   priceInsight?: PriceInsight;
+  /** Oxşar elanlarla real müqayisə; data azdırsa yoxdur. */
+  marketSignal?: MarketSignal;
   /** Satıcının görünən adı — kartlarda göstərmək üçün */
   sellerDisplayName?: string;
 }

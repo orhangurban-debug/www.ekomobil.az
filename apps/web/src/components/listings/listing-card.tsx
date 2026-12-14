@@ -2,8 +2,10 @@ import Link from "next/link";
 import { ListingPhoto } from "@/components/listings/listing-photo";
 import { AddToCompareButton } from "@/components/compare/add-to-compare-button";
 import { FavoriteButton } from "@/components/user/favorite-button";
-import { formatMileageKm } from "@/lib/format-mileage";
-import { MarketMeter, TrustGauge } from "@/components/ui/telemetry";
+import { formatMileageKm, formatThousands } from "@/lib/format-mileage";
+import { TrustGauge } from "@/components/ui/telemetry";
+import { estimateCredit } from "@/lib/credit-estimate";
+import { isPositiveTier, MARKET_TIER_LABEL, type MarketSignal } from "@/lib/market-price";
 
 export interface ListingCardData {
   id: string;
@@ -22,6 +24,7 @@ export interface ListingCardData {
   mediaComplete: boolean;
   mileageFlagSeverity?: "info" | "warning" | "high_risk";
   priceInsight?: "below_market" | "market_rate" | "above_market";
+  marketSignal?: MarketSignal;
   planType?: "free" | "standard" | "vip";
   listingKind?: "vehicle" | "part";
   partCategory?: string;
@@ -37,6 +40,8 @@ export interface ListingCardData {
   sellerDisplayName?: string;
   sellerType?: "private" | "dealer";
 }
+
+const MONTHLY_ASSUMPTION = "20% ilkin ödəniş, 36 ay, illik 18%";
 
 function CarPlaceholder({ title, year }: { title: string; year: number }) {
   const makeWord = title.split(" ")[0] ?? "";
@@ -72,6 +77,11 @@ const PIN_ICON = (
 /** `variant` köhnə çağırışlarla uyğunluq üçün saxlanılır; Telemetriyada hər iki variant eyni görünür. */
 export function ListingCard({ listing }: { listing: ListingCardData; variant?: "default" | "premium" }) {
   const isPart = listing.listingKind === "part";
+  const positiveSignal = listing.marketSignal && isPositiveTier(listing.marketSignal.tier) ? listing.marketSignal : undefined;
+  const monthly =
+    listing.creditAvailable && listing.priceAzn > 0
+      ? estimateCredit({ priceAzn: listing.priceAzn, downPaymentAzn: listing.priceAzn * 0.2, annualRatePct: 18, months: 36 }).monthlyAzn
+      : 0;
   const partConditionLabel =
     listing.partCondition === "new"
       ? "Yeni"
@@ -143,12 +153,31 @@ export function ListingCard({ listing }: { listing: ListingCardData; variant?: "
 
         <div className="flex items-baseline justify-between gap-2">
           <span className="font-data text-2xl font-bold tracking-tight">
-            {listing.priceAzn.toLocaleString("az-AZ")} ₼
+            {formatThousands(listing.priceAzn)}{"\u00A0"}₼
           </span>
           <span className="flex items-center gap-1 text-[13px] text-[#4A525E]">{!isPart && PIN_ICON}{!isPart && listing.city}</span>
         </div>
 
-        {!isPart && listing.priceInsight && <MarketMeter insight={listing.priceInsight} />}
+        {!isPart && (positiveSignal || monthly) && (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px]">
+            {positiveSignal ? (
+              <span className="flex items-center gap-1.5 font-semibold text-[#0B5E87]">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#0B5E87]" />
+                {MARKET_TIER_LABEL[positiveSignal.tier]}
+                {positiveSignal.diffAzn < 0 && (
+                  <span className="font-data font-normal text-[#4A525E]">
+                    −{formatThousands(Math.abs(positiveSignal.diffAzn))}{"\u00A0"}₼
+                  </span>
+                )}
+              </span>
+            ) : <span />}
+            {monthly && (
+              <span className="font-data text-[#4A525E]" title={`Təxmini: ${MONTHLY_ASSUMPTION}`}>
+                ≈{formatThousands(monthly)}{"\u00A0"}₼/ay
+              </span>
+            )}
+          </div>
+        )}
 
         <div className="mt-auto flex flex-wrap items-center gap-1.5 border-t border-[#EFEBE4] pt-3">
           {(listing.vinProvided || listing.vinVerified) && (
