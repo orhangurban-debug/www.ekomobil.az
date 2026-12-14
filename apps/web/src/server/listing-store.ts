@@ -625,6 +625,7 @@ export async function getListingDetail(id: string): Promise<ListingDetail | null
     await ensureSeedData();
     const pool = getPgPool();
     const mediaOrderSql = await listingMediaOrderSql();
+    const hasMediaPhotoTag = await hasTableColumn("listing_media", "photo_tag");
     const [hasPhoneNormalized, hasDealerShowWhatsapp, hasDealerWhatsappPhone] = await Promise.all([
       hasTableColumn("users", "phone_normalized"),
       hasTableColumn("dealer_profiles", "show_whatsapp"),
@@ -696,9 +697,9 @@ export async function getListingDetail(id: string): Promise<ListingDetail | null
         )
         .catch(() => ({ rows: [] as ServiceRecordRow[] })),
       pool
-        .query<{ id: string; url: string }>(
+        .query<{ id: string; url: string; photo_tag: string | null }>(
           `
-          SELECT id, url
+          SELECT id, url, ${hasMediaPhotoTag ? "photo_tag" : "NULL::text AS photo_tag"}
           FROM listing_media lm
           WHERE lm.listing_id = $1 AND lm.media_type = 'image'
           ORDER BY ${mediaOrderSql}
@@ -706,7 +707,7 @@ export async function getListingDetail(id: string): Promise<ListingDetail | null
         `,
           [id]
         )
-        .catch(() => ({ rows: [] as Array<{ id: string; url: string }> })),
+        .catch(() => ({ rows: [] as Array<{ id: string; url: string; photo_tag: string | null }> })),
       pool
         .query<{ id: string }>(
           `
@@ -721,25 +722,29 @@ export async function getListingDetail(id: string): Promise<ListingDetail | null
         .catch(() => ({ rows: [] as Array<{ id: string }> }))
     ]);
 
-    const mediaUrls = (
+    const mediaEntries = (
       await Promise.all(
         mediaRows.rows.map(async (entry) => {
+          let url: string | null | undefined;
           try {
-            const normalized = await normalizeAndPersistImageUrl(entry.url);
-            if (normalized && normalized !== entry.url) {
-              await pool.query(`UPDATE listing_media SET url = $1 WHERE id = $2`, [normalized, entry.id]);
+            url = await normalizeAndPersistImageUrl(entry.url);
+            if (url && url !== entry.url) {
+              await pool.query(`UPDATE listing_media SET url = $1 WHERE id = $2`, [url, entry.id]);
             }
-            return normalized;
           } catch {
-            return sanitizeMediaUrl(entry.url);
+            url = sanitizeMediaUrl(entry.url);
           }
+          return url ? { url, photoTag: entry.photo_tag ?? null } : null;
         })
       )
-    ).filter((entry): entry is string => Boolean(entry));
+    ).filter((entry): entry is { url: string; photoTag: string | null } => Boolean(entry));
+    const mediaUrls = mediaEntries.map((entry) => entry.url);
+    const mediaPhotoTags = mediaEntries.map((entry) => entry.photoTag);
 
     return {
       ...mapRowToSummary(row),
       mediaUrls,
+      mediaPhotoTags,
       contactPhone: row.contact_phone ?? undefined,
       whatsappPhone: row.whatsapp_phone ?? undefined,
       serviceRecords: serviceRows.rows.map((entry) => ({

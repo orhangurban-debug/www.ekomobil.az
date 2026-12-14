@@ -10,6 +10,10 @@ import { TestDriveButton } from "@/components/listings/test-drive-button";
 import { ListingStatsPanel } from "@/components/listings/listing-stats-panel";
 import { ListingCard } from "@/components/listings/listing-card";
 import { ListingGallery } from "@/components/listings/listing-gallery";
+import { ListingSpinViewer } from "@/components/listings/listing-spin-viewer";
+import { ListingCreditCalculator } from "@/components/listings/listing-credit-calculator";
+import { MarketMeter, TrustGauge } from "@/components/ui/telemetry";
+import { buildSpinFrames } from "@/lib/listing-spin";
 import { ListingFloatingCta } from "@/components/listings/listing-floating-cta";
 import { ListingOwnerStatusBanner } from "@/components/listings/listing-owner-status-banner";
 import { ListingPlanExpiryCounter } from "@/components/listings/listing-plan-expiry-counter";
@@ -68,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       robots: { index: false, follow: false }
     };
   }
-  const title = `${listing.title} — ${listing.priceAzn.toLocaleString("az-AZ")} ₼`;
+  const title = `${listing.title} — ${formatThousands(listing.priceAzn)} ₼`;
   const description =
     listing.listingKind === "part"
       ? [
@@ -212,9 +216,12 @@ export default async function ListingDetailPage({
       : null;
   const isPart = listing.listingKind === "part";
 
-  const scoreColor =
-    listing.trustScore >= 80 ? "#16a34a" :
-    listing.trustScore >= 60 ? "#d97706" : "#dc2626";
+  const spinFrames = isPart ? [] : buildSpinFrames(listing.mediaUrls, listing.mediaPhotoTags);
+  const locationLine = isPart
+    ? [listing.city, listing.partBrand, listing.partOemCode ? `OEM ${listing.partOemCode}` : null]
+        .filter(Boolean)
+        .join(" · ")
+    : [listing.city, String(listing.year), formatMileageKm(listing.mileageKm)].join(" · ");
 
   const vinCheck =
     listing.vin && listing.vin !== "PARTS-NOVIN" && isVinFormatValid(listing.vin)
@@ -266,13 +273,24 @@ export default async function ListingDetailPage({
         />
       )}
       {/* Breadcrumb */}
-      <nav className="mb-6 flex items-center gap-2 text-sm text-slate-500">
-        <Link href="/" className="transition hover:text-slate-900">Ana səhifə</Link>
-        <span>/</span>
-        <Link href={isPart ? "/parts" : "/listings"} className="transition hover:text-slate-900">{isPart ? "Mağaza elanları" : "Elanlar"}</Link>
-        <span>/</span>
-        <span className="text-slate-900">{listing.title}</span>
+      <nav aria-label="Naviqasiya" className="mb-4 flex min-w-0 items-center gap-2 font-data text-xs uppercase tracking-wider text-[#4A525E]">
+        <Link href="/" className="shrink-0 transition hover:text-[#0B0F14]">Ana səhifə</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={isPart ? "/parts" : "/listings"} className="shrink-0 transition hover:text-[#0B0F14]">{isPart ? "Mağaza elanları" : "Elanlar"}</Link>
+        <span aria-hidden="true">/</span>
+        <span className="truncate text-[#0B0F14]" aria-current="page">{listing.title}</span>
       </nav>
+
+      <header className="mb-6 flex flex-col gap-4 border-b border-[#E4E0D8] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="font-display text-2xl font-semibold leading-tight text-[#0B0F14] sm:text-3xl">{listing.title}</h1>
+          <p className="mt-2 font-data text-sm text-[#4A525E]">{locationLine}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-4 lg:hidden">
+          <p className="font-data text-2xl font-bold text-[#0B0F14]">{formatThousands(listing.priceAzn)} ₼</p>
+          <TrustGauge score={listing.trustScore} size={44} />
+        </div>
+      </header>
 
       {/* Admin moderation bar */}
       {user && ["admin", "support"].includes(user.role) && (
@@ -306,6 +324,7 @@ export default async function ListingDetailPage({
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Left — images */}
         <div className="lg:col-span-2 space-y-4">
+          {spinFrames.length > 0 && <ListingSpinViewer frames={spinFrames} title={listing.title} />}
           <ListingGallery urls={listing.mediaUrls} title={listing.title} fit={isPart ? "contain" : "cover"} />
 
           <ListingSpecShowcase specs={showcaseSpecs} />
@@ -315,6 +334,10 @@ export default async function ListingDetailPage({
             <h2 className="mb-3 font-semibold text-slate-900">Elan haqqında</h2>
             <p className="text-sm leading-relaxed text-slate-600">{listing.description}</p>
           </div>
+
+          {!isPart && listing.creditAvailable && listing.priceAzn > 0 && (
+            <ListingCreditCalculator priceAzn={listing.priceAzn} />
+          )}
 
           {listing.serviceRecords.length > 0 && (
             <div className="card overflow-hidden">
@@ -412,32 +435,23 @@ export default async function ListingDetailPage({
         <div className="hidden space-y-4 lg:block">
           {/* Price card */}
           <div className="card p-6">
-            <h1 className="text-xl font-bold leading-snug text-slate-900">{listing.title}</h1>
-            <p className="mt-3 text-3xl font-bold text-[#0B5E87]">
-              {listing.priceAzn.toLocaleString("az-AZ")} ₼
+            <div className="eyebrow">Qiymət</div>
+            <p className="font-data mt-1 text-3xl font-bold tracking-tight text-[#0B0F14]">
+              {formatThousands(listing.priceAzn)} ₼
             </p>
             {listing.priceInsight && (
-              <div className="mt-2">
-                <span className={priceInsightMap[listing.priceInsight].cls}>
-                  {priceInsightMap[listing.priceInsight].label}
-                </span>
+              <div className="mt-4">
+                <MarketMeter insight={listing.priceInsight} size="lg" caption="oxşar elanlarla müqayisə" />
               </div>
             )}
-            <p className="mt-1 text-sm text-slate-500">
-              {isPart
-                ? [listing.city, listing.partBrand, listing.partOemCode ? `OEM ${listing.partOemCode}` : null]
-                    .filter(Boolean)
-                    .join(" • ")
-                : `${listing.city} • ${listing.year}`}
-            </p>
 
             <div className="mt-5 space-y-2">
               {telPhone ? (
-                <a href={`tel:${telPhone}`} className="btn-primary w-full justify-center py-3 flex">
+                <a href={`tel:${telPhone}`} className="btn-dark w-full justify-center py-3 flex">
                   Zəng et
                 </a>
               ) : (
-                <a href="#seller-contact" className="btn-primary w-full justify-center py-3 flex">
+                <a href="#seller-contact" className="btn-dark w-full justify-center py-3 flex">
                   Satıcı ilə əlaqə
                 </a>
               )}
@@ -446,7 +460,7 @@ export default async function ListingDetailPage({
                   href={`https://wa.me/${whatsappPhone}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary w-full justify-center py-3 flex"
+                  className="btn-primary w-full justify-center py-3 flex"
                 >
                   WhatsApp ilə yaz
                 </a>
@@ -464,12 +478,7 @@ export default async function ListingDetailPage({
           <div className="card space-y-4 p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold text-slate-900">{isPart ? "Məhsul etibar siqnalları" : "Avto-Bioqrafiya"}</h2>
-              <div
-                className="flex h-12 w-12 flex-col items-center justify-center rounded-full text-slate-900 font-bold text-sm shadow"
-                style={{ background: scoreColor }}
-              >
-                {listing.trustScore}
-              </div>
+              <TrustGauge score={listing.trustScore} size={52} />
             </div>
 
             <div className="space-y-3">

@@ -100,6 +100,8 @@ export interface ListingSummary extends ListingRecord, ListingTrustRecord {
 
 export interface ListingDetail extends ListingSummary {
   mediaUrls: string[];
+  /** mediaUrls ilə eyni sırada foto bucaq teqləri (exterior_front və s.); köhnə elanlarda null ola bilər. */
+  mediaPhotoTags?: Array<string | null>;
   serviceRecords: Array<{
     id: string;
     sourceType: string;
