@@ -158,7 +158,7 @@ export function ListingCard({ listing }: { listing: ListingCardData; variant?: "
           <span className="flex items-center gap-1 text-[13px] text-[#4A525E]">{!isPart && PIN_ICON}{!isPart && listing.city}</span>
         </div>
 
-        {!isPart && (positiveSignal || monthly) && (
+        {!isPart && (positiveSignal || monthly > 0) && (
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px]">
             {positiveSignal ? (
               <span className="flex items-center gap-1.5 font-semibold text-[#0B5E87]">
@@ -171,7 +171,7 @@ export function ListingCard({ listing }: { listing: ListingCardData; variant?: "
                 )}
               </span>
             ) : <span />}
-            {monthly && (
+            {monthly > 0 && (
               <span className="font-data text-[#4A525E]" title={`Təxmini: ${MONTHLY_ASSUMPTION}`}>
                 ≈{formatThousands(monthly)}{"\u00A0"}₼/ay
               </span>
