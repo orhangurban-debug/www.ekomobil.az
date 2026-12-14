@@ -1,8 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SaveSearchButton } from "@/components/user/save-search-button";
+import { PriceHistogram, type PriceDistribution } from "@/components/listings/price-histogram";
+import { formatThousands } from "@/lib/format-mileage";
 import {
   CAR_MAKES,
   AZERBAIJAN_CITIES,
@@ -242,6 +244,34 @@ export function ListingsFiltersPanel({
     [query]
   );
 
+  // Canlı nəticə sayı və qiymət paylanması (300 ms gecikmə ilə).
+  const [facets, setFacets] = useState<{ total: number; price: PriceDistribution | null } | null>(null);
+  const facetsQuery = buildUrl({ ...query, sort: undefined }, "").replace(/^\?/, "");
+  useEffect(() => {
+    if (basePath !== "/listings") return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/listings/facets?${facetsQuery}`, { signal: controller.signal });
+        if (!res.ok) return;
+        const data = (await res.json()) as { ok: boolean; total: number; price: PriceDistribution | null };
+        if (data.ok) setFacets({ total: data.total, price: data.price });
+      } catch {
+        /* şəbəkə xətası: düymə sadəcə saysız qalır */
+      }
+    }, 300);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [facetsQuery, basePath]);
+
+  const applyLabel = facets
+    ? facets.total === 0
+      ? "Uyğun elan yoxdur"
+      : `${formatThousands(facets.total)} elan göstər`
+    : "Göstər";
+
   function apply(nextQuery = query) {
     router.push(buildUrl(nextQuery, basePath));
     setOpen(false);
@@ -260,6 +290,10 @@ export function ListingsFiltersPanel({
 
   const panel = (
     <div className="space-y-4 max-h-[80vh] overflow-y-auto pr-1">
+      <div className="flex flex-col items-start gap-2 rounded-2xl bg-[#F4F2EE] p-3">
+        <p className="text-xs leading-snug text-[#4A525E]">Filtrləri saxla, sonra kabinetdən bir kliklə qayıt.</p>
+        <SaveSearchButton queryParams={query} />
+      </div>
 
       {/* Search */}
       <div>
@@ -307,6 +341,16 @@ export function ListingsFiltersPanel({
       {/* Price range */}
       <div>
         <label className="label">Qiymət (₼)</label>
+        {facets?.price && facets.price.max > facets.price.min && (
+          <div className="mb-3">
+            <PriceHistogram
+              distribution={facets.price}
+              minPrice={query.minPrice}
+              maxPrice={query.maxPrice}
+              onChange={(minPrice, maxPrice) => setQuery((prev) => ({ ...prev, minPrice, maxPrice }))}
+            />
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-2">
           <input
             className="input-field"
@@ -724,13 +768,16 @@ export function ListingsFiltersPanel({
       </div>
 
       {/* Action buttons */}
-      <div className="flex gap-2">
-        <button type="button" className="btn-secondary flex-1" onClick={reset}>Sıfırla</button>
-        <button type="button" className="btn-primary flex-1" onClick={() => apply()}>Tətbiq et</button>
-      </div>
-
-      <div className="hidden pt-1 lg:block">
-        <SaveSearchButton queryParams={query} />
+      <div className="sticky bottom-0 -mx-1 flex gap-2 bg-white px-1 pt-2 pb-1">
+        <button type="button" className="btn-secondary shrink-0" onClick={reset}>Sıfırla</button>
+        <button
+          type="button"
+          className="btn-dark flex-1 justify-center"
+          onClick={() => apply()}
+          aria-live="polite"
+        >
+          {applyLabel}
+        </button>
       </div>
     </div>
   );
@@ -739,14 +786,13 @@ export function ListingsFiltersPanel({
     <>
       {/* Mobile trigger */}
       <div className="mb-4 flex items-center gap-2 lg:hidden">
-        <button onClick={() => setOpen(true)} className="btn-secondary text-sm">
-          Filterlər {activeCount > 0 ? `(${activeCount})` : ""}
+        <button onClick={() => setOpen(true)} className="btn-dark flex-1 justify-center text-sm">
+          Filtrlər {activeCount > 0 ? `· ${activeCount}` : ""}
         </button>
-        <SaveSearchButton queryParams={query} />
       </div>
 
       {/* Desktop sidebar */}
-      <div className="glass-panel hidden p-5 lg:block">{panel}</div>
+      <div className="card hidden p-5 lg:block">{panel}</div>
 
       {/* Mobile bottom sheet */}
       {open && (
